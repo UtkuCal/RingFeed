@@ -1,0 +1,1588 @@
+{
+  "companies": [
+    {
+      "id": 1,
+      "name": "WWE",
+      "fullName": "World Wrestling Entertainment",
+      "founded": 1953,
+      "owner": "TKO Group",
+      "description": "Dünyanın en büyük güreş ve spor eğlence şirketi.",
+      "socials": {
+        "website": "https://www.wwe.com",
+        "youtube": "https://www.youtube.com/WWE",
+        "instagram": "https://www.instagram.com/wwe/",
+        "x": "https://x.com/WWE"
+      },
+      "champions": [
+        {
+          "title": "Undisputed WWE Champion",
+          "holder": "Drew McIntyre"
+        },
+        {
+          "title": "World Heavyweight Champion",
+          "holder": "CM Punk"
+        },
+        {
+          "title": "NXT Champion",
+          "holder": "Joe Hendry"
+        },
+        {
+          "title": "Women's World Champion",
+          "holder": "Stephanie Vaquer"
+        },
+        {
+          "title": "WWE Women's Champion",
+          "holder": "Jade Cargill"
+        },
+        {
+          "title": "NXT Women's Champion",
+          "holder": "Jacy Jayne"
+        },
+        {
+          "title": "Intercontinental Champion",
+          "holder": "Dominik Mysterio"
+        },
+        {
+          "title": "United States Champion",
+          "holder": "Carmelo Hayes"
+        },
+        {
+          "title": "NXT North American Champion",
+          "holder": "Ethan Page"
+        },
+        {
+          "title": "Women's Intercontinental Champion",
+          "holder": "Becky Lynch"
+        },
+        {
+          "title": "Women's United States Champion",
+          "holder": "Giulia"
+        },
+        {
+          "title": "NXT Women's North American Champion",
+          "holder": "Izzi Dame"
+        },
+        {
+          "title": "World Tag Team Champions",
+          "holder": "The Usos"
+        },
+        {
+          "title": "WWE Tag Team Champions",
+          "holder": "The MFTs"
+        },
+        {
+          "title": "WWE Women's Tag Team Champions",
+          "holder": "Rhea Ripley & Iyo Sky"
+        },
+        {
+          "title": "NXT Tag Team Champions",
+          "holder": "DarkState"
+        },
+        {
+          "title": "WWE Speed Champion",
+          "holder": "Jasper Troy"
+        },
+        {
+          "title": "WWE Women's Speed Champion",
+          "holder": "Fallon Henley"
+        },
+        {
+          "title": "Evolve Men's Champion",
+          "holder": "Jackson Drake"
+        },
+        {
+          "title": "Evolve Women's Champion",
+          "holder": "Kendal Grey"
+        },
+        {
+          "title": "NXT Heritage Cup",
+          "holder": "Channing \"Stacks\" Lorenzo"
+        }
+      ],
+      "roster": [
+        "Roman Reigns",
+        "Seth Rollins",
+        "Brock Lesnar",
+        "Randy Orton",
+        "Cody Rhodes",
+        "Kevin Owens",
+        "Gunther",
+        "Rey Mysterio",
+        "Bron Breakker",
+        "Bronson Reed",
+        "Logan Paul",
+        "Sami Zayn",
+        "LA Knight",
+        "Jacob Fatu",
+        "Solo Sikoa",
+        "Ilja Dragunov",
+        "Damian Priest",
+        "Trick Williams",
+        "Oba Femi",
+        "Je'Von Evans",
+        "Ricky Saints",
+        "Tony D'Angelo",
+        "Myles Borne",
+        "Shawn Spears",
+        "Dion Lennox",
+        "AJ Lee",
+        "Liv Morgan",
+        "Charlotte Flair",
+        "Alexa Bliss",
+        "Bayley",
+        "Asuka",
+        "Kairi Sane",
+        "Bianca Belair",
+        "Tiffany Stratton",
+        "Roxanne Perez",
+        "Raquel Rodriguez",
+        "Lyra Valkyria",
+        "Jordynne Grace",
+        "Lash Legend",
+        "Nia Jax",
+        "Sol Ruca",
+        "Blake Monroe",
+        "Tatum Paxley",
+        "Kelani Jordan",
+        "Lola Vice"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "AEW",
+      "fullName": "All Elite Wrestling",
+      "founded": 2019,
+      "owner": "Tony Khan",
+      "description": "Modern güreşin devrimci ve alternatif markası.",
+      "socials": {
+        "website": "https://www.allelitewrestling.com",
+        "youtube": "https://www.youtube.com/AEW",
+        "instagram": "https://www.instagram.com/aew",
+        "x": "https://x.com/AEW"
+      },
+      "champions": [
+        {
+          "title": "AEW World Champion",
+          "holder": "MJF"
+        },
+        {
+          "title": "AEW Women's World Champion",
+          "holder": "Thekla"
+        },
+        {
+          "title": "TBS Champion",
+          "holder": "Willow Nightingale"
+        },
+        {
+          "title": "AEW Unified Champion",
+          "holder": "Kazuchika Okada"
+        },
+        {
+          "title": "AEW Continental Champion",
+          "holder": "Jon Moxley"
+        },
+        {
+          "title": "AEW International Champion",
+          "holder": "Kazuchika Okada"
+        },
+        {
+          "title": "TNT Champion",
+          "holder": "Kyle Fletcher"
+        },
+        {
+          "title": "AEW National Champion",
+          "holder": "Ricochet"
+        },
+        {
+          "title": "AEW World Tag Team Champions",
+          "holder": "FTR"
+        },
+        {
+          "title": "AEW Women's World Tag Team Champions",
+          "holder": "The Babes of Wrath"
+        },
+        {
+          "title": "AEW World Trios Champions",
+          "holder": "Adam Page & JetSpeed"
+        }
+      ],
+      "roster": [
+        "Kenny Omega",
+        "Hangman Page",
+        "Swerve Strickland",
+        "Will Ospreay",
+        "Samoa Joe",
+        "Darby Allin",
+        "Tommaso Ciampa",
+        "Jay White",
+        "Orange Cassidy",
+        "Claudio Castagnoli",
+        "PAC",
+        "Daniel Garcia",
+        "Andrade El Idolo",
+        "Jack Perry",
+        "Toni Storm",
+        "Mercedes Mone",
+        "Kris Statlander",
+        "Megan Bayne",
+        "Jamie Hayter",
+        "Marina Shafir",
+        "Mina Shirakawa",
+        "Skye Blue",
+        "Julia Hart",
+        "Anna Jay"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "TNA",
+      "fullName": "Total Nonstop Action",
+      "founded": 2002,
+      "owner": "Anthem Sports",
+      "description": "Kuzey Amerika'nın köklü, aksiyon dolu şirketi.",
+      "socials": {
+        "website": "https://tnawrestling.com",
+        "youtube": "https://www.youtube.com/@tnawrestling",
+        "instagram": "https://www.instagram.com/tnawrestling",
+        "x": "https://x.com/ThisIsTNA"
+      },
+      "champions": [
+        {
+          "title": "TNA World Champion",
+          "holder": "Mike Santana"
+        },
+        {
+          "title": "TNA Knockouts World Champion",
+          "holder": "Arianna Grace"
+        },
+        {
+          "title": "TNA X-Division Champion",
+          "holder": "Leon Slater"
+        },
+        {
+          "title": "TNA International Champion",
+          "holder": "Trey Miguel"
+        },
+        {
+          "title": "TNA World Tag Team Champions",
+          "holder": "The Hardys"
+        },
+        {
+          "title": "TNA Knockouts World Tag Team Champions",
+          "holder": "The Elegance Brand"
+        }
+      ],
+      "roster": [
+        "Moose",
+        "Frankie Kazarian",
+        "Nic Nemeth",
+        "Mustafa Ali",
+        "Eric Young",
+        "Elijah",
+        "Cedric Alexander",
+        "BDE",
+        "Steve Maclin",
+        "Indi Hartwell",
+        "Elayna Black",
+        "Tessa Blanchard",
+        "Rosemary",
+        "Xia Brookside",
+        "Mara Sade"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "NJPW",
+      "fullName": "New Japan Pro-Wrestling",
+      "founded": 1972,
+      "owner": "Bushiroad",
+      "description": "Japonya'nın 'King of Sports' evi.",
+      "socials": {
+        "website": "https://www.njpw1972.com",
+        "youtube": "https://www.youtube.com/NJPW",
+        "instagram": "https://www.instagram.com/njpw1972",
+        "x": "https://x.com/njpwglobal"
+      },
+      "champions": [
+        {
+          "title": "IWGP World Heavyweight Champion",
+          "holder": "Yota Tsuji"
+        },
+        {
+          "title": "IWGP Global Heavyweight Champion",
+          "holder": "Yota Tsuji"
+        },
+        {
+          "title": "IWGP Junior Heavyweight Champion",
+          "holder": "DOUKI"
+        },
+        {
+          "title": "IWGP Women's Champion",
+          "holder": "Syuri"
+        },
+        {
+          "title": "Strong Women's Champion",
+          "holder": "Syuri"
+        },
+        {
+          "title": "Strong Openweight Champion",
+          "holder": "Tomohiro Ishii"
+        },
+        {
+          "title": "NEVER Openweight Champion",
+          "holder": "Ren Narita"
+        },
+        {
+          "title": "IWGP Tag Team Champions",
+          "holder": "OSKAR & Yuta-Ice"
+        },
+        {
+          "title": "Strong Openweight Tag Team Champions",
+          "holder": "Ángel de Oro & Niebla Roja"
+        },
+        {
+          "title": "IWGP Junior Heavyweight Tag Team Champions",
+          "holder": "Ichiban Sweet Boys (Robbie Eagles & Kosei Fujita)"
+        },
+        {
+          "title": "NEVER Openweight 6-Man Tag Team Champions",
+          "holder": "Hirooki Goto & YOSHI-HASHI & Oleg Boltin"
+        },
+        {
+          "title": "NJPW TAMASHII Tag Team Champions",
+          "holder": "Magic Mark & Pretty Richie"
+        },
+        {
+          "title": "NJPW World Television Champion",
+          "holder": "El Phantasmo"
+        }
+      ],
+      "roster": [
+        "Zack Sabre Jr.",
+        "Shingo Takagi",
+        "Hirooki Goto",
+        "SANADA",
+        "KUSHIDA",
+        "Taiji Ishimori",
+        "El Desperado"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "ROH",
+      "fullName": "Ring of Honor",
+      "founded": 2002,
+      "owner": "Tony Khan",
+      "description": "Teknik güreşin onurlu evi.",
+      "socials": {
+        "website": "https://www.rohwrestling.com",
+        "youtube": "https://www.youtube.com/ringofhonor",
+        "instagram": "https://www.instagram.com/ringofhonor",
+        "x": "https://x.com/ringofhonor"
+      },
+      "champions": [
+        {
+          "title": "ROH World Champion",
+          "holder": "Bandido"
+        },
+        {
+          "title": "ROH Pure Champion",
+          "holder": "Lee Moriarty"
+        },
+        {
+          "title": "ROH World TV Champion",
+          "holder": "Nick Wayne"
+        },
+        {
+          "title": "ROH Women's World Champion",
+          "holder": "Athena"
+        },
+        {
+          "title": "ROH Women's Pure Champion",
+          "holder": "Deonna Purazzo"
+        },
+        {
+          "title": "ROH Women's World TV Champion",
+          "holder": "Red Velvet"
+        },
+        {
+          "title": "ROH World Tag Team Champions",
+          "holder": "Sammy Guevara & The Beast Mortos"
+        },
+        {
+          "title": "ROH World Six-Man Tag Team Champions",
+          "holder": "Shane Taylor Promotions"
+        }
+      ],
+      "roster": [
+        "Brian Cage",
+        "Komander",
+        "Billie Starkz"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "CMLL",
+      "fullName": "Consejo Mundial de Lucha Libre",
+      "founded": 1933,
+      "owner": "Lutteroth Family",
+      "description": "Lucha Libre'nin atası.",
+      "socials": {
+        "website": "https://cmll.com",
+        "youtube": "https://www.youtube.com/user/VideosOficialesCMLL",
+        "instagram": "https://www.instagram.com/cmll_mx/",
+        "x": "https://x.com/CMLL_OFICIAL"
+      },
+      "champions": [
+        {
+          "title": "CMLL World Heavyweight Champion",
+          "holder": "Claudio Castagnoli"
+        },
+        {
+          "title": "CMLL World Light Heavyweight Champion",
+          "holder": "Mistico"
+        },
+        {
+          "title": "CMLL World Middleweight Champion",
+          "holder": "Templario"
+        },
+        {
+          "title": "CMLL World Welterweight Champion",
+          "holder": "Titán"
+        },
+        {
+          "title": "CMLL World Lightweight Champion",
+          "holder": "Stigma"
+        },
+        {
+          "title": "CMLL World Women's Champion",
+          "holder": "Mercedes Moné"
+        },
+        {
+          "title": "CMLL Japanese Women's Champion",
+          "holder": "Hazuki"
+        },
+        {
+          "title": "CMLL World Tag Team Champions",
+          "holder": "Ángel de Oro & Niebla Roja"
+        },
+        {
+          "title": "CMLL World Trios Champions",
+          "holder": "Místico & Máscara Dorada & Neón"
+        },
+        {
+          "title": "CMLL World Women's Tag Team Champions",
+          "holder": "Lluvia & La Jarochita"
+        }
+      ],
+      "roster": [
+        "Hechicero"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "AAA",
+      "fullName": "Lucha Libre AAA Worldwide",
+      "founded": 1992,
+      "owner": "Roldán Family",
+      "description": "Meksika'nın modern yüzü.",
+      "socials": {
+        "website": "http://www.luchalibreaaa.com",
+        "youtube": "https://www.youtube.com/user/luchalibreaaatv",
+        "instagram": "https://www.instagram.com/luchalibreaaa",
+        "x": "https://x.com/luchalibreaaa"
+      },
+      "champions": [
+        {
+          "title": "AAA Mega Champion",
+          "holder": "Dominik Mysterio"
+        },
+        {
+          "title": "AAA Latin American Champion",
+          "holder": "El Hijo de Dr. Wagner Jr."
+        },
+        {
+          "title": "AAA World Cruiserweight Champion",
+          "holder": "Laredo Kid"
+        },
+        {
+          "title": "AAA Reina de Reinas Champion",
+          "holder": "Flammer"
+        },
+        {
+          "title": "AAA World Tag Team Champions",
+          "holder": "Pagano and Psycho Clown"
+        },
+        {
+          "title": "AAA World Trios Champions",
+          "holder": "Murder Clown, Panic Clown & Dave the Clown"
+        },
+        {
+          "title": "AAA World Mixed Tag Team Champions",
+          "holder": "Lola Vice & Mr. Iguana"
+        }
+      ],
+      "roster": [
+        "El Hijo del Vikingo",
+        "Octagon Jr.",
+        "Mr. Iguana",
+        "El Grande Americano",
+        "Lince Dorado",
+        "La Parka",
+        "Faby Apache",
+        "Chik Tormenta"
+      ]
+    }
+  ],
+  "news": [
+    {
+      "id": 110,
+      "companyId": 1,
+      "category": "Duyuru",
+      "date": "23 Şub 2026",
+      "headline": "Elimination Chamber 2026 Biletleri Tamamen Tükendi",
+      "content": "WWE, Cumartesi gecesi Chicago United Center'da gerçekleşecek dev şov için satışa çıkan 20.000 biletin tamamının tükendiğini ve şovun kapalı gişe olacağını açıkladı."
+    },
+    {
+      "id": 109,
+      "companyId": 1,
+      "category": "Haber",
+      "date": "23 Şub 2026",
+      "headline": "AJ Styles İçin Onur Gecesi: Georgia RAW Şovuna Hazır",
+      "content": "Emekli olan AJ Styles için memleketi Georgia'da düzenlenecek olan RAW şovunda özel bir video paketi ve tören yapılması bekleniyor."
+    },
+    {
+      "id": 108,
+      "companyId": 1,
+      "category": "Eleme",
+      "date": "23 Şub 2026",
+      "headline": "Son Chamber Biletleri İçin RAW'da Kritik Üçlü Maçlar",
+      "content": "Bu gece erkeklerde Jey Uso vs. Bronson Reed vs. El Grande Americano; kadınlarda ise Raquel Rodriguez vs. Kairi Sane vs. Iyo Sky maçları kafesin son üyelerini belirleyecek."
+    },
+    {
+      "id": 107,
+      "companyId": 1,
+      "category": "Haber",
+      "date": "23 Şub 2026",
+      "headline": "Brock Lesnar'ın WrestleMania Yolu Bu Gece Belirleniyor",
+      "content": "WWE kulislerinde 'The Beast' Brock Lesnar'ın bu geceki RAW şovunda geri döneceği ve Gunther veya Oba Femi'yi hedef alacağı konuşuluyor."
+    },
+    {
+      "id": 106,
+      "companyId": 2,
+      "category": "Haber",
+      "date": "21 Şub 2026",
+      "headline": "Thunder Rosa Aylar Sonra AEW Collision'da Geri Döndü",
+      "content": "Uzun süren sakatlık sürecini atlatan Thunder Rosa, Collision şovunda başarılı bir galibiyet alarak kadınlar bölümündeki rekabete geri döndüğünü kanıtladı."
+    },
+    {
+      "id": 105,
+      "companyId": 1,
+      "category": "Eleme",
+      "date": "20 Şub 2026",
+      "headline": "Trick Williams, Elimination Chamber İçin Biletini Aldı",
+      "content": "SmackDown'da gerçekleşen üçlü maçta Carmelo Hayes and Damian Priest'i geride bırakan Trick Williams, Chicago'daki dev kafes maçına girmeye hak kazandı."
+    },
+    {
+      "id": 104,
+      "companyId": 2,
+      "category": "Maç Duyurusu",
+      "date": "18 Şub 2026",
+      "headline": "Hangman Page'den 'Hep ya da Hiç' Teklifi: Kariyeri Masada!",
+      "content": "Dynamite şovunda Hangman Adam Page, AEW Dünya Şampiyonu MJF'e Revolution 2026 için bir Texas Death Match teklif etti. Page, eğer maçı kaybederse bir daha asla AEW Dünya Şampiyonluğu için maça çıkmayacağını belirterek tüm kariyerini riske attı."
+    },
+    {
+      "id": 103,
+      "companyId": 1,
+      "category": "Duyuru",
+      "date": "18 Şub 2026",
+      "headline": "WWE Clash in Italy Torino'da Gerçekleşecek!",
+      "content": "Triple H, 31 Mayıs 2026'da İtalya'nın Torino şehrindeki Inalpi Arena'da tarihin ilk 'Clash in Italy' etkinliğinin yapılacağını resmen açıkladı. Biletlerin Mart ayında satışa çıkacağı bildirildi."
+    },
+    {
+      "id": 102,
+      "companyId": 2,
+      "category": "Haber",
+      "date": "17 Şub 2026",
+      "headline": "Şok Rapor: Chris Jericho'nun AEW Kontratı Donduruldu",
+      "content": "Fightful'dan Sean Ross Sapp'ın raporuna göre, Chris Jericho'nun WWE'ye dönmesini engelleyebilecek bir gelişme yaşandı. Jericho'nun sakatlık nedeniyle kaçırdığı süreler göz önüne alınarak AEW kontratının dondurulduğu ve yıldız ismin bir süre daha AEW bünyesinde kalacağı belirtiliyor."
+    },
+    {
+      "id": 101,
+      "companyId": 3,
+      "category": "Kemer Değişimi",
+      "date": "13 Şub 2026",
+      "headline": "Arianna Grace, TNA Knockouts Dünya Şampiyonu Oldu!",
+      "content": "TNA No Surrender etkinliğinde Arianna Grace, Léi Yǐng Lee'yi mağlup ederek kariyerinin ilk büyük unvanını kazandı. Maç sonunda babası Santino Marella ile yaşadığı gerginlik, Grace'in kemerini korumak için her yolu deneyeceğinin sinyalini verdi."
+    },
+    {
+      "id": 100,
+      "companyId": 2,
+      "category": "Kemer Değişimi",
+      "date": "11 Şub 2026",
+      "headline": "Thekla, AEW Kadınlar Dünyasının Yeni Hakimi",
+      "content": "Dynamite şovunda 'The Toxic Spider' Thekla, Kris Statlander'ı mağlup ederek AEW Kadınlar Dünya Şampiyonu oldu. Thekla, kemeriyle birlikte rakiplerine korku salmaya devam ediyor."
+    },
+    {
+      "id": 99,
+      "companyId": 1,
+      "category": "Ayrılık",
+      "date": "05 Şub 2026",
+      "headline": "Ava, NXT Genel Müdürlüğü Görevinden Ayrıldı",
+      "content": "Simone Johnson (Ava), profesyonel kariyerinde yeni bir yola girmek amacıyla NXT Genel Müdürlüğü görevinden istifa ettiğini açıkladı. WWE, Ava'nın şirketteki katkıları için bir teşekkür mesajı yayınladı."
+    },
+    {
+      "id": 98,
+      "companyId": 1,
+      "category": "Yeni Şampiyon",
+      "date": "08 Şub 2026",
+      "headline": "Joe Hendry, Yeni NXT Şampiyonu!",
+      "content": "Oba Femi'nin boşa çıkarttığı NXT kemeri için düzenlenen maçta Joe Hendry, merdiven maçında Ricky Saints, Dion Lennox, Sean Legacy, Jackson Drake, Shiloh Hill ve Keanu Carver'ı yenerek boşta olan NXT Şampiyonluğu'nu kazandı ve WWE'deki ilk unvanını elde etti."
+    },
+    {
+      "id": 97,
+      "companyId": 2,
+      "category": "Kemer Değişimi",
+      "date": "31 Oca 2026",
+      "headline": "Ciampa'dan Tarihi Başarı: İlk Maçında TNT Şampiyonu!",
+      "content": "AEW Collision şovunda gerçekleşen maçta Tommaso Ciampa, Mark Briscoe'yu Avalanche Psycho Driller hareketiyle mağlup etti. Ciampa, Mercedes Moné'den sonra AEW debut maçında kemer kazanan ikinci isim olarak tarihe geçti."
+    },
+    {
+      "id": 96,
+      "companyId": 1,
+      "category": "Tarihi Veda",
+      "date": "31 Oca 2026",
+      "headline": "Gunther, AJ Styles'ın Kariyerini Bitirdi",
+      "content": "Rumble gecesinin en hüzünlü anında Gunther, AJ Styles'ı pes ettirerek 'Phenomenal One'ın kariyerine son verdi. Styles, maç sonunda botlarını ringde bırakmasa da arenadaki tüm hayranlar tarafından dakikalarca ayakta alkışlandı."
+    },
+    {
+      "id": 95,
+      "companyId": 1,
+      "category": "Sonuçlar",
+      "date": "31 Oca 2026",
+      "headline": "Liv Morgan, Royal Rumble'ı Kazandı!",
+      "content": "Kadınlar Royal Rumble maçında Liv Morgan, son olarak Tiffany Stratton'ı eleyerek kariyerinin ilk Rumble galibiyetini aldı. Morgan, WrestleMania'da şampiyonluk için mücadele edecek."
+    },
+    {
+      "id": 94,
+      "companyId": 1,
+      "category": "Sonuçlar",
+      "date": "31 Oca 2026",
+      "headline": "Royal Rumble 2026: Roman Reigns Zafere Ulaştı!",
+      "content": "30 kişilik dev maçta Roman Reigns, 26. sıradan ringe gelerek zafere ulaştı. Reigns, son olarak Gunther'ı eleyerek WrestleMania 42 ana maçına gitme hakkını elde etti. Reigns'in galibiyeti, Bloodline hikayesinde yeni bir sayfa açtı."
+    },
+    {
+      "id": 93,
+      "companyId": 2,
+      "category": "Transfer",
+      "date": "28 Oca 2026",
+      "headline": "Tommaso Ciampa 'All Elite' Oldu: Dynamite'ta Büyük Debut",
+      "content": "WWE ile yollarını 21 Ocak'ta ayıran Tommaso Ciampa, sadece bir hafta sonra AEW Dynamite şovunda göründü. 'Psycho Killer' lakaplı yıldız, debutuyla birlikte TNT Şampiyonu Mark Briscoe'ya meydan okuyarak hedefini en baştan belli etti."
+    },
+    {
+      "id": 92,
+      "companyId": 1,
+      "category": "Son Maç",
+      "date": "24 Oca 2026",
+      "headline": "SNME: AJ Styles, Shinsuke Nakamura'yı Mağlup Etti",
+      "content": "Saturday Night's Main Event şovunda Shinsuke Nakamura ve AJ Styles karşı karşıya geldi. Nakamura'nın Kinshasa denemelerini boşa çıkaran Styles, Phenomenal Forearm ve Styles Clash kombinasyonuyla galibiyete uzandı. Maç sonunda iki isim birbirine sarılarak saygı gösterisinde bulundu."
+    },
+    {
+      "id": 91,
+      "companyId": 1,
+      "category": "Haber",
+      "date": "20 Oca 2026",
+      "headline": "WWE ve VGW Arasında 50 Milyon Dolarlık Partnerlik",
+      "content": "WWE, sanal oyun dünyasının lideri VGW ile çok yıllı bir sponsorluk anlaşması imzaladı. Anlaşma uyarınca VGW logoları WrestleMania 42 ringinde ve WWE dijital içeriklerinde yoğun şekilde yer alacak."
+    },
+    {
+      "id": 90,
+      "companyId": 3,
+      "category": "Sonuçlar",
+      "date": "17 Oca 2026",
+      "headline": "TNA Genesis: Santana Unvanını Moose'a Karşı Korudu",
+      "content": "Genesis etkinliğinin ana maçında yeni şampiyon Mike Santana, Moose'u sert geçen bir Texas Death Match mücadelesinde yenerek ilk unvan savunmasını başarıyla gerçekleştirdi."
+    },
+    {
+      "id": 89,
+      "companyId": 3,
+      "category": "Geri Dönüş",
+      "date": "15 Oca 2026",
+      "headline": "Elayna Black (Cora Jade), TNA'in AMC Prömiyerinde Şok Bir Dönüş Yaptı",
+      "content": "WWE'den ayrılan ve eski adı Elayna Black'e geri dönen ünlü yıldız, TNA'in AMC kanalındaki ilk 'Thursday Night iMPACT!' şovunda ringlere geri döndü. Daria Rae (Sonya Deville) tarafından tanıtılan Black, TNA Knockouts divizyonunun yeni yüzü olacağını kanıtladı."
+    },
+    {
+      "id": 88,
+      "companyId": 3,
+      "category": "Kemer Değişimi",
+      "date": "15 Oca 2026",
+      "headline": "Mike Santana, AMC Prömiyerinde TNA Dünya Şampiyonu Oldu",
+      "content": "TNA'in AMC'deki ilk canlı yayınında Mike Santana, Frankie Kazarian'ı sürpriz bir roll-up ile mağlup ederek kariyerinin ilk TNA Dünya Şampiyonluğunu kazandı. Santana, şov sonunda TNA'in yeni çağının yüzü olacağını ilan etti."
+    },
+    {
+      "id": 87,
+      "companyId": 3,
+      "category": "TV Anlaşması",
+      "date": "10 Oca 2026",
+      "headline": "TNA Wrestling Resmen AMC Kanalında Yayına Başlıyor",
+      "content": "TNA Wrestling and AMC Networks, 'Thursday Night iMPACT!' şovunun artık AMC kanalında ve AMC+ platformunda eş zamanlı olarak yayınlanacağını duyurdu. Bu anlaşmanın yıllık yaklaşık 10 milyon dolar değerinde olduğu tahmin ediliyor."
+    },
+    {
+      "id": 86,
+      "companyId": 1,
+      "category": "Duyum",
+      "date": "05 Oca 2026",
+      "headline": "Chris Jericho'nun WWE'ye Dönüş İddiaları Güçleniyor",
+      "content": "AEW ile olan sözleşmesinin 2025 sonunda bittiği düşünülen Chris Jericho'nun, RAW şovunda görüleceğine dair spekülasyonlar arttı. WWE yöneticisi Adam Pearce'ın 'duvarları yıkmak' (breaking walls down) üzerine yaptığı açıklamalar hayranları heyecanlandırsa da Jericho henüz bir şovda görünmedi."
+    },
+    {
+      "id": 85,
+      "companyId": 4,
+      "category": "Tarihi Veda",
+      "date": "04 Oca 2026",
+      "headline": "Güneş Batıyor: Hiroshi Tanahashi Profesyonel Güreşe Veda Etti",
+      "content": "Wrestle Kingdom 20'nin ana maçında Kazuchika Okada'yı mağlup eden Hiroshi Tanahashi, 26 yıllık şanlı kariyerini resmen noktaladı. 'The Ace' maçın ardından yaptığı duygusal konuşmada ringi öperek veda etti."
+    },
+    {
+      "id": 84,
+      "companyId": 4,
+      "category": "Sonuçlar",
+      "date": "04 Oca 2026",
+      "headline": "Wrestle Kingdom 20: Yota Tsuji Japonya'nın Yeni Zirvesi Oldu",
+      "content": "Tokyo Dome'da gerçekleştirilen gecede Yota Tsuji, Konosuke Takeshita'yı pes ettirerek IWGP World Heavyweight ve Global kemerlerini birleştirdi."
+    },
+    {
+      "id": 83,
+      "companyId": 1,
+      "category": "Haber",
+      "date": "31 Ara 2025",
+      "headline": "WWE 2025 Finansal Raporu: Netflix Dönemi Rekor Getirdi",
+      "content": "WWE, 2025 yılında Netflix'e geçişin ardından küresel izleyici kitlesinin %40 oranında arttığını raporladı. Reklam gelirleri ve dijital platform abonelikleri, şirketin tarihindeki en kârlı yılı geride bırakmasını sağladı."
+    },
+    {
+      "id": 82,
+      "companyId": 2,
+      "category": "Kemer Değişimi",
+      "date": "28 Ara 2025",
+      "headline": "MJF Yeniden Zirvede: Worlds End'de İkinci Kez Şampiyon!",
+      "content": "AEW Worlds End ana maçında Maxwell Jacob Friedman (MJF); Samoa Joe, Hangman Page ve Swerve Strickland'ı dörtlü maçta mağlup ederek ikinci kez AEW Dünya Şampiyonu oldu. MJF, Casino Gauntlet kontratını kullanarak girdiği maçta Joe'nun 36 günlük kısa hükümdarlığına son verdi."
+    },
+    {
+      "id": 81,
+      "companyId": 2,
+      "category": "Kemer Değişimi",
+      "date": "28 Ara 2025",
+      "headline": "Jon Moxley, Continental Classic 2025'in Kazananı Oldu",
+      "content": "Jon Moxley, finalde Kazuchika Okada'yı mağlup ederek 2025 Continental Classic turnuvasını kazandı ve yeni Continental Şampiyonu oldu. Bu zaferle Moxley, Okada'nın 647 günlük devasa kemer saltanatını da noktalamış oldu."
+    },
+    {
+      "id": 80,
+      "companyId": 1,
+      "category": "Kemer Değişimi",
+      "date": "26 Ara 2025",
+      "headline": "Carmelo Hayes, Ilja Dragunov'un Hükümdarlığına Son Vererek Yeni ABD Şampiyonu Oldu",
+      "content": "SmackDown'ın yıl sonu şovunda Carmelo Hayes, Ilja Dragunov'un 70 günlük dominant ABD Şampiyonluğu dönemini bitirdi. Yaklaşık 21 dakika süren teknik randevuda Hayes, Dragunov'un üst iplerden yaptığı atlayışı havada yakalayıp 'Nothing But Net' ile maçı bitirdi. Maç sonunda Dragunov, halefine saygı göstererek kemeri bizzat Hayes'in beline taktı."
+    },
+    {
+      "id": 79,
+      "companyId": 1,
+      "category": "Maç Duyurusu",
+      "date": "23 Ara 2025",
+      "headline": "WWE RAW’da Şampiyonluk Şöleni: Gelecek İki Hafta İçin 5 Dev Kemer Maçı Duyuruldu!",
+      "content": "WWE, önümüzdeki iki hafta boyunca Monday Night RAW şovlarında gerçekleşecek olan 5 büyük unvan maçını resmen açıkladı. 29 Aralık'taki yılın son RAW şovunda Stephanie Vaquer, Kadınlar Dünya Şampiyonluğu unvanını Nikki Bella ve Raquel Rodriguez'e karşı korumaya çalışırken; AJ Styles & Dragon Lee ikilisi Dünya Takım Şampiyonluğu için The Usos ile karşılaşacak. 5 Ocak'taki yeni yılın ilk RAW şovunda ise CM Punk vs. Bron Breakker (Dünya Ağırsiklet Şampiyonluğu), Maxxine Dupri vs. Becky Lynch (Kadınlar Kıtalararası Şampiyonluğu) ve Kabuki Warriors vs. Rhea Ripley & Iyo Sky (WWE Kadınlar Takım Şampiyonluğu) unvan maçları olacak."
+    },
+    {
+      "id": 78,
+      "companyId": 1,
+      "category": "Belgesel",
+      "date": "23 Ara 2025",
+      "headline": "Netflix'ten Dev Hulk Hogan Projesi",
+      "content": "Netflix Spor Bölümü Başkan Yardımcısı Gabe Spitzer, efsanevi güreşçi Hulk Hogan hakkında kapsamlı bir belgeselin yolda olduğunu doğruladı. Temmuz 2025'te aramızdan ayrılan Hogan ile vefatından kısa bir süre önce yaklaşık 20 saatlik çekim yapıldığını belirten Spitzer, 'The Varsity' programında yaptığı açıklamada projenin son derece samimi ve çarpıcı olacağını vurguladı. Belgeselin, 'Hulkamania' efsanesinin daha önce hiç görülmemiş kişisel anlarını izleyiciyle buluşturması bekleniyor."
+    },
+    {
+      "id": 77,
+      "companyId": 4,
+      "category": "Röportaj",
+      "date": "23 Ara 2025",
+      "headline": "Hiroshi Tanahashi’den Korakuen Hall’da Duygusal Veda: 'Her Şeyimi Verdim'",
+      "content": "NJPW efsanesi Hiroshi Tanahashi, Korakuen Hall’daki veda maçının ardından duygularını paylaşırken gözyaşlarına hakim olmakta zorlandı. Kariyerinin 26. yılında olduğunu hatırlatan Tanahashi: 'Zaman nasıl bu kadar hızlı geçti anlamıyorum. Sanırım bunun tek sebebi, profesyonel güreşe her şeyimi vermiş olmam' açıklamasında bulunarak hayranlarına veda etti."
+    },
+    {
+      "id": 76,
+      "companyId": 1,
+      "category": "Röportaj",
+      "date": "23 Ara 2025",
+      "headline": "Logan Paul: WWE'de Güreşmek Floyd Mayweather ile Dövüşmekten Çok Daha Zor",
+      "content": "Logan Paul, ESPN'in 'First Take' programında profesyonel güreşi boksla kıyasladı. WWE'nin Mayweather ile dövüşmekten fersah fersah daha zor olduğunu belirten Paul: 'Boks zor ama güreş, zihninizin ve vücudunuzun her parçasını kullanmanızı gerektiren 360 derecelik bir beceri seti istiyor. Bu, şimdiye kadar yaptığım en zor şey' açıklamasında bulundu."
+    },
+    {
+      "id": 75,
+      "companyId": 1,
+      "category": "Röportaj",
+      "date": "23 Ara 2025",
+      "headline": "Je’Von Evans Hayalindeki Maçları Açıkladı: Listede İki Efsane Var!",
+      "content": "WWE'nin yetenekli genç yıldızı Je’Von Evans, katıldığı röportajda gelecekte gerçekleştirmeyi en çok istediği 'hayalindeki maçları' paylaştı. Evans, sektörün iki dev ismi CM Punk ve Rey Mysterio ile ringe çıkmanın kariyer hedefleri arasında en üst sırada yer aldığını belirtti. Genç güreşçinin bu açıklamaları, hayranları arasında şimdiden büyük bir heyecan yarattı."
+    },
+    {
+      "id": 74,
+      "companyId": 1,
+      "category": "Duyuru",
+      "date": "23 Ara 2025",
+      "headline": "WWE Spiker Masasında Yeni Dönem: RAW ve SmackDown Kadroları Belli Oldu!",
+      "content": "WWE'de 2026 yılının ilk haftasından itibaren spiker masalarında köklü bir değişim yaşanacak. PWInsider'ın haberine göre, Michael Cole ve Corey Graves ikilisi 5 Ocak 2026 tarihinden itibaren yeniden Monday Night RAW’ın sesi olacak. Friday Night SmackDown tarafında ise mikrofon başına 2 Ocak 2026 itibarıyla Joe Tessitore ve Wade Barrett ikilisi geçecek.",
+      "image": ""
+    },
+    {
+      "id": 73,
+      "companyId": 3,
+      "category": "Röportaj",
+      "date": "22 Ara 2025",
+      "headline": "Jeff Hardy: John Cena'nın Vedası Tam Anlamıyla İlham Verici",
+      "content": "Jeff Hardy, John Cena'nın emekliliği hakkında duygusal açıklamalarda bulundu. Cena'nın varlığını ve kariyerini WWE'ye adamasının çok etkileyici olduğunu belirten Hardy; veda maçındaki Sleeper Hold anını, Cena'nın yüzündeki tebessümü ve son yılında sergilediği 'Code Red' gibi yüksek tempolu performansını hayranlıkla takip ettiğini dile getirdi."
+    },
+    {
+      "id": 72,
+      "companyId": 1,
+      "category": "Röportaj",
+      "date": "22 Ara 2025",
+      "headline": "Roxanne Perez'den AJ Lee İtirafı",
+      "content": "Roxanne Perez, AJ Lee'nin kendisine WWE süperstarı olmanın mümkün olduğunu kanıtlayan kişi olduğunu ve en büyük ilham kaynağı olduğunu açıkladı."
+    },
+    {
+      "id": 71,
+      "companyId": 2,
+      "category": "Röportaj",
+      "date": "22 Ara 2025",
+      "headline": "Harley Cameron: AEW Benim Yerim",
+      "content": "Harley Cameron, güreş yolculuğunun başında WWE'den yardım aldığını kabul ederek teşekkür etti ancak AEW'de olduğu için kendini şanslı hissettiğini belirtti. Willow ile kazandığı Takım Şampiyonluğu'ndan gurur duyduğunu söyleyen Cameron, 'Evren size hayır dediğinde başka planları vardır' dedi."
+    },
+    {
+      "id": 70,
+      "companyId": 2,
+      "category": "Röportaj",
+      "date": "22 Ara 2025",
+      "headline": "Harley Cameron: AEW Kadınlar Bölümü Her Zamankinden Daha Güçlü",
+      "content": "Harley Cameron, AEW'nin kadınlar bölümünün her zamankinden daha güçlü olduğunu vurguladı. Soyunma odasındaki bağlılığa ve Japonya'dan gelen yeni isimlerin kattığı farklı stillere dikkat çeken Cameron: 'Blood and Guts bunun bir kanıtıydı; şu anda sahip olduğumuz kadınların, oynadığımız oyunun ve gösterdiğimiz çabaların harika bir vitriniydi' açıklamasında bulundu."
+    },
+    {
+      "id": 69,
+      "companyId": 2,
+      "category": "Açıklama",
+      "date": "22 Ara 2025",
+      "headline": "Tony Khan: MJF'in Dönüşü ve Kemer Yarışına Katılması Çok Heyecan Verici",
+      "content": "Tony Khan, MJF'in AEW'ye dönmesinden büyük mutluluk duyduğunu ifade etti. MJF'in Worlds End'deki AEW Dünya Şampiyonluk maçına dahil olmasının heyecan verici olduğunu belirten Khan, bu durumun maça bambaşka bir boyut ve derinlik kattığını vurguladı."
+    },
+    {
+      "id": 68,
+      "companyId": 2,
+      "category": "Açıklama",
+      "date": "22 Ara 2025",
+      "headline": "AEW'nin 2025 Transfer Stratejisi",
+      "content": "Tony Khan, bu yılki serbest oyuncu döneminde amacın 'büyük hamleler' yapmaktan ziyade AEW yapısını tamamlayacak isimleri getirmek olduğunu söyledi. Speedball Mike Bailey, Kevin Knight ve Thekla'nın AEW'ye mükemmel uyum sağladığını vurguladı."
+    },
+    {
+      "id": 67,
+      "companyId": 2,
+      "category": "Açıklama",
+      "date": "22 Ara 2025",
+      "headline": "Darby Allin'in Eksikliği Continental Classic'i Etkiledi",
+      "content": "Tony Khan, Darby Allin'in sakatlık nedeniyle Continental Classic turnuvasından çıkarılmasının takvimde büyük değişikliklere yol açtığını ve bu durumun turnuvanın akışını geçen yılki Juice Robinson sakatlığından daha fazla etkilediğini açıkladı."
+    },
+    {
+      "id": 66,
+      "companyId": 2,
+      "category": "Açıklama",
+      "date": "22 Ara 2025",
+      "headline": "Khan: Babes of Wrath AEW İçin Harika Temsilciler",
+      "content": "Tony Khan, Willow ve Harley'nin turnuvada yer alma şansını hak ettiklerini ve şampiyon olmak için çok çalıştıklarını söyledi. Seyircinin ikiliyi sevdiğini belirten Khan, onları AEW'nin fantastik temsilcileri olarak tanımladı."
+    },
+    {
+      "id": 65,
+      "companyId": 2,
+      "category": "Açıklama",
+      "date": "22 Ara 2025",
+      "headline": "Andrade AEW Yolcusu Mu?",
+      "content": "Andrade'nin NJPW Wrestle Kingdom 20 için duyurulmasının ardından konuşan Tony Khan, Andrade'nin AEW'ye geri dönmesini istediğini ve iki taraf arasında saygı olduğunu belirtti. Khan, Andrade'nin bir sonraki adımını yakından takip ettiklerini ekledi."
+    },
+    {
+      "id": 64,
+      "companyId": 4,
+      "category": "Geri Dönüş",
+      "date": "22 Ara 2025",
+      "headline": "Andrade NJPW'ye 'La Sombra' Olarak Dönüyor!",
+      "content": "NJPW Road to Tokyo Dome etkinliğinde yayınlanan bir video mesajla Andrade, United Empire'ın yeni üyesi olarak duyuruldu. 4 Ocak'taki Wrestle Kingdom 20'de eski adı olan 'La Sombra' ile 10 kişilik bir takım maçında ringe çıkacak."
+    },
+    {
+      "id": 63,
+      "companyId": 2,
+      "category": "Açıklama",
+      "date": "21 Ara 2025",
+      "headline": "MJF'ten WWE Çıkışı: Tarihin En Ünlü İsim Benim",
+      "content": "MJF, tarihte WWE ile hiç sözleşme imzalamamış olan en ünlü profesyonel güreşçinin kendisi olduğu konusunda güçlü bir argüman sunulabileceğine inanıyor."
+    },
+    {
+      "id": 62,
+      "companyId": 1,
+      "category": "Kazanç",
+      "date": "21 Ara 2025",
+      "headline": "The Rock'ın TKO Kazancı 80 Milyon Doları Aştı",
+      "content": "Dwayne 'The Rock' Johnson'ın TKO yönetim kuruluna katıldığından beri son iki yılda 80 milyon dolardan fazla kazandığı bildirildi. Bu rakama merchandise ve WrestleMania ödemeleri dahil değil."
+    },
+    {
+      "id": 61,
+      "companyId": 1,
+      "category": "Röportaj",
+      "date": "21 Ara 2025",
+      "headline": "Gunther: AJ Styles ile 2026'da Maç Harika Olur",
+      "content": "The Ringer Wrestling Show'da konuşan Gunther, 2026'da AJ Styles ile karşılaşma fikrine sıcak baktığını söyledi: 'AJ kesinlikle TNA tarihinin en iyi cruiserweightlerinden biri. Bu harika bir maç olurdu'."
+    },
+    {
+      "id": 60,
+      "companyId": 7,
+      "category": "Sürpriz Konuk",
+      "date": "20 Ara 2025",
+      "headline": "Canelo Álvarez Guerra de Titanes'te",
+      "content": "Dünyaca ünlü boks efsanesi Canelo Álvarez, memleketi Guadalajara'da düzenlenen dev etkinliği ring kenarından takip etti. Hayranların yoğun ilgi gösterdiği efsane boksör, şovun en dikkat çeken konuklarından biri oldu."
+    },
+    {
+      "id": 59,
+      "companyId": 7,
+      "category": "Geri Dönüş",
+      "date": "20 Ara 2025",
+      "headline": "Omos'tan Vikingo'ya Destek: Dragon Lee Mağlup",
+      "content": "El Hijo del Vikingo ve Dragon Lee arasındaki karşılaşmada WWE süperstarı Omos ringe girerek Dragon Lee’ye saldırdı. Omos'un bu müdahalesinden yararlanan Vikingo, maçı kazanan isim oldu."
+    },
+    {
+      "id": 58,
+      "companyId": 7,
+      "category": "Geri Dönüş",
+      "date": "20 Ara 2025",
+      "headline": "Penta Geri Döndü, Dominik Mysterio Sakatlandı",
+      "content": "Guerra de Titanes ana maçında Penta sürpriz bir şekilde ringe gelerek Dominik Mysterio ve El Grande Americano’ya saldırdı. Penta'nın bu müdahalesiyle maçı Rey Mysterio ve Rey Fenix ikilisi kazandı. Maç sonunda Dominik Mysterio'nun omzundan ciddi bir sakatlık yaşadığı açıklandı."
+    },
+    {
+      "id": 57,
+      "companyId": 1,
+      "category": "Röportaj",
+      "date": "20 Ara 2025",
+      "headline": "Flair: Trish Tüm Zamanların En İyisi",
+      "content": "Charlotte Flair verdiği röportajda, Trish Stratus'u tüm zamanların en iyisi (GOAT) olarak nitelendirdi. Flair, Stratus'un mirasının kadın güreşini temelden değiştirdiğini vurguladı."
+    },
+    {
+      "id": 56,
+      "companyId": 4,
+      "category": "Açıklama",
+      "date": "19 Ara 2025",
+      "headline": "Tsuji'den NJPW'ye AEW Uyarısı",
+      "content": "Yota Tsuji, Konosuke Takeshita'nın şampiyonluk saltanatının devam etmesi halinde NJPW'nun AEW için bir 'çiftlik' haline gelmesinden endişe duyduğunu açıkladı."
+    },
+    {
+      "id": 55,
+      "companyId": 1,
+      "category": "Röportaj",
+      "date": "19 Ara 2025",
+      "headline": "Becky Lynch'ten Cena'ya Gönderme",
+      "content": "Busted Open Radio'ya konuşan Becky Lynch, pes ettiği iddialarını reddederek John Cena'ya göndermede bulundu: \"Özür bekliyorum... Ben John Cena değilim. Ben asla vazgeçmem.\""
+    },
+    {
+      "id": 54,
+      "companyId": 1,
+      "category": "Röportaj",
+      "date": "19 Ara 2025",
+      "headline": "Rollins: Hak Ettiğim Şampiyonluk",
+      "content": "ClutchPoints'e konuşan Seth Rollins, dönüşündeki asıl hedefinin unvan olduğunu söyledi: \"Asıl hedefim Dünya Ağırsiklet Şampiyonluğu. Çünkü o kemeri asla kaybetmedim.\""
+    },
+    {
+      "id": 53,
+      "companyId": 3,
+      "category": "İhanet",
+      "date": "18 Ara 2025",
+      "headline": "Arianna Grace'den Şok İhanet!",
+      "content": "TNA iMPACT! şovunda Arianna Grace, babası Santino Marella'ya saldırarak ona bir 'low blow' vurdu ve nişanlısı Stacks'in tarafına geçerek NXT safına katıldığını ilan etti."
+    },
+    {
+      "id": 52,
+      "companyId": 1,
+      "category": "Röportaj",
+      "date": "18 Ara 2025",
+      "headline": "Cena: Gunther Matı Kutsal Sayıyor",
+      "content": "John Cena, Gunther hakkında konuştu: 'Matı kutsal sayan biriyle aynı ringde olmaktan onur duydum. Gunther sert ve saf vuruyor, tamamen bu 20x20'lik kutu ile ilgili.'"
+    },
+    {
+      "id": 51,
+      "companyId": 1,
+      "category": "Röportaj",
+      "date": "18 Ara 2025",
+      "headline": "Cena: Travis Scott ve The Rock Kalsaydı...",
+      "content": "John Cena, The Rock ve Travis Scott 2025'te kalmaya devam etseydi, Farewell Tour kapsamında Randy Orton, CM Punk, AJ Styles, Logan Paul ve Cody Rhodes gibi isimlerle yaptığı unutulmaz maçların asla gerçekleşemeyeceğini belirtti."
+    },
+    {
+      "id": 50,
+      "companyId": 1,
+      "category": "Röportaj",
+      "date": "18 Ara 2025",
+      "headline": "Cena'nın Vedası: Huzur İçinde Gidiş",
+      "content": "Ringdeki son anlarını anlatan John Cena, izleyiciyle sessiz bir vedalaşma yaşadığını söyledi: 'Sanki son nefesimi veriyormuşum gibi bir mücadele içindeydik. Herkes sevdiklerine veda edebilecek kadar uzun süre hayata tutunmaya çalışır. O an, huzur içinde gidişti.'"
+    },
+    {
+      "id": 49,
+      "companyId": 1,
+      "category": "Röportaj",
+      "date": "18 Ara 2025",
+      "headline": "Cena: Kameranın Yüzünüzde Kalması Şart",
+      "content": "John Cena, What Do You Wanna Talk About podcastinde kötü adam rolüne büründüğü sırada kameranın yüzünde kalması fikrinin kendisine ait olduğunu açıkladı: 'Yüzümde düşündüğünüzden daha uzun süre kalın. Söylediğim tek şey bu. Garip hissettirecek ama sadece kalın.'"
+    },
+    {
+      "id": 48,
+      "companyId": 1,
+      "category": "Röportaj",
+      "date": "18 Ara 2025",
+      "headline": "Gunther: Eğlence Yıldızları Şart",
+      "content": "The Masked Man Show'a konuşan Gunther, John Cena ve Jey Uso gibi eğlence odaklı isimlerin varlığından memnun olduğunu söyledi: \"Eğer onlar olmasaydı, mahvedecek bir parti olmazdı.\""
+    },
+    {
+      "id": 47,
+      "companyId": 1,
+      "category": "Röportaj",
+      "date": "18 Ara 2025",
+      "headline": "Gunther: Cena'nın Mesajı Bu",
+      "content": "The Masked Man Show'a konuşan Gunther, Cena'nın gülümsemesi hakkında, 'Vermek istediği mesaj buydu ve bu onun hakkı. Sonucu değiştirmez' dedi."
+    },
+    {
+      "id": 46,
+      "companyId": 1,
+      "category": "Röportaj",
+      "date": "17 Ara 2025",
+      "headline": "Gunther'dan Sert Yanıt",
+      "content": "Cena'nın vedasına üzülen hayranlara seslenen Gunther: 'Ağlamayı kesin, buna katlanmak zorundasınız. Her şeyin bir sonu vardır, sadece sosisin iki sonu vardır' dedi."
+    },
+    {
+      "id": 45,
+      "companyId": 1,
+      "category": "Röportaj",
+      "date": "17 Ara 2025",
+      "headline": "Gunther: Cena ile Goldberg Kıyaslanamaz",
+      "content": "Inside The Ring'e konuşan Gunther, emeklilik maçları arasındaki farka değindi: \"Goldberg büyük bir isim ama John Cena'nın temsil ettikleriyle kıyaslanamaz.\""
+    },
+    {
+      "id": 44,
+      "companyId": 2,
+      "category": "Geri Dönüş",
+      "date": "17 Ara 2025",
+      "headline": "MJF Manchester'da Geri Dönödü!",
+      "content": "Holiday Bash şovunda aylar süren sessizliğini bozarak geri dönen MJF, kontratını nakde çevirerek Worlds End ana maçını resmi olarak dörtlü bir mücadeleye dönüştürdü."
+    },
+    {
+      "id": 43,
+      "companyId": 1,
+      "category": "Ayrılık",
+      "date": "16 Ara 2025",
+      "headline": "Mick Foley WWE'den Ayrılıyor",
+      "content": "Hardcore efsanesi Mick Foley, WWE'nin Donald Trump ile olan yakın ilişkisi nedeniyle şirketten ayrılacağını açıkladı."
+    },
+    {
+      "id": 42,
+      "companyId": 2,
+      "category": "Röportaj",
+      "date": "16 Ara 2025",
+      "headline": "Kyle Fletcher: Kendi Yolumdayım",
+      "content": "Chris Van Vliet'e konuşan Kyle Fletcher, Ospreay'in gölgesinden kurtulma sürecini anlattı: 'Başta Ospreay'e benzetilmek güzeldi ama artık kimsenin ikincisi olmak istemiyorum. Saçlarımı kazıttıktan sonra gelen Randy Orton benzetmeleri havalı ama hedefim kendi mirasımı inşa etmek.'"
+    },
+    {
+      "id": 41,
+      "companyId": 7,
+      "category": "Sakatlık",
+      "date": "16 Ara 2025",
+      "headline": "Penta Sakatlandı, Yerine Rey Mysterio",
+      "content": "Penta, sakatlığı nedeniyle maçtan çekildi. Rey Fenix'in partneri olarak Rey Mysterio yer alacak."
+    },
+    {
+      "id": 40,
+      "companyId": 4,
+      "category": "Tarihi Başarı",
+      "date": "16 Ara 2025",
+      "headline": "MVP Saya Kamitani",
+      "content": "Saya Kamitani, 2025 Tokyo Sports MVP ödülünü kazandı! Bu ödülü kazanan tarihteki ilk kadın güreşçi oldu."
+    },
+    {
+      "id": 39,
+      "companyId": 2,
+      "category": "Duyum",
+      "date": "16 Ara 2025",
+      "headline": "Sting'in Oğlu AEW Yolunda",
+      "content": "AEW'den bir kaynak, Steven Borden'ın kısa süre içinde AEW ile sözleşme imzalamasının beklendiğini söyledi."
+    },
+    {
+      "id": 38,
+      "companyId": 1,
+      "category": "Kemer Değişimi",
+      "date": "16 Ara 2025",
+      "headline": "Thea Hail Yeni Şampiyon!",
+      "content": "NXT'de sürpriz bir sonuçla Thea Hail, Blake Monroe'yu mağlup ederek yeni NXT Kadınlar Kuzey Amerika Şampiyonu oldu."
+    },
+    {
+      "id": 37,
+      "companyId": 1,
+      "category": "Kulis",
+      "date": "16 Ara 2025",
+      "headline": "Şok İddia: Şampiyonluk Hata Mıydı?",
+      "content": "Thea Hail'in kemer zaferinin aslında planlanmadığı, Blake Monroe'nun nefesinin kesilmesi sonucu tuştan kalkamadığı iddia edildi."
+    },
+    {
+      "id": 36,
+      "companyId": 1,
+      "category": "Maç Duyurusu",
+      "date": "16 Ara 2025",
+      "headline": "Leon Slater vs Oba Femi",
+      "content": "Leon Slater, Myles Borne'u yenerek NXT Şampiyonluğu için bir numaralı aday oldu. Oba Femi ile New Year's Evil etkinliğinde karşılaşacak."
+    },
+    {
+      "id": 35,
+      "companyId": 1,
+      "category": "Röportaj",
+      "date": "16 Ara 2025",
+      "headline": "Rollins: Stomp'u Çaldım",
+      "content": "Seth Rollins, Stomp hareketini Alex Shelley ve Naomichi Marufuji'den 'çaldığını' ve TJ Wilson'ın tavsiyesiyle bitirici yaptığını açıkladı."
+    },
+    {
+      "id": 34,
+      "companyId": 1,
+      "category": "Röportaj",
+      "date": "16 Ara 2025",
+      "headline": "Rollins: Hedefim NFL ve WWE",
+      "content": "Games With Names podcast'ine katılan Seth Rollins, emekliliğinden sonra Bears maçlarını sunmak ve WWE'de kararları veren kişi olmak istediğini paylaştı."
+    },
+    {
+      "id": 33,
+      "companyId": 4,
+      "category": "Resmiyet",
+      "date": "15 Ara 2025",
+      "headline": "Tanahashi vs Okada Main Event Oldu",
+      "content": "Hiroshi Tanahashi'nin Kazuchika Okada'ya karşı yapacağı emeklilik maçı, Wrestle Kingdom 20'nin resmi Main Event'i olarak duyuruldu. Bu karşılaşma, Yota Tsuji vs Konosuke Takeshita maçının önüne geçerek şovun kapanışını yapacak."
+    },
+    {
+      "id": 32,
+      "companyId": 1,
+      "category": "Sürpriz",
+      "date": "15 Ara 2025",
+      "headline": "Gizemli İsim Austin Theory",
+      "content": "The Vision'a yardım eden gizemli ismin Austin Theory olduğu ortaya çıktı."
+    },
+    {
+      "id": 31,
+      "companyId": 2,
+      "category": "Duyuru",
+      "date": "15 Ara 2025",
+      "headline": "AEW Dynasty Tarihi Duyuruldu",
+      "content": "AEW Dynasty, 12 Nisan Pazar günü Vancouver'daki Rogers Arena'da gerçekleşecek!"
+    },
+    {
+      "id": 30,
+      "companyId": 4,
+      "category": "Tarihi Başarı",
+      "date": "14 Ara 2025",
+      "headline": "ZSJ Tarih Yazdı",
+      "content": "Zack Sabre Jr., Hirooki Goto ve Tetsuya Naito'ya katılarak G1 Climax, New Japan Cup ve World Tag League üçlemesini kazanan nadir güreşçilerden biri oldu."
+    },
+    {
+      "id": 29,
+      "companyId": 1,
+      "category": "Resmiyet",
+      "date": "14 Ara 2025",
+      "headline": "Cena Alumni Bölümünde",
+      "content": "John Cena, WWE'nin internet sitesinde eski çalışanlar bölümüne taşındı."
+    },
+    {
+      "id": 28,
+      "companyId": 2,
+      "category": "Duyuru",
+      "date": "13 Ara 2025",
+      "headline": "AEW Dark Geri Dönüyor",
+      "content": "Tony Khan, AEW'nin bu gece yıllar sonra ilk AEW Dark bölümünün çekimlerine başlayacağını açıkladı."
+    },
+    {
+      "id": 27,
+      "companyId": 1,
+      "category": "Sürpriz",
+      "date": "13 Ara 2025",
+      "headline": "Videoda Vince McMahon Sürprizi",
+      "content": "John Cena'nın veda videosunda Vince McMahon'ın arşiv görüntülerine yer verildi."
+    },
+    {
+      "id": 26,
+      "companyId": 1,
+      "category": "Tarihi Veda",
+      "date": "13 Ara 2025",
+      "headline": "Bir Devrin Sonu: John Cena Ringlere Veda Etti",
+      "content": "Kariyerinin son maçında Gunther'a karşı mücadele eden John Cena, rakibine pes ederek mağlup oldu. 20 yıl aradan sonra ilk kez pes ederek kaybeden Cena, bu tarihi maçın ardından eldivenlerini ringin ortasına bırakarak efsanevi güreş kariyerini resmen sonlandırdı."
+    },
+    {
+      "id": 25,
+      "companyId": 1,
+      "category": "Tahmin",
+      "date": "12 Ara 2025",
+      "headline": "2026: Efsanelerin Vedası",
+      "content": "2026 yılında Brock Lesnar, Chris Jericho (WWE'ye dönerse) ve emekliliği doğrulanan AJ Styles'ın kariyerlerini sonlandırması bekleniyor."
+    },
+    {
+      "id": 24,
+      "companyId": 4,
+      "category": "Gişe Rekoru",
+      "date": "12 Ara 2025",
+      "headline": "Wrestle Kingdom Kapalı Gişe",
+      "content": "Wrestle Kingdom'ın biletleri resmen tükendi, Tokyo Dome'da 50.000'den fazla izleyici bekleniyor."
+    },
+    {
+      "id": 23,
+      "companyId": 1,
+      "category": "Duyum",
+      "date": "12 Ara 2025",
+      "headline": "WWE İtalya Yolcusu Mu?",
+      "content": "Backstage kaynaklarına göre WWE, Mayıs 2026 için İtalya'da büyük bir PLE etkinliği düzenlemeyi planlıyor."
+    },
+    {
+      "id": 22,
+      "companyId": 1,
+      "category": "Duyuru",
+      "date": "12 Ara 2025",
+      "headline": "SmackDown Yeniden 3 Saat",
+      "content": "WWE, SmackDown'ın 2 Ocak 2026'daki bölümden itibaren 3 saatlik yayın süresine geri döneceğini resmen duyurdu."
+    },
+    {
+      "id": 21,
+      "companyId": 3,
+      "category": "Ayrılık",
+      "date": "10 Ara 2025",
+      "headline": "Masha Slamovich TNA'den Ayrıldı",
+      "content": "Sözleşmesi bir ay önce sona eren Masha Slamovich, bugün itibarıyla TNA'in resmi kadro listesinden çıkarıldı."
+    },
+    {
+      "id": 20,
+      "companyId": 2,
+      "category": "Saygı Duruşu",
+      "date": "10 Ara 2025",
+      "headline": "Joe'dan Cena'ya Veda",
+      "content": "Samoa Joe, emekliliğe hazırlanan John Cena'ya saygı duruşu olarak Dynamite'ta STF hareketini uyguladı."
+    },
+    {
+      "id": 19,
+      "companyId": 5,
+      "category": "Tarihi Başarı",
+      "date": "10 Ara 2025",
+      "headline": "Athena'dan 3 Yıllık Hükümdarlık",
+      "content": "AAthena, ROH Kadınlar Dünya Şampiyonu olarak tam 3. yılını doldurdu ve modern güreş tarihinin en dominant saltanatına imza attı."
+    },
+    {
+      "id": 18,
+      "companyId": 2,
+      "category": "Tarihi An",
+      "date": "10 Ara 2025",
+      "headline": "AEW'de İlk Kadın Takım Şampiyonları",
+      "content": "Babes of Wrath, Dynamite şovunda AEW tarihinin İLK Kadınlar Dünya Takım Şampiyonu olarak isimlerini tarihe yazdı!"
+    },
+    {
+      "id": 17,
+      "companyId": 1,
+      "category": "Magazin",
+      "date": "10 Ara 2025",
+      "headline": "Chalamet'in Favorisi: ECW",
+      "content": "Timothée Chalamet, 'What Do You Wanna Talk About' programında tüm zamanların en sevdiği PPV'nin ECW One Night Stand 2006 olduğunu açıkladı."
+    },
+    {
+      "id": 16,
+      "companyId": 1,
+      "category": "Duyuru",
+      "date": "10 Ara 2025",
+      "headline": "WWE: UNREAL 2. Sezon",
+      "content": "WWE: UNREAL' dizisinin merakla beklenen 2. sezonu resmen duyuruldu. Yapım, 20 Ocak 2026'da Netflix'te gösterime girecek."
+    },
+    {
+      "id": 15,
+      "companyId": 6,
+      "category": "Sürpriz Konuk",
+      "date": "09 Ara 2025",
+      "headline": "Bad Bunny Arena Mexico'da",
+      "content": "Dünyaca ünlü rap yıldızı Bad Bunny, CMLL Martes de Arena Mexico şovunu taktığı Místico maskesiyle en önden takip etti."
+    },
+    {
+      "id": 14,
+      "companyId": 1,
+      "category": "Övgü",
+      "date": "09 Ara 2025",
+      "headline": "Cena: AJ Styles En İyisi",
+      "content": "John Cena, Chris Van Vliet'e verdiği röportajda AJ Styles için \"O, bu işi şimdiye kadar yapanların en iyisi\" diyerek ezeli rakibini onurlandırdı."
+    },
+    {
+      "id": 13,
+      "companyId": 1,
+      "category": "Sözleşme",
+      "date": "09 Ara 2025",
+      "headline": "Cena ile 5 Yıl Daha",
+      "content": "WWE YouTube kanalında konuşan John Cena, şirketle 5 yıllık yeni bir elçilik sözleşmesi imzaladığını resmen duyurdu."
+    },
+    {
+      "id": 12,
+      "companyId": 1,
+      "category": "Dijital Arşiv",
+      "date": "08 Ara 2025",
+      "headline": "WWE Kütüphanesi YouTube'da",
+      "content": "Kaynaklara göre, devasa WWE kütüphanesinin içeriklerinin çeşitli YouTube kanallarında yavaş yavaş kullanıma sunulması bekleniyor."
+    },
+    {
+      "id": 11,
+      "companyId": 1,
+      "category": "Geri Dönüş",
+      "date": "06 Ara 2025",
+      "headline": "Don NXT'ye Geri Dönüdü!",
+      "content": "Tony D'Angelo, Deadline'da şok bir dönüşle Je'Von Evans'a saldırdı, ardından Oba Femi ile sert bir bakışma yaşadı."
+    },
+    {
+      "id": 10,
+      "companyId": 1,
+      "category": "Zafer",
+      "date": "06 Ara 2025",
+      "headline": "Iron Survivors: Evans & Grey",
+      "content": "Je'Von Evans ve Kendal Grey, NXT Deadline etkinliğinde Iron Survivor Challenge maçlarını kazanarak büyük bir zafere imza attılar."
+    },
+    {
+      "id": 9,
+      "companyId": 1,
+      "category": "Şampiyon & Meydan Okuma",
+      "date": "06 Ara 2025",
+      "headline": "Oba Femi Şampiyon! Sırada Cody Var",
+      "content": "Ricky Saints'i yenerek yeni NXT Şampiyonu olan Oba Femi, zaferinin hemen ardından haftaya Saturday Night's Main Event'te Cody Rhodes ile karşılaşacağını duyurdu."
+    },
+    {
+      "id": 8,
+      "companyId": 5,
+      "category": "Tarihi Başarı",
+      "date": "05 Ara 2025",
+      "headline": "Deonna Purrazzo İlk Pure Şampiyonu",
+      "content": "Purrazzo, Billie Starkz'ı yenerek tarihin ilk ROH Kadınlar Pure Şampiyonu oldu."
+    },
+    {
+      "id": 7,
+      "companyId": 5,
+      "category": "Kemer Değişimi",
+      "date": "05 Ara 2025",
+      "headline": "Red Velvet Kemeri Geri Aldı",
+      "content": "Red Velvet, ROH Kadınlar TV Şampiyonluğunu geri kazandı! Mercedes Moné, 13 unvanından ilkini kaybederek serisini bozdu."
+    },
+    {
+      "id": 6,
+      "companyId": 1,
+      "category": "Resmiyet",
+      "date": "05 Ara 2025",
+      "headline": "GUNTHER vs Cena: Son Maç",
+      "content": "GUNTHER, SmackDown'da LA Knight'ı yenerek John Cena'nın emeklilik maçındaki son rakibi olma hakkını kazandı."
+    },
+    {
+      "id": 5,
+      "companyId": 1,
+      "category": "Vefat",
+      "date": "02 Ara 2025",
+      "headline": "Larry Vefat Etti",
+      "content": "CM Punk, Instagram üzerinden yaptığı duygusal paylaşımla sadık dostu köpeği Larry'nin vefat ettiğini duyurdu."
+    },
+    {
+      "id": 4,
+      "companyId": 3,
+      "category": "TV Anlaşması",
+      "date": "02 Ara 2025",
+      "headline": "TNA'in Yeni Adresi AMC",
+      "content": "TNA: Thursday Night iMPACT, 15 Ocak 2026'dan itibaren Perşembe geceleri yeni yuvası AMC ekranlarında olacak."
+    },
+    {
+      "id": 3,
+      "companyId": 1,
+      "category": "Maç Duyurusu",
+      "date": "01 Ara 2025",
+      "headline": "Punk vs Breakker Resmileşti",
+      "content": "Paul Heyman, 5 Ocak 2026'daki RAW şovunda CM Punk ile Bron Breakker arasında Dünya Ağırsiklet Şampiyonluğu maçının gerçekleşeceğini duyurdu."
+    },
+    {
+      "id": 2,
+      "companyId": 6,
+      "category": "Kemer Değişimi",
+      "date": "29 Kas 2025",
+      "headline": "Castagnoli CMLL'in Zirvesinde",
+      "content": "Claudio Castagnoli, zorlu mücadele sonunda yeni CMLL World Heavyweight şampiyonu oldu."
+    },
+    {
+      "id": 1,
+      "companyId": 7,
+      "category": "Double Champ",
+      "date": "03 Kas 2025",
+      "headline": "AAA'da Tarihi Gece",
+      "content": "Ethan Page ve Chelsea Green, AAA Mixed Tag Team kemerlerini kazanarak ikisi de 'Double Champ' unvanına ulaştı."
+    }
+  ],
+  "powerRankings": [
+    {
+      "rank": 1,
+      "previousRank": 1,
+      "name": "MJF",
+      "companyId": 2,
+      "category": "men"
+    },
+    {
+      "rank": 2,
+      "previousRank": 3,
+      "name": "CM Punk",
+      "companyId": 1,
+      "category": "men"
+    },
+    {
+      "rank": 3,
+      "previousRank": 2,
+      "name": "Drew McIntyre",
+      "companyId": 1,
+      "category": "men"
+    },
+    {
+      "rank": 4,
+      "previousRank": 0,
+      "name": "Roman Reigns",
+      "companyId": 1,
+      "category": "men"
+    },
+    {
+      "rank": 5,
+      "previousRank": 4,
+      "name": "Yota Tsuji",
+      "companyId": 4,
+      "category": "men"
+    },
+    {
+      "rank": 6,
+      "previousRank": 5,
+      "name": "Gunther",
+      "companyId": 1,
+      "category": "men"
+    },
+    {
+      "rank": 7,
+      "previousRank": 6,
+      "name": "Bandido",
+      "companyId": 5,
+      "category": "men"
+    },
+    {
+      "rank": 8,
+      "previousRank": 8,
+      "name": "Mike Santana",
+      "companyId": 3,
+      "category": "men"
+    },
+    {
+      "rank": 9,
+      "previousRank": 7,
+      "name": "Joe Hendry",
+      "companyId": 1,
+      "category": "men"
+    },
+    {
+      "rank": 10,
+      "previousRank": 0,
+      "name": "Dominik Mysterio",
+      "companyId": 1,
+      "category": "men"
+    },
+    {
+      "rank": 1,
+      "previousRank": 1,
+      "name": "Stephanie Vaquer",
+      "companyId": 1,
+      "category": "women"
+    },
+    {
+      "rank": 2,
+      "previousRank": 3,
+      "name": "Athena",
+      "companyId": 5,
+      "category": "women"
+    },
+    {
+      "rank": 3,
+      "previousRank": 2,
+      "name": "Liv Morgan",
+      "companyId": 1,
+      "category": "women"
+    },
+    {
+      "rank": 4,
+      "previousRank": 4,
+      "name": "Thekla",
+      "companyId": 2,
+      "category": "women"
+    },
+    {
+      "rank": 5,
+      "previousRank": 5,
+      "name": "Syuri",
+      "companyId": 4,
+      "category": "women"
+    },
+    {
+      "rank": 6,
+      "previousRank": 7,
+      "name": "Jade Cargill",
+      "companyId": 1,
+      "category": "women"
+    },
+    {
+      "rank": 7,
+      "previousRank": 6,
+      "name": "Jacy Jayne",
+      "companyId": 1,
+      "category": "women"
+    },
+    {
+      "rank": 8,
+      "previousRank": 0,
+      "name": "Arianna Grace",
+      "companyId": 3,
+      "category": "women"
+    },
+    {
+      "rank": 9,
+      "previousRank": 0,
+      "name": "Becky Lynch",
+      "companyId": 1,
+      "category": "women"
+    },
+    {
+      "rank": 10,
+      "previousRank": 0,
+      "name": "Giulia",
+      "companyId": 1,
+      "category": "women"
+    }
+  ],
+  "blogs": [
+    {
+      "id": 1,
+      "author": "Utku Çal",
+      "category": "Analiz",
+      "date": "24 Mart 2026",
+      "title": "WrestleMania 42: Modern Çağın Dönüm Noktası mı?",
+      "excerpt": "Netflix dönemine geçişle birlikte WWE'nin hikaye anlatımı nasıl değişti? İşte ana maçın perde arkası.",
+      "content": "WWE'nin Netflix'e taşınmasıyla birlikte içeriklerin daha 'raw' ve sansürsüz olmaya başladığını görüyoruz.\n\nBu durum özellikle ana senaryolardaki karakter derinliğini artırdı. Roman Reigns ve Gunther gibi karakterler, geleneksel televizyon sınırları kalktığı için çok daha sert ve organik tepkiler verebiliyorlar. Önümüzdeki WrestleMania'nın bu açıdan tarihin en farklı anlatısına sahne olacağını söyleyebiliriz."
+    },
+    {
+      "id": 2,
+      "author": "Güreş Gurmesi",
+      "category": "Köşe Yazısı",
+      "date": "22 Mart 2026",
+      "title": "Indy Güreşi Ölüyor mu Yoksa Evrim mi Geçiriyor?",
+      "excerpt": "Büyük şirketlerin yetenek avı, bağımsız federasyonları nasıl etkiliyor? Yerel sahnelerin geleceğini inceliyoruz.",
+      "content": "Bağımsız güreş sahnesi her zaman büyüklerin beslendiği bir havuz olmuştur ancak son yıllarda bu havuzun kurumaya başladığına dair ciddi endişeler var.\n\nTNA'in yeni TV anlaşması ve AEW'nin ROH üzerinden kurduğu sistem, yetenekli isimlerin Indy pazarında kalma süresini bir hayli azalttı. Belki de ölmüyordur ancak kesinlikle bambaşka bir yapıya doğru evrildiği bir gerçek."
+    }
+  ],
+  "events": [
+    {
+      "name": "WWE Elimination Chamber",
+      "date": "2026-02-28T19:00:00-06:00"
+    }
+  ]
+}

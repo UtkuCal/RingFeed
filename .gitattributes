@@ -1,0 +1,6 @@
+# Satır sonlarını Git yönetsin (Windows'ta CRLF, depoda LF)
+* text=auto
+*.cs   text diff=csharp
+*.sln  text eol=crlf
+*.png  binary
+*.jpg  binary

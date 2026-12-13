@@ -1,0 +1,28 @@
+# .NET derleme çıktıları
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.vscode/
+.idea/
+*.swp
+
+# Çalışma zamanında oluşan veritabanı ve loglar
+*.db
+*.db-shm
+*.db-wal
+*.log
+
+# Yerel gizli ayarlar
+.env
+appsettings.*.local.json
+
+# İşletim sistemi dosyaları
+.DS_Store
+Thumbs.db
+
+# Python / test çıktıları
+__pycache__/
+.pytest_cache/
+test-results/

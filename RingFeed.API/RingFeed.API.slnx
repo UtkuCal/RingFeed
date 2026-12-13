@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="RingFeed.API/RingFeed.API.csproj" />
+  <Project Path="RingFeed.API.Tests/RingFeed.API.Tests.csproj" />
+</Solution>

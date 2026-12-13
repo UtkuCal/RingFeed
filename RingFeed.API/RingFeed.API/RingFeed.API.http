@@ -1,0 +1,44 @@
+@host = https://localhost:7133
+
+### Tüm veriler (herkese açık)
+GET {{host}}/api/data
+Accept: application/json
+
+### Giriş yap — dönen accessToken'ı aşağıdaki @token değişkenine yapıştır
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "SIFRENIZ"
+}
+
+###
+@token = BURAYA_ACCESS_TOKEN
+
+### Oturum bilgisi
+GET {{host}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### Haber ekle (yalnızca Admin)
+POST {{host}}/api/data/news
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "companyId": 1,
+  "headline": "Deneme haberi",
+  "category": "Duyuru",
+  "date": "27 Kas 2026",
+  "content": "İçerik"
+}
+
+### Etkinlik ekle (geri sayım)
+POST {{host}}/api/data/event
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "WrestleMania 43",
+  "startsAt": "2027-04-10T19:00:00-04:00"
+}

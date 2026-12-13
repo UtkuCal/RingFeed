@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>RingFeed | Yönetim Paneli</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0f0f'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-weight='900' font-size='38' text-anchor='middle' fill='%23e63946'%3ERF%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { padding-bottom: 50px; background-color: var(--bg-body); }
+        .admin-container { max-width: 700px; margin: 40px auto; padding: 20px; }
+        .admin-section { background: var(--bg-card); padding: 30px; border-radius: var(--radius); border: 1px solid rgba(255,255,255,0.1); margin-bottom: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .section-title { text-align: center; margin-bottom: 20px; font-weight: 800; letter-spacing: 1px; }
+        .admin-form { display: flex; flex-direction: column; gap: 15px; }
+        .admin-input { padding: 12px; border-radius: 8px; border: 1px solid #333; background: #121212; color: white; font-size: 1rem; font-family: inherit; }
+        .admin-input:focus { outline: none; border-color: var(--accent); }
+        .field-hint { color: #888; font-size: 0.85rem; margin-top: -8px; }
+        .status-msg { margin-top: 15px; text-align: center; font-weight: bold; min-height: 24px; }
+        .data-list { list-style: none; padding: 0; margin: 0; max-height: 400px; overflow-y: auto; }
+        .data-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; border-bottom: 1px solid #333; color: #ddd; gap: 15px; }
+        .data-item span { flex-grow: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .edit-box { display: none; margin-top: 20px; background: #2c3e50; padding: 20px; border-radius: 8px; border: 1px solid #3498db; }
+        .action-btn { border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; color: white; }
+        .btn-edit { background: #2471a3; } .btn-edit:hover { background: #1b5e8c; }
+        .btn-delete { background: #c0392b; } .btn-delete:hover { background: #a93226; }
+        .admin-topbar { display: flex; justify-content: space-between; align-items: center; color: #aaa; margin-bottom: 30px; }
+        .login-box { max-width: 420px; margin: 80px auto; }
+        .past-event span, .past-event strong { color: #a8a8a8; }
+        /* Açık renkli düğmelerde koyu yazı (beyaz yazı yeterli kontrast vermiyor) */
+        .btn-on-light { color: #111 !important; }
+    </style>
+</head>
+<body>
+<main>
+
+    <!-- ================= GİRİŞ EKRANI ================= -->
+    <div id="login-view" class="admin-container login-box" style="display:none;">
+        <div class="admin-section">
+            <h1 class="section-title" style="color: var(--accent-text); font-size: 1.5rem;">YÖNETİCİ GİRİŞİ</h1>
+            <form id="loginForm" class="admin-form">
+                <label for="login-username" class="sr-only">Kullanıcı adı</label>
+                <input type="text" id="login-username" class="admin-input" placeholder="Kullanıcı adı" autocomplete="username" required>
+                <label for="login-password" class="sr-only">Şifre</label>
+                <input type="password" id="login-password" class="admin-input" placeholder="Şifre" autocomplete="current-password" required>
+                <button type="submit" class="btn-primary">Giriş Yap</button>
+            </form>
+            <div id="login-status" class="status-msg" role="alert"></div>
+        </div>
+    </div>
+
+    <!-- ================= YÖNETİM PANELİ ================= -->
+    <div id="admin-view" class="admin-container" style="display:none;">
+        <h1 style="text-align: center; color: white; margin-bottom: 10px;">KONTROL MERKEZİ</h1>
+        <div class="admin-topbar">
+            <span>Giriş yapan: <strong id="current-user" style="color:white;"></strong></span>
+            <div style="display:flex; gap:10px;">
+                <a href="index.html" class="action-btn btn-edit" style="text-decoration:none;">Siteye Git</a>
+                <button id="logout-btn" class="action-btn btn-delete">Çıkış Yap</button>
+            </div>
+        </div>
+
+        <!-- ================= 1. ETKİNLİK (GERİ SAYIM) YÖNETİMİ ================= -->
+        <div class="admin-section" style="border-left: 5px solid #9b59b6;">
+            <h2 class="section-title" style="color: #9b59b6;">ETKİNLİK / GERİ SAYIM</h2>
+            <p class="field-hint" style="text-align:center; margin: -10px 0 20px;">Ana sayfadaki sayaç, henüz başlamamış en yakın etkinliği gösterir.</p>
+
+            <form id="eventForm" class="admin-form">
+                <input type="text" id="add-event-name" class="admin-input" placeholder="Etkinlik adı (Örn: WrestleMania 43)" required>
+                <input type="datetime-local" id="add-event-date" class="admin-input" aria-label="Etkinlik tarihi ve saati" required>
+                <div class="field-hint">Saat, bu bilgisayarın saat dilimine göre girilir.</div>
+                <button type="submit" class="btn-primary" style="background: #9b59b6;">Etkinlik Ekle</button>
+            </form>
+            <div id="event-status" class="status-msg"></div>
+
+            <div style="margin-top: 20px; background: #121212; padding: 15px; border-radius: 8px;">
+                <h3 style="color: #bbb; margin-bottom: 10px; font-size: 1rem;">Etkinlikler</h3>
+                <ul id="admin-event-list" class="data-list"></ul>
+            </div>
+
+            <div id="edit-event-section" class="edit-box" style="border-color: #9b59b6;">
+                <h3 style="color: white; margin-top: 0; text-align: center;">Etkinliği Düzenle</h3>
+                <input type="hidden" id="edit-event-id">
+                <div class="admin-form">
+                    <input type="text" id="edit-event-name" class="admin-input" placeholder="Etkinlik adı">
+                    <input type="datetime-local" id="edit-event-date" class="admin-input" aria-label="Etkinlik tarihi ve saati">
+                    <div style="display: flex; gap: 10px;">
+                        <button type="button" onclick="saveUpdatedEvent()" class="btn-primary" style="flex: 1; background: #9b59b6;">Kaydet</button>
+                        <button type="button" onclick="closeEditSection('edit-event-section')" class="btn-secondary" style="flex: 1; border-radius: 50px;">İptal</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 2. BLOG YÖNETİMİ ================= -->
+        <div class="admin-section" style="border-left: 5px solid #f39c12;">
+            <h2 class="section-title" style="color: #f39c12;">BLOG YÖNETİMİ</h2>
+
+            <form id="blogForm" class="admin-form">
+                <input type="text" id="add-blog-author" class="admin-input" placeholder="Yazar Adı" required>
+                <input type="text" id="add-blog-category" class="admin-input" placeholder="Kategori (Örn: İnceleme)" required>
+                <input type="text" id="add-blog-date" class="admin-input" placeholder="Tarih (Örn: 27 Mar 2026)" required>
+                <input type="text" id="add-blog-title" class="admin-input" placeholder="Blog Başlığı" required>
+                <input type="text" id="add-blog-excerpt" class="admin-input" placeholder="Kısa Özet" required>
+                <textarea id="add-blog-content" class="admin-input" placeholder="Blog İçeriği... (paragraflar arasında boş satır bırakabilirsin)" rows="6" required></textarea>
+                <button type="submit" class="btn-primary btn-on-light" style="background: #f39c12;">Yeni Blog Ekle</button>
+            </form>
+            <div id="blog-status" class="status-msg"></div>
+
+            <div style="margin-top: 20px; background: #121212; padding: 15px; border-radius: 8px;">
+                <h3 style="color: #bbb; margin-bottom: 10px; font-size: 1rem;">Eklenen Bloglar</h3>
+                <ul id="admin-blog-list" class="data-list"></ul>
+            </div>
+
+            <div id="edit-blog-section" class="edit-box" style="border-color: #f39c12;">
+                <h3 style="color: white; margin-top: 0; text-align: center;">Blog Düzenle</h3>
+                <input type="hidden" id="edit-blog-id">
+                <div class="admin-form">
+                    <input type="text" id="edit-blog-author" class="admin-input" placeholder="Yazar">
+                    <input type="text" id="edit-blog-category" class="admin-input" placeholder="Kategori">
+                    <input type="text" id="edit-blog-date" class="admin-input" placeholder="Tarih">
+                    <input type="text" id="edit-blog-title" class="admin-input" placeholder="Başlık">
+                    <input type="text" id="edit-blog-excerpt" class="admin-input" placeholder="Özet">
+                    <textarea id="edit-blog-content" class="admin-input" rows="6"></textarea>
+                    <div style="display: flex; gap: 10px;">
+                        <button type="button" onclick="saveUpdatedBlog()" class="btn-primary btn-on-light" style="flex: 1; background: #f39c12;">Kaydet</button>
+                        <button type="button" onclick="closeEditSection('edit-blog-section')" class="btn-secondary" style="flex: 1; border-radius: 50px;">İptal</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 3. HABER YÖNETİMİ ================= -->
+        <div class="admin-section" style="border-left: 5px solid var(--accent);">
+            <h2 class="section-title" style="color: var(--accent-text);">HABER YÖNETİMİ</h2>
+
+            <form id="newsForm" class="admin-form">
+                <select id="add-news-company-id" class="admin-input company-select" aria-label="Şirket" required></select>
+                <input type="text" id="add-news-headline" class="admin-input" placeholder="Haber Başlığı" required>
+                <input type="text" id="add-news-category" class="admin-input" placeholder="Kategori (Örn: Transfer)" required>
+                <input type="text" id="add-news-date" class="admin-input" placeholder="Tarih (Örn: 27 Kas 2026)" required>
+                <input type="url" id="add-news-image" class="admin-input" placeholder="Görsel adresi (opsiyonel, https://...)">
+                <textarea id="add-news-content" class="admin-input" placeholder="Haber İçeriği..." rows="4" required></textarea>
+                <button type="submit" class="btn-primary">Yeni Haber Ekle</button>
+            </form>
+            <div id="news-status" class="status-msg"></div>
+
+            <div style="margin-top: 20px; background: #121212; padding: 15px; border-radius: 8px;">
+                <h3 style="color: #bbb; margin-bottom: 10px; font-size: 1rem;">Eklenen Haberler (en yeni en üstte)</h3>
+                <ul id="admin-news-list" class="data-list"></ul>
+            </div>
+
+            <div id="edit-news-section" class="edit-box" style="border-color: var(--accent);">
+                <h3 style="color: white; margin-top: 0; text-align: center;">Haberi Düzenle</h3>
+                <input type="hidden" id="edit-news-id">
+                <div class="admin-form">
+                    <select id="edit-news-company-id" class="admin-input company-select" aria-label="Şirket"></select>
+                    <input type="text" id="edit-news-headline" class="admin-input" placeholder="Başlık">
+                    <input type="text" id="edit-news-category" class="admin-input" placeholder="Kategori">
+                    <input type="text" id="edit-news-date" class="admin-input" placeholder="Tarih">
+                    <input type="url" id="edit-news-image" class="admin-input" placeholder="Görsel adresi (opsiyonel)">
+                    <textarea id="edit-news-content" class="admin-input" rows="4"></textarea>
+                    <div style="display: flex; gap: 10px;">
+                        <button type="button" onclick="saveUpdatedNews()" class="btn-primary" style="flex: 1;">Kaydet</button>
+                        <button type="button" onclick="closeEditSection('edit-news-section')" class="btn-secondary" style="flex: 1; border-radius: 50px;">İptal</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 4. SIRALAMA YÖNETİMİ ================= -->
+        <div class="admin-section" style="border-left: 5px solid #2ecc71;">
+            <h2 class="section-title" style="color: #2ecc71;">SIRALAMA YÖNETİMİ</h2>
+
+            <form id="rankingForm" class="admin-form">
+                <select id="add-rank-company-id" class="admin-input company-select" aria-label="Şirket" required></select>
+                <input type="number" id="add-rank-position" class="admin-input" placeholder="Sıra No (Örn: 1)" min="1" max="100" required>
+                <input type="number" id="add-rank-previous" class="admin-input" placeholder="Önceki Sıra No (yeni girdiyse 0)" min="0" max="100" required>
+                <input type="text" id="add-rank-wrestler" class="admin-input" placeholder="Güreşçi Adı" required>
+                <select id="add-rank-category" class="admin-input" aria-label="Kategori" required>
+                    <option value="" disabled selected>Kategori Seçiniz</option>
+                    <option value="men">Erkekler</option>
+                    <option value="women">Kadınlar</option>
+                </select>
+                <button type="submit" class="btn-primary btn-on-light" style="background: #2ecc71;">Sıralamaya Ekle</button>
+            </form>
+            <div id="rank-status" class="status-msg"></div>
+
+            <div style="margin-top: 20px; background: #121212; padding: 15px; border-radius: 8px;">
+                <h3 style="color: #bbb; margin-bottom: 10px; font-size: 1rem;">Eklenen Sıralamalar</h3>
+                <ul id="admin-ranking-list" class="data-list"></ul>
+            </div>
+
+            <div id="edit-ranking-section" class="edit-box" style="border-color: #2ecc71;">
+                <h3 style="color: white; margin-top: 0; text-align: center;">Sıralama Düzenle</h3>
+                <input type="hidden" id="edit-ranking-id">
+                <div class="admin-form">
+                    <select id="edit-ranking-company-id" class="admin-input company-select" aria-label="Şirket"></select>
+                    <input type="number" id="edit-ranking-position" class="admin-input" placeholder="Sıra No" min="1" max="100">
+                    <input type="number" id="edit-ranking-previous" class="admin-input" placeholder="Önceki Sıra No" min="0" max="100">
+                    <input type="text" id="edit-ranking-wrestler" class="admin-input" placeholder="Güreşçi Adı">
+                    <select id="edit-ranking-category" class="admin-input" aria-label="Kategori">
+                        <option value="men">Erkekler</option>
+                        <option value="women">Kadınlar</option>
+                    </select>
+                    <div style="display: flex; gap: 10px;">
+                        <button type="button" onclick="saveUpdatedRanking()" class="btn-primary btn-on-light" style="flex: 1; background: #2ecc71;">Kaydet</button>
+                        <button type="button" onclick="closeEditSection('edit-ranking-section')" class="btn-secondary" style="flex: 1; border-radius: 50px;">İptal</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</main>
+
+    <!-- SweetAlert2 Kütüphanesi -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="config.js"></script>
+    <script src="utils.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
