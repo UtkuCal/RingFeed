@@ -32,6 +32,21 @@
         .past-event span, .past-event strong { color: #a8a8a8; }
         /* Açık renkli düğmelerde koyu yazı (beyaz yazı yeterli kontrast vermiyor) */
         .btn-on-light { color: #111 !important; }
+        /* Şirket yönetimi */
+        .sub-box { margin-top: 20px; background: #121212; padding: 15px; border-radius: 8px; }
+        .sub-title { color: #bbb; margin: 0 0 10px; font-size: 1rem; }
+        .form-row { display: flex; gap: 10px; flex-wrap: wrap; }
+        .form-row > * { flex: 1 1 180px; }
+        .btn-company { background: #2471a3; }
+        .field { display: flex; flex-direction: column; gap: 6px; }
+        .field-label { color: #bbb; font-size: 0.85rem; font-weight: 600; }
+        .roster-admin { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+        .roster-chip { display: inline-flex; align-items: center; background: #2a2a2a; border: 1px solid #3a3a3a; border-radius: 999px; overflow: hidden; }
+        .roster-chip button { background: none; border: none; color: #ddd; cursor: pointer; padding: 6px 10px; font: inherit; font-size: 0.9rem; }
+        .roster-chip .chip-name:hover, .roster-chip .chip-name:focus-visible { background: #333; }
+        .roster-chip .chip-remove { color: #ff8a80; font-weight: bold; padding-left: 4px; }
+        .roster-chip .chip-remove:hover, .roster-chip .chip-remove:focus-visible { background: #4a1f1f; }
+        .swal-label { display: block; text-align: left; margin: 14px 2em 0; color: #bbb; font-size: 0.9rem; }
     </style>
 </head>
 <body>
@@ -210,6 +225,92 @@
                         <button type="button" onclick="saveUpdatedRanking()" class="btn-primary btn-on-light" style="flex: 1; background: #2ecc71;">Kaydet</button>
                         <button type="button" onclick="closeEditSection('edit-ranking-section')" class="btn-secondary" style="flex: 1; border-radius: 50px;">İptal</button>
                     </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 5. ŞİRKET / ŞAMPİYONLUK / KADRO YÖNETİMİ ================= -->
+        <div class="admin-section" id="company-section" style="border-left: 5px solid #5dade2;">
+            <h2 class="section-title" style="color: #5dade2;">ŞİRKET YÖNETİMİ</h2>
+            <p class="field-hint" style="text-align:center; margin: -10px 0 20px;">Şirketin bilgilerini, şampiyonlarını ve kadrosunu buradan güncelle.</p>
+
+            <div class="form-row">
+                <select id="company-picker" class="admin-input" aria-label="Düzenlenecek şirket"></select>
+                <button type="button" id="new-company-btn" class="btn-primary btn-company" style="flex: 0 0 auto;">+ Yeni Şirket</button>
+            </div>
+
+            <form id="companyForm" class="admin-form sub-box">
+                <h3 id="company-form-title" class="sub-title">Şirket Bilgileri</h3>
+                <div class="form-row">
+                    <div class="field">
+                        <label for="company-name" class="field-label">Kısa ad</label>
+                        <input type="text" id="company-name" class="admin-input" placeholder="Kısa ad (Örn: WWE)" maxlength="20" required>
+                    </div>
+                    <div class="field">
+                        <label for="company-founded" class="field-label">Kuruluş yılı</label>
+                        <input type="number" id="company-founded" class="admin-input" placeholder="Kuruluş yılı" min="1800" max="2100" required>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="company-fullname" class="field-label">Tam ad</label>
+                    <input type="text" id="company-fullname" class="admin-input" placeholder="Tam ad (Örn: World Wrestling Entertainment)" maxlength="100" required>
+                </div>
+                <div class="field">
+                    <label for="company-owner" class="field-label">Sahip</label>
+                    <input type="text" id="company-owner" class="admin-input" placeholder="Sahip" maxlength="100" required>
+                </div>
+                <div class="field">
+                    <label for="company-description" class="field-label">Açıklama</label>
+                    <textarea id="company-description" class="admin-input" placeholder="Açıklama" rows="4" maxlength="2000" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="field">
+                        <label for="company-website" class="field-label">Website</label>
+                        <input type="url" id="company-website" class="admin-input" placeholder="Website (https://...)">
+                    </div>
+                    <div class="field">
+                        <label for="company-youtube" class="field-label">YouTube</label>
+                        <input type="url" id="company-youtube" class="admin-input" placeholder="YouTube (https://...)">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="field">
+                        <label for="company-instagram" class="field-label">Instagram</label>
+                        <input type="url" id="company-instagram" class="admin-input" placeholder="Instagram (https://...)">
+                    </div>
+                    <div class="field">
+                        <label for="company-x" class="field-label">X</label>
+                        <input type="url" id="company-x" class="admin-input" placeholder="X (https://...)">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <button type="submit" id="company-save-btn" class="btn-primary btn-company">Bilgileri Kaydet</button>
+                    <button type="button" id="company-delete-btn" class="action-btn btn-delete" style="flex: 0 0 auto; min-height: 44px; padding: 0 22px;">Şirketi Sil</button>
+                </div>
+            </form>
+            <div id="company-status" class="status-msg"></div>
+
+            <div id="company-details">
+                <div class="sub-box">
+                    <h3 class="sub-title">Şampiyonluklar</h3>
+                    <ul id="admin-champion-list" class="data-list"></ul>
+                    <form id="championForm" class="admin-form" style="margin-top: 12px;">
+                        <div class="form-row">
+                            <input type="text" id="add-champion-title" class="admin-input" placeholder="Kemer adı (Örn: AEW World Championship)" aria-label="Kemer adı" maxlength="100" required>
+                            <input type="text" id="add-champion-holder" class="admin-input" placeholder="Şampiyon" aria-label="Şampiyon" maxlength="150" required>
+                        </div>
+                        <button type="submit" class="btn-primary btn-company">Şampiyonluk Ekle</button>
+                    </form>
+                </div>
+
+                <div class="sub-box">
+                    <h3 class="sub-title">Kadro <span id="roster-count"></span></h3>
+                    <p class="field-hint" style="margin: 0 0 12px;">İsme tıklayarak düzeltebilir ya da güreşçiyi başka şirkete taşıyabilirsin.</p>
+                    <div id="admin-roster-list" class="roster-admin"></div>
+                    <form id="rosterForm" class="admin-form">
+                        <textarea id="add-roster-names" class="admin-input" rows="3" placeholder="İsimleri virgülle ya da alt alta yaz (Örn: Cody Rhodes, Jey Uso)" aria-label="Kadroya eklenecek isimler" required></textarea>
+                        <button type="submit" class="btn-primary btn-company">Kadroya Ekle</button>
+                    </form>
                 </div>
             </div>
         </div>

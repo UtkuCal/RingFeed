@@ -8,6 +8,20 @@ namespace RingFeed.API.Data.Repositories
     {
         Task<List<Company>> GetCompaniesWithDetailsAsync();
         Task<bool> CompanyExistsAsync(int id);
+        Task<Company?> GetCompanyByIdAsync(int id);
+        Task<bool> CompanyNameTakenAsync(string name, int? exceptId = null);
+        Task<(int News, int Rankings)> CountCompanyReferencesAsync(int id);
+        Task AddCompanyAsync(Company company);
+        void DeleteCompany(Company company);
+
+        Task<Champion?> GetChampionByIdAsync(int id);
+        Task AddChampionAsync(Champion champion);
+        void DeleteChampion(Champion champion);
+
+        Task<Roster?> GetRosterByIdAsync(int id);
+        Task<List<string>> GetRosterNamesAsync(int companyId);
+        Task AddRosterAsync(IEnumerable<Roster> members);
+        void DeleteRoster(Roster member);
 
         Task<List<News>> GetAllNewsAsync();
         Task<News?> GetNewsByIdAsync(int id);
@@ -52,6 +66,37 @@ namespace RingFeed.API.Data.Repositories
                 .ToListAsync();
 
         public Task<bool> CompanyExistsAsync(int id) => _context.Companies.AnyAsync(c => c.Id == id);
+
+        // Şirket silinirken şampiyonluk ve kadro da silinsin diye birlikte yüklenir (cascade).
+        public Task<Company?> GetCompanyByIdAsync(int id) =>
+            _context.Companies.Include(c => c.Champions).Include(c => c.Roster)
+                .AsSplitQuery().FirstOrDefaultAsync(c => c.Id == id);
+
+        // Kısa ad (WWE, AEW...) sitede renk ve filtre için kullanılır: büyük/küçük harf duyarsız tekil olmalı.
+        public Task<bool> CompanyNameTakenAsync(string name, int? exceptId = null)
+        {
+            var lowered = name.ToLower();
+            return _context.Companies.AnyAsync(c => c.Name.ToLower() == lowered && (exceptId == null || c.Id != exceptId.Value));
+        }
+
+        public async Task<(int News, int Rankings)> CountCompanyReferencesAsync(int id) =>
+            (await _context.News.CountAsync(n => n.CompanyId == id),
+             await _context.PowerRankings.CountAsync(r => r.CompanyId == id));
+
+        public async Task AddCompanyAsync(Company company) => await _context.Companies.AddAsync(company);
+        public void DeleteCompany(Company company) => _context.Companies.Remove(company);
+
+        // Champion ve Roster için DbSet tanımlı değil; DbSet eklemek tablo adını değiştirir
+        // (Champion -> Champions) ve mevcut veritabanını bozar. Bu yüzden Set<T>() kullanılıyor.
+        public async Task<Champion?> GetChampionByIdAsync(int id) => await _context.Set<Champion>().FindAsync(id);
+        public async Task AddChampionAsync(Champion champion) => await _context.Set<Champion>().AddAsync(champion);
+        public void DeleteChampion(Champion champion) => _context.Set<Champion>().Remove(champion);
+
+        public async Task<Roster?> GetRosterByIdAsync(int id) => await _context.Set<Roster>().FindAsync(id);
+        public Task<List<string>> GetRosterNamesAsync(int companyId) =>
+            _context.Set<Roster>().AsNoTracking().Where(r => r.CompanyId == companyId).Select(r => r.Name).ToListAsync();
+        public Task AddRosterAsync(IEnumerable<Roster> members) => _context.Set<Roster>().AddRangeAsync(members);
+        public void DeleteRoster(Roster member) => _context.Set<Roster>().Remove(member);
 
         // En yeni içerik en üstte: Id büyükten küçüğe.
         public Task<List<News>> GetAllNewsAsync() =>

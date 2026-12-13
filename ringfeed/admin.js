@@ -11,6 +11,11 @@ let allBlogs = [];
 let allEvents = [];
 let allCompanies = [];
 
+// Şirket yönetimi: seçili şirket ve formun hangi kayıtla dolu olduğu
+let companyMode = 'edit';          // 'edit' | 'new'
+let selectedCompanyId = null;
+let filledCompanyKey = null;
+
 const SWAL_THEME = { background: '#1e1e1e', color: '#fff' };
 
 // ==========================================
@@ -131,6 +136,7 @@ async function fetchAllData() {
         allCompanies = data.companies || [];
 
         fillCompanySelects();
+        renderCompanyManager();
         renderEventList();
         renderBlogList();
         renderNewsList();
@@ -203,10 +209,10 @@ function renderRankingList() {
 // ==========================================
 // 3. ORTAK SİLME FONKSİYONU
 // ==========================================
-async function deleteData(type, id) {
+async function deleteData(type, id, text = 'Bu kaydı kalıcı olarak sileceksin!') {
     const result = await Swal.fire({
         title: 'Emin misin?',
-        text: 'Bu kaydı kalıcı olarak sileceksin!',
+        text,
         icon: 'warning',
         showCancelButton: true,
         confirmButtonColor: '#e74c3c',
@@ -220,7 +226,8 @@ async function deleteData(type, id) {
     try {
         const response = await apiFetch(`${DATA_URL}/${type}/${id}`, { method: 'DELETE' });
         if (response.ok) {
-            Swal.fire({ title: 'Silindi!', text: 'Kayıt başarıyla silindi.', icon: 'success', timer: 1500, showConfirmButton: false, ...SWAL_THEME });
+            const body = await response.json().catch(() => ({}));
+            Swal.fire({ title: 'Silindi!', text: body.message || 'Kayıt başarıyla silindi.', icon: 'success', timer: 1800, showConfirmButton: false, ...SWAL_THEME });
             fetchAllData();
         } else {
             Swal.fire({ title: 'Hata!', text: await readError(response), icon: 'error', ...SWAL_THEME });
@@ -249,6 +256,7 @@ function toLocalInputValue(date) {
 }
 
 function openEdit(type, id) {
+    if (type === 'champion') return editChampion(id);
     let sectionId;
     if (type === 'event') {
         const item = allEvents.find(x => x.id === id);
@@ -337,7 +345,7 @@ async function sendUpdateRequest(type, id, data, sectionId) {
         });
         if (response.ok) {
             Swal.fire({ title: 'Güncellendi!', text: 'Kayıt başarıyla düzenlendi.', icon: 'success', timer: 1500, showConfirmButton: false, ...SWAL_THEME });
-            closeEditSection(sectionId);
+            if (sectionId) closeEditSection(sectionId);
             fetchAllData();
         } else {
             Swal.fire({ title: 'Hata!', text: await readError(response), icon: 'error', ...SWAL_THEME });
@@ -395,4 +403,207 @@ async function sendAddRequest(type, data, formId, statusId) {
         if (error.message !== 'unauthorized')
             Swal.fire({ title: 'Sunucu Hatası!', text: 'Bağlantı kurulamadı.', icon: 'error', ...SWAL_THEME });
     }
+}
+
+// ==========================================
+// 8. ŞİRKET / ŞAMPİYONLUK / KADRO YÖNETİMİ
+// ==========================================
+const currentCompany = () => allCompanies.find(c => c.id === selectedCompanyId) ?? null;
+
+function renderCompanyManager(forceForm = false) {
+    if (companyMode === 'edit' && !currentCompany()) selectedCompanyId = allCompanies[0]?.id ?? null;
+    const company = companyMode === 'edit' ? currentCompany() : null;
+
+    const picker = document.getElementById('company-picker');
+    picker.innerHTML = (companyMode === 'new' ? '<option value="" selected>Yeni şirket ekleniyor…</option>' : '') +
+        allCompanies.map(c => `<option value="${Number(c.id)}">${escapeHtml(c.name)} — ${escapeHtml(c.fullName)}</option>`).join('');
+    if (company) picker.value = String(company.id);
+
+    // Form yalnızca başka bir şirkete geçilince yeniden doldurulur: şampiyon/kadro eklerken
+    // kaydedilmemiş bilgi değişiklikleri silinmesin.
+    const key = company ? `edit-${company.id}` : 'new';
+    if (forceForm || key !== filledCompanyKey) {
+        fillCompanyForm(company);
+        filledCompanyKey = key;
+    }
+
+    document.getElementById('company-details').style.display = company ? 'block' : 'none';
+    document.getElementById('company-delete-btn').style.display = company ? 'inline-flex' : 'none';
+    if (company) {
+        renderChampionList(company);
+        renderRosterList(company);
+    }
+}
+
+function fillCompanyForm(company) {
+    const s = company?.socials || {};
+    setValues({
+        'company-name': company?.name, 'company-fullname': company?.fullName, 'company-founded': company?.founded,
+        'company-owner': company?.owner, 'company-description': company?.description,
+        'company-website': s.website, 'company-youtube': s.youtube, 'company-instagram': s.instagram, 'company-x': s.x
+    });
+    document.getElementById('company-form-title').innerText = company ? `Şirket Bilgileri — ${company.name}` : 'Yeni Şirket';
+    document.getElementById('company-save-btn').innerText = company ? 'Bilgileri Kaydet' : 'Şirketi Ekle';
+}
+
+function renderChampionList(company) {
+    const champions = company.champions || [];
+    document.getElementById('admin-champion-list').innerHTML = champions.length
+        ? champions.map(ch => listItem('champion', ch.id, `<strong>${escapeHtml(ch.title)}</strong> — ${escapeHtml(ch.holder)}`)).join('')
+        : '<li class="data-item">Henüz şampiyonluk yok.</li>';
+}
+
+function renderRosterList(company) {
+    const roster = company.roster || [];
+    document.getElementById('roster-count').innerText = `(${roster.length})`;
+    document.getElementById('admin-roster-list').innerHTML = roster.length
+        ? roster.map(r => `
+            <span class="roster-chip">
+                <button type="button" class="chip-name" data-roster-edit="${Number(r.id)}" aria-label="${escapeHtml(r.name)}: düzenle veya taşı">${escapeHtml(r.name)}</button>
+                <button type="button" class="chip-remove" data-roster-remove="${Number(r.id)}" aria-label="${escapeHtml(r.name)}: kadrodan çıkar">&times;</button>
+            </span>`).join('')
+        : '<span class="field-hint" style="margin:0">Kadro boş.</span>';
+}
+
+function readCompany() {
+    const opt = id => val(id).trim() || null;
+    return {
+        name: val('company-name'), fullName: val('company-fullname'), founded: num('company-founded') || 0,
+        owner: val('company-owner'), description: val('company-description'),
+        socials: { website: opt('company-website'), youtube: opt('company-youtube'), instagram: opt('company-instagram'), x: opt('company-x') }
+    };
+}
+
+// JSON gönderir; başarılıysa cevap gövdesini, değilse null döner (hatayı kullanıcıya gösterir).
+async function submitJson(method, path, data) {
+    try {
+        const response = await apiFetch(`${DATA_URL}/${path}`, {
+            method,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        if (response.ok) return await response.json().catch(() => ({}));
+        Swal.fire({ title: 'Hata!', text: await readError(response), icon: 'error', ...SWAL_THEME });
+    } catch (error) {
+        if (error.message !== 'unauthorized')
+            Swal.fire({ title: 'Sunucu Hatası!', text: 'Bağlantı kurulamadı.', icon: 'error', ...SWAL_THEME });
+    }
+    return null;
+}
+
+function showSaved(text) {
+    Swal.fire({ title: 'Kaydedildi!', text, icon: 'success', timer: 1800, showConfirmButton: false, ...SWAL_THEME });
+}
+
+document.getElementById('company-picker').addEventListener('change', (e) => {
+    if (!e.target.value) return;
+    companyMode = 'edit';
+    selectedCompanyId = Number(e.target.value);
+    renderCompanyManager();
+});
+
+document.getElementById('new-company-btn').addEventListener('click', () => {
+    companyMode = 'new';
+    renderCompanyManager();
+    document.getElementById('company-name').focus();
+});
+
+document.getElementById('companyForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const isNew = companyMode === 'new';
+    const body = await submitJson(isNew ? 'POST' : 'PUT', isNew ? 'company' : `company/${selectedCompanyId}`, readCompany());
+    if (!body) return;
+    if (isNew) {
+        companyMode = 'edit';
+        selectedCompanyId = body.id;
+    }
+    filledCompanyKey = null;      // kaydedilen hâli sunucudan tekrar doldur
+    showSaved(body.message);
+    fetchAllData();
+});
+
+document.getElementById('company-delete-btn').addEventListener('click', () => {
+    const c = currentCompany();
+    if (!c) return;
+    deleteData('company', c.id,
+        `${c.name} şirketi, ${c.champions?.length ?? 0} şampiyonluk ve ${c.roster?.length ?? 0} kadro kaydıyla birlikte kalıcı olarak silinecek.`);
+});
+
+document.getElementById('championForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const body = await submitJson('POST', 'champion', {
+        companyId: selectedCompanyId, title: val('add-champion-title'), holder: val('add-champion-holder')
+    });
+    if (!body) return;
+    e.target.reset();
+    showSaved(body.message);
+    fetchAllData();
+});
+
+// Kemer el değiştirdiğinde: adı ve sahibini tek pencerede düzenle
+async function editChampion(id) {
+    const ch = currentCompany()?.champions.find(x => x.id === id);
+    if (!ch) return;
+    const { value } = await Swal.fire({
+        title: 'Şampiyonluğu düzenle',
+        html: `
+            <label for="swal-champion-title" class="swal-label">Kemer adı</label>
+            <input id="swal-champion-title" class="swal2-input" maxlength="100" value="${escapeHtml(ch.title)}">
+            <label for="swal-champion-holder" class="swal-label">Şampiyon</label>
+            <input id="swal-champion-holder" class="swal2-input" maxlength="150" value="${escapeHtml(ch.holder)}">`,
+        focusConfirm: false,
+        didOpen: () => document.getElementById('swal-champion-holder').select(),
+        showCancelButton: true, confirmButtonText: 'Kaydet', cancelButtonText: 'İptal',
+        preConfirm: () => ({
+            companyId: selectedCompanyId,
+            title: document.getElementById('swal-champion-title').value,
+            holder: document.getElementById('swal-champion-holder').value
+        }),
+        ...SWAL_THEME
+    });
+    if (value) sendUpdateRequest('champion', id, value, null);
+}
+
+document.getElementById('rosterForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const names = val('add-roster-names').split(/[,\n]/).map(n => n.trim()).filter(Boolean);
+    if (!names.length) return;
+    const body = await submitJson('POST', 'roster', { companyId: selectedCompanyId, names });
+    if (!body) return;
+    e.target.reset();
+    showSaved(body.message);
+    fetchAllData();
+});
+
+document.getElementById('admin-roster-list').addEventListener('click', (e) => {
+    const editBtn = e.target.closest('[data-roster-edit]');
+    const removeBtn = e.target.closest('[data-roster-remove]');
+    const id = Number((editBtn || removeBtn)?.dataset.rosterEdit ?? (editBtn || removeBtn)?.dataset.rosterRemove);
+    const member = currentCompany()?.roster.find(r => r.id === id);
+    if (!member) return;
+    if (removeBtn) deleteData('roster', id, `${member.name} kadrodan çıkarılacak.`);
+    else editRoster(member);
+});
+
+// İsim düzeltme ya da başka şirkete transfer
+async function editRoster(member) {
+    const options = allCompanies
+        .map(c => `<option value="${Number(c.id)}" ${c.id === selectedCompanyId ? 'selected' : ''}>${escapeHtml(c.name)}</option>`)
+        .join('');
+    const { value } = await Swal.fire({
+        title: 'Kadro kaydını düzenle',
+        html: `
+            <label for="swal-roster-name" class="swal-label">Ad</label>
+            <input id="swal-roster-name" class="swal2-input" maxlength="100" value="${escapeHtml(member.name)}">
+            <label for="swal-roster-company" class="swal-label">Şirket (transfer için değiştir)</label>
+            <select id="swal-roster-company" class="swal2-select">${options}</select>`,
+        focusConfirm: false,
+        showCancelButton: true, confirmButtonText: 'Kaydet', cancelButtonText: 'İptal',
+        preConfirm: () => ({
+            name: document.getElementById('swal-roster-name').value,
+            companyId: Number(document.getElementById('swal-roster-company').value)
+        }),
+        ...SWAL_THEME
+    });
+    if (value) sendUpdateRequest('roster', member.id, value, null);
 }

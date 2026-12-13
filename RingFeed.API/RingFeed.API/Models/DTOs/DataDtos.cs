@@ -104,6 +104,99 @@ namespace RingFeed.API.Models.DTOs
         public DateTimeOffset? StartsAt { get; set; }
     }
 
+    // ---------------- Şirket / şampiyonluk / kadro ----------------
+
+    public class SocialsDto
+    {
+        // Sosyal medya linkleri opsiyonel; yalnızca https adresleri kabul edilir.
+        [StringLength(300, ErrorMessage = Msg.MaxLength)]
+        [RegularExpression(@"^https://\S+$", ErrorMessage = "{0} https:// ile başlamalı.")]
+        [Display(Name = "Website")]
+        public string? Website { get; set; }
+
+        [StringLength(300, ErrorMessage = Msg.MaxLength)]
+        [RegularExpression(@"^https://\S+$", ErrorMessage = "{0} https:// ile başlamalı.")]
+        [Display(Name = "YouTube")]
+        public string? Youtube { get; set; }
+
+        [StringLength(300, ErrorMessage = Msg.MaxLength)]
+        [RegularExpression(@"^https://\S+$", ErrorMessage = "{0} https:// ile başlamalı.")]
+        [Display(Name = "Instagram")]
+        public string? Instagram { get; set; }
+
+        [StringLength(300, ErrorMessage = Msg.MaxLength)]
+        [RegularExpression(@"^https://\S+$", ErrorMessage = "{0} https:// ile başlamalı.")]
+        [Display(Name = "X")]
+        public string? X { get; set; }
+    }
+
+    public class CompanyDto
+    {
+        [Required(ErrorMessage = Msg.Required), StringLength(20, ErrorMessage = Msg.MaxLength)]
+        [Display(Name = "Kısa ad")]
+        public string Name { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = Msg.Required), StringLength(100, ErrorMessage = Msg.MaxLength)]
+        [Display(Name = "Tam ad")]
+        public string FullName { get; set; } = string.Empty;
+
+        [Range(1800, 2100, ErrorMessage = Msg.Range)]
+        [Display(Name = "Kuruluş yılı")]
+        public int Founded { get; set; }
+
+        [Required(ErrorMessage = Msg.Required), StringLength(100, ErrorMessage = Msg.MaxLength)]
+        [Display(Name = "Sahip")]
+        public string Owner { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = Msg.Required), StringLength(2000, ErrorMessage = Msg.MaxLength)]
+        [Display(Name = "Açıklama")]
+        public string Description { get; set; } = string.Empty;
+
+        // İç içe nesne de [ApiController] tarafından doğrulanır
+        public SocialsDto? Socials { get; set; }
+    }
+
+    public class ChampionDto
+    {
+        [Range(1, int.MaxValue, ErrorMessage = "Geçerli bir şirket seçin.")]
+        [Display(Name = "Şirket")]
+        public int CompanyId { get; set; }
+
+        [Required(ErrorMessage = Msg.Required), StringLength(100, ErrorMessage = Msg.MaxLength)]
+        [Display(Name = "Kemer adı")]
+        public string Title { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = Msg.Required), StringLength(150, ErrorMessage = Msg.MaxLength)]
+        [Display(Name = "Şampiyon")]
+        public string Holder { get; set; } = string.Empty;
+    }
+
+    // Kadroya toplu ekleme: aynı anda birden fazla isim gönderilebilir.
+    public class RosterAddDto
+    {
+        [Range(1, int.MaxValue, ErrorMessage = "Geçerli bir şirket seçin.")]
+        [Display(Name = "Şirket")]
+        public int CompanyId { get; set; }
+
+        [Required(ErrorMessage = Msg.Required)]
+        [MinLength(1, ErrorMessage = "En az bir isim girin.")]
+        [MaxLength(100, ErrorMessage = "Tek seferde en fazla 100 isim eklenebilir.")]
+        [Display(Name = "İsimler")]
+        public List<string> Names { get; set; } = new();
+    }
+
+    // Kadrodaki bir ismi düzeltmek ya da güreşçiyi başka şirkete taşımak için.
+    public class RosterUpdateDto
+    {
+        [Range(1, int.MaxValue, ErrorMessage = "Geçerli bir şirket seçin.")]
+        [Display(Name = "Şirket")]
+        public int CompanyId { get; set; }
+
+        [Required(ErrorMessage = Msg.Required), StringLength(100, ErrorMessage = Msg.MaxLength)]
+        [Display(Name = "Ad")]
+        public string Name { get; set; } = string.Empty;
+    }
+
     public class LoginDto
     {
         [Required(ErrorMessage = Msg.Required), StringLength(100, ErrorMessage = Msg.MaxLength)]

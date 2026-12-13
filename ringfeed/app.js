@@ -550,7 +550,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div><div class="champ-title" lang="en">${escapeHtml(ch.title)}</div><div class="champ-name">${escapeHtml(ch.holder)}</div></div>
                 </div>`).join('')}</div>` : '<p style="color:var(--muted)">Veri yok.</p>'}
             <h3 class="modal-section-title">ÖNE ÇIKAN KADRO</h3>
-            ${roster.length ? `<div class="roster-list">${roster.map(r => `<span class="roster-badge">${escapeHtml(r)}</span>`).join('')}</div>` : '<p style="color:var(--muted)">Veri yok.</p>'}`;
+            ${roster.length ? `<div class="roster-list">${roster.map(r => `<span class="roster-badge">${escapeHtml(r.name)}</span>`).join('')}</div>` : '<p style="color:var(--muted)">Veri yok.</p>'}`;
         showModal(DOM.companyModal);
         return true;
     }

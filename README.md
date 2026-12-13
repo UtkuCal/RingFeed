@@ -27,7 +27,7 @@
 - **Haberler:** şirkete göre filtreleme, anlık arama, sayfalama, öne çıkan haber kartı ve kayan "son dakika" bandı
 - **Blog** yazıları ve **güç sıralamaları** (erkek / kadın, önceki haftaya göre yükseliş/düşüş göstergesi)
 - **Geri sayım:** henüz başlamamış en yakın büyük şov ana sayfada gösterilir
-- **Yönetim paneli:** giriş yapan yönetici haber, blog, sıralama ve etkinlik ekleyip düzenleyip silebilir
+- **Yönetim paneli:** giriş yapan yönetici haber, blog, sıralama ve etkinlik ekleyip düzenleyip silebilir; şirket bilgilerini, şampiyonlukları ve kadroyu da panelden yönetir (toplu kadro ekleme, güreşçiyi başka şirkete transfer)
 - **Paylaşılabilir adresler:** her sayfanın ve içeriğin kendi linki var (`#/haberler`, `#/haber/42`, `#/sirket/1`). Tarayıcının geri tuşu çalışır.
 - **Mobil uyumlu:** telefonda hamburger menü, tek sütun düzen
 - **Erişilebilirlik:** klavyeyle tam kullanım, ekran okuyucu desteği, WCAG AA renk kontrastı (axe-core ile test edildi), hareket azaltma tercihine uyum
@@ -129,6 +129,9 @@ Okuma uçları herkese açıktır. Yazma uçları `Admin` rolü ister ve istekle
 | `POST` / `PUT` / `DELETE` | `/api/data/blog[/{id}]` | Blog ekle / güncelle / sil | Admin |
 | `POST` / `PUT` / `DELETE` | `/api/data/ranking[/{id}]` | Sıralama ekle / güncelle / sil | Admin |
 | `POST` / `PUT` / `DELETE` | `/api/data/event[/{id}]` | Etkinlik (geri sayım) ekle / güncelle / sil | Admin |
+| `POST` / `PUT` / `DELETE` | `/api/data/company[/{id}]` | Şirket ekle / güncelle / sil (bağlı haber ya da sıralama varsa `409`) | Admin |
+| `POST` / `PUT` / `DELETE` | `/api/data/champion[/{id}]` | Şampiyonluk ekle / güncelle / sil | Admin |
+| `POST` / `PUT` / `DELETE` | `/api/data/roster[/{id}]` | Kadroya toplu isim ekle / ismi düzelt veya başka şirkete taşı / çıkar | Admin |
 
 Hatalı ya da eksik alan içeren istekler `400` ve alan bazında Türkçe hata mesajlarıyla döner. Örnek istekler için `RingFeed.API.http` dosyasına bak (VS Code REST Client / Visual Studio ile çalıştırılabilir).
 
@@ -137,7 +140,7 @@ Hatalı ya da eksik alan içeren istekler `400` ve alan bazında Türkçe hata m
 Her push'ta GitHub Actions iki test grubunu da otomatik çalıştırır.
 
 **API testleri (xUnit)**: `RingFeed.API/RingFeed.API.Tests`
-Uygulamayı bellekte ayağa kaldırır ve her çalıştırmada geçici bir SQLite veritabanı kullanır, geliştirme veritabanına dokunmaz. Giriş, yetki (401/403), doğrulama mesajları, ekleme/güncelleme/silme, haber sıralaması, geri sayım etkinliği ve şifre hash'leme test edilir.
+Uygulamayı bellekte ayağa kaldırır ve her çalıştırmada geçici bir SQLite veritabanı kullanır, geliştirme veritabanına dokunmaz. Giriş, yetki (401/403), doğrulama mesajları, ekleme/güncelleme/silme, haber sıralaması, geri sayım etkinliği, şirket/şampiyonluk/kadro yönetimi (silme kuralı, toplu ekleme, transfer) ve şifre hash'leme test edilir.
 
 ```bash
 dotnet test RingFeed.API/RingFeed.API.slnx
@@ -160,7 +163,7 @@ cd tests/e2e
 E2E_ADMIN_PASSWORD=e2e-sifre python -m pytest
 ```
 
-> Tarayıcı testleri kendi test verisini (bir haber ve bir etkinlik) ekler ve bitince siler. Mevcut bir veritabanında çalıştırıyorsan `E2E_ADMIN_PASSWORD` olarak o veritabanındaki admin şifresini ver.
+> Tarayıcı testleri kendi test verisini (bir haber, bir etkinlik ve geçici kadro kayıtları) ekler ve bitince siler; değiştirdikleri şampiyonluğu eski hâline döndürür. Mevcut bir veritabanında çalıştırıyorsan `E2E_ADMIN_PASSWORD` olarak o veritabanındaki admin şifresini ver.
 
 ## Güvenlik Notları
 
@@ -171,7 +174,7 @@ E2E_ADMIN_PASSWORD=e2e-sifre python -m pytest
 
 ## Yol Haritası
 
-- [ ] Şirket, şampiyon ve kadro bilgilerinin de panelden yönetilmesi
+- [x] Şirket, şampiyon ve kadro bilgilerinin de panelden yönetilmesi
 - [ ] Haber/blog tarihlerinin gerçek tarih alanına (`DateTime`) taşınması
 - [ ] Sayfalı API uçları (`/api/news?page=`)
 - [ ] EF Core migration'larına geçiş: `dotnet ef migrations add InitialCreate` çalıştırıp eski `ringfeed.db`'yi silmek yeterli, uygulama migration bulduğunda otomatik olarak `Migrate()` kullanır

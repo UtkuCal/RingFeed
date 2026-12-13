@@ -37,8 +37,9 @@ namespace RingFeed.API.Controllers
                 owner = c.Owner,
                 description = c.Description,
                 socials = c.Socials,
-                champions = c.Champions.Select(ch => new { title = ch.Title, holder = ch.Holder }),
-                roster = c.Roster.Select(r => r.Name).ToList()
+                // Id'ler yönetim panelinde düzenleme/silme için gerekli
+                champions = c.Champions.OrderBy(ch => ch.Id).Select(ch => new { id = ch.Id, title = ch.Title, holder = ch.Holder }),
+                roster = c.Roster.OrderBy(r => r.Id).Select(r => new { id = r.Id, name = r.Name })
             });
 
             var events = (await _repo.GetAllEventsAsync()).Select(ToEventResponse).ToList();
@@ -255,6 +256,171 @@ namespace RingFeed.API.Controllers
         }
 
         // ==========================================
+        // 6. ŞİRKET İŞLEMLERİ
+        // ==========================================
+        [HttpPost("company")]
+        public async Task<IActionResult> AddCompany([FromBody] CompanyDto dto)
+        {
+            var name = dto.Name.Trim();
+            if (await _repo.CompanyNameTakenAsync(name))
+                return Conflict(new { message = $"\"{name}\" adlı bir şirket zaten var." });
+
+            var company = new Company();
+            ApplyCompany(company, dto);
+            await _repo.AddCompanyAsync(company);
+            await _repo.SaveChangesAsync();
+            return StatusCode(StatusCodes.Status201Created, new { id = company.Id, message = "Şirket eklendi!" });
+        }
+
+        [HttpPut("company/{id:int}")]
+        public async Task<IActionResult> UpdateCompany(int id, [FromBody] CompanyDto dto)
+        {
+            var company = await _repo.GetCompanyByIdAsync(id);
+            if (company == null) return NotFound(new { message = "Şirket bulunamadı!" });
+
+            var name = dto.Name.Trim();
+            if (await _repo.CompanyNameTakenAsync(name, exceptId: id))
+                return Conflict(new { message = $"\"{name}\" adlı başka bir şirket zaten var." });
+
+            ApplyCompany(company, dto);
+            await _repo.SaveChangesAsync();
+            return Ok(new { message = "Şirket güncellendi!" });
+        }
+
+        [HttpDelete("company/{id:int}")]
+        public async Task<IActionResult> DeleteCompany(int id)
+        {
+            var company = await _repo.GetCompanyByIdAsync(id);
+            if (company == null) return NotFound(new { message = "Şirket bulunamadı!" });
+
+            // Haberler ve sıralamalar şirketsiz kalmasın: önce onlar taşınmalı ya da silinmeli.
+            var (news, rankings) = await _repo.CountCompanyReferencesAsync(id);
+            if (news > 0 || rankings > 0)
+                return Conflict(new
+                {
+                    message = $"Bu şirkete bağlı {news} haber ve {rankings} sıralama var. Önce onları başka bir şirkete taşı veya sil."
+                });
+
+            var champions = company.Champions.Count;
+            var roster = company.Roster.Count;
+            _repo.DeleteCompany(company);   // şampiyonluklar ve kadro da silinir (cascade)
+            await _repo.SaveChangesAsync();
+            return Ok(new { message = $"Şirket silindi ({champions} şampiyonluk ve {roster} kadro kaydıyla birlikte)." });
+        }
+
+        // ==========================================
+        // 7. ŞAMPİYONLUK İŞLEMLERİ
+        // ==========================================
+        [HttpPost("champion")]
+        public async Task<IActionResult> AddChampion([FromBody] ChampionDto dto)
+        {
+            if (!await _repo.CompanyExistsAsync(dto.CompanyId))
+                return BadRequest(new { message = "Seçilen şirket bulunamadı." });
+
+            var champion = new Champion { CompanyId = dto.CompanyId, Title = dto.Title.Trim(), Holder = dto.Holder.Trim() };
+            await _repo.AddChampionAsync(champion);
+            await _repo.SaveChangesAsync();
+            return StatusCode(StatusCodes.Status201Created, new { id = champion.Id, message = "Şampiyonluk eklendi!" });
+        }
+
+        [HttpPut("champion/{id:int}")]
+        public async Task<IActionResult> UpdateChampion(int id, [FromBody] ChampionDto dto)
+        {
+            var champion = await _repo.GetChampionByIdAsync(id);
+            if (champion == null) return NotFound(new { message = "Şampiyonluk bulunamadı!" });
+
+            if (!await _repo.CompanyExistsAsync(dto.CompanyId))
+                return BadRequest(new { message = "Seçilen şirket bulunamadı." });
+
+            champion.CompanyId = dto.CompanyId;
+            champion.Title = dto.Title.Trim();
+            champion.Holder = dto.Holder.Trim();
+            await _repo.SaveChangesAsync();
+            return Ok(new { message = "Şampiyonluk güncellendi!" });
+        }
+
+        [HttpDelete("champion/{id:int}")]
+        public async Task<IActionResult> DeleteChampion(int id)
+        {
+            var champion = await _repo.GetChampionByIdAsync(id);
+            if (champion == null) return NotFound(new { message = "Şampiyonluk bulunamadı!" });
+
+            _repo.DeleteChampion(champion);
+            await _repo.SaveChangesAsync();
+            return Ok(new { message = "Şampiyonluk silindi!" });
+        }
+
+        // ==========================================
+        // 8. KADRO İŞLEMLERİ
+        // ==========================================
+        // Toplu ekleme: boş isimler atlanır, kadroda zaten olanlar (büyük/küçük harf duyarsız) eklenmez.
+        [HttpPost("roster")]
+        public async Task<IActionResult> AddRoster([FromBody] RosterAddDto dto)
+        {
+            if (!await _repo.CompanyExistsAsync(dto.CompanyId))
+                return BadRequest(new { message = "Seçilen şirket bulunamadı." });
+
+            var known = new HashSet<string>(await _repo.GetRosterNamesAsync(dto.CompanyId), StringComparer.OrdinalIgnoreCase);
+            var added = new List<string>();
+            var skipped = new List<string>();
+            foreach (var raw in dto.Names)
+            {
+                var name = (raw ?? string.Empty).Trim();
+                if (name.Length == 0) continue;
+                if (name.Length > RosterNameMaxLength)
+                    return BadRequest(new { message = $"İsimler en fazla {RosterNameMaxLength} karakter olabilir." });
+                if (known.Add(name)) added.Add(name);
+                else skipped.Add(name);
+            }
+
+            if (added.Count == 0)
+                return BadRequest(new
+                {
+                    message = skipped.Count > 0 ? "Girilen isimlerin hepsi zaten kadroda." : "En az bir isim girin.",
+                    skipped
+                });
+
+            await _repo.AddRosterAsync(added.Select(name => new Roster { CompanyId = dto.CompanyId, Name = name }));
+            await _repo.SaveChangesAsync();
+            var message = skipped.Count > 0
+                ? $"{added.Count} isim eklendi, {skipped.Count} isim zaten kadroda olduğu için atlandı."
+                : $"{added.Count} isim eklendi!";
+            return StatusCode(StatusCodes.Status201Created, new { added = added.Count, skipped, message });
+        }
+
+        // İsim düzeltme ya da başka şirkete transfer
+        [HttpPut("roster/{id:int}")]
+        public async Task<IActionResult> UpdateRoster(int id, [FromBody] RosterUpdateDto dto)
+        {
+            var member = await _repo.GetRosterByIdAsync(id);
+            if (member == null) return NotFound(new { message = "Kadro kaydı bulunamadı!" });
+
+            if (!await _repo.CompanyExistsAsync(dto.CompanyId))
+                return BadRequest(new { message = "Seçilen şirket bulunamadı." });
+
+            var name = dto.Name.Trim();
+            var sameRecord = dto.CompanyId == member.CompanyId && string.Equals(name, member.Name, StringComparison.OrdinalIgnoreCase);
+            if (!sameRecord && (await _repo.GetRosterNamesAsync(dto.CompanyId)).Contains(name, StringComparer.OrdinalIgnoreCase))
+                return Conflict(new { message = $"\"{name}\" seçilen şirketin kadrosunda zaten var." });
+
+            member.CompanyId = dto.CompanyId;
+            member.Name = name;
+            await _repo.SaveChangesAsync();
+            return Ok(new { message = "Kadro kaydı güncellendi!" });
+        }
+
+        [HttpDelete("roster/{id:int}")]
+        public async Task<IActionResult> DeleteRoster(int id)
+        {
+            var member = await _repo.GetRosterByIdAsync(id);
+            if (member == null) return NotFound(new { message = "Kadro kaydı bulunamadı!" });
+
+            _repo.DeleteRoster(member);
+            await _repo.SaveChangesAsync();
+            return Ok(new { message = "Kadrodan çıkarıldı!" });
+        }
+
+        // ==========================================
         // YARDIMCILAR
         // ==========================================
         private int? GetCurrentUserId() =>
@@ -262,6 +428,28 @@ namespace RingFeed.API.Controllers
 
         private static string? NullIfEmpty(string? value) =>
             string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+
+        private const int RosterNameMaxLength = 100;
+
+        private static void ApplyCompany(Company company, CompanyDto dto)
+        {
+            company.Name = dto.Name.Trim();
+            company.FullName = dto.FullName.Trim();
+            company.Founded = dto.Founded;
+            company.Owner = dto.Owner.Trim();
+            company.Description = dto.Description.Trim();
+
+            var socials = new Socials
+            {
+                Website = NullIfEmpty(dto.Socials?.Website),
+                Youtube = NullIfEmpty(dto.Socials?.Youtube),
+                Instagram = NullIfEmpty(dto.Socials?.Instagram),
+                X = NullIfEmpty(dto.Socials?.X)
+            };
+            // Hiç link yoksa sitede boş sosyal medya alanı oluşmasın
+            var hasAny = (socials.Website ?? socials.Youtube ?? socials.Instagram ?? socials.X) is not null;
+            company.Socials = hasAny ? socials : null;
+        }
 
         // SQLite tarihleri "Kind = Unspecified" olarak geri okur; UTC olduğunu belirtiyoruz ki
         // JSON'a sonunda "Z" ile yazılsın ve tarayıcı yerel saate doğru çevirsin.
