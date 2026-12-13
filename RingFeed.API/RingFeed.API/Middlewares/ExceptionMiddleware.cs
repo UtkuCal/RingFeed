@@ -30,6 +30,17 @@ namespace RingFeed.API.Middlewares
             {
                 await _next(httpContext);
             }
+            catch (BadHttpRequestException ex) when (!httpContext.Response.HasStarted)
+            {
+                // İstemci hatası (örn. 413: istek gövdesi çok büyük): 500 değil, asıl durum kodu dönsün.
+                httpContext.Response.Clear();
+                httpContext.Response.ContentType = "application/json; charset=utf-8";
+                httpContext.Response.StatusCode = ex.StatusCode;
+                var message = ex.StatusCode == StatusCodes.Status413PayloadTooLarge
+                    ? "Gönderilen dosya çok büyük."
+                    : "İstek okunamadı.";
+                await httpContext.Response.WriteAsync(JsonSerializer.Serialize(new { statusCode = ex.StatusCode, message }, JsonOptions));
+            }
             catch (Exception ex)
             {
                 // Exception nesnesini doğrudan veriyoruz: mesajla birlikte stack trace de loglanır.

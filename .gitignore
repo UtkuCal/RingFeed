@@ -26,3 +26,6 @@ Thumbs.db
 __pycache__/
 .pytest_cache/
 test-results/
+
+# Panelden yüklenen haber görselleri (kullanıcı içeriği)
+RingFeed.API/RingFeed.API/uploads/

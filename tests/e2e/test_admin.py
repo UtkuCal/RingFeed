@@ -1,5 +1,11 @@
 """Yönetim paneli: giriş, oturum, ekleme / düzenleme / silme, doğrulama mesajları."""
-from conftest import WEB_URL, api
+import base64
+import re
+import time
+from urllib import request as urlrequest
+from urllib.error import HTTPError
+
+from conftest import API_URL, WEB_URL, api, open_site
 
 
 def open_admin(page):
@@ -117,3 +123,73 @@ def test_bagli_haberi_olan_sirket_silinemez(make_page, admin_token):
     page.click(".swal2-confirm")
     page.wait_for_function("document.querySelector('.swal2-html-container')?.innerText.includes('haber')")
     assert page.input_value("#company-name") != ""          # şirket yerinde duruyor
+
+
+# ---------------- Haber görseli ----------------
+
+# 1x1 piksel geçerli PNG (tarayıcıdaki küçültme / yeniden kodlama adımından da geçer)
+PNG_1X1 = base64.b64decode(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==")
+
+
+def find_news(headline):
+    return next((n for n in api("GET", "/data")["news"] if n["headline"] == headline), None)
+
+
+def test_haber_gorseli_yukle_sitede_goster_sonra_kaldir(make_page, admin_token, tmp_path):
+    image_file = tmp_path / "foto.png"
+    image_file.write_bytes(PNG_1X1)
+    page = make_page(admin_token=admin_token)
+    open_admin(page)
+    page.wait_for_selector("#admin-view:visible")
+
+    # 1) Yükle: alan sunucunun döndürdüğü göreli yolla dolar, önizleme görünür
+    page.set_input_files("#add-news-file", str(image_file))
+    page.wait_for_selector("#add-news-preview:not([hidden])")
+    path = page.input_value("#add-news-image")
+    assert re.fullmatch(r"/uploads/news/[a-f0-9]{32}\.(png|jpg)", path)
+    assert "yüklendi" in page.inner_text("#add-news-upload-status")
+
+    # 2) Haberi kaydet: form sıfırlanınca önizleme de temizlenir
+    page.select_option("#add-news-company-id", index=1)
+    page.fill("#add-news-headline", "E2E görselli haber")
+    page.fill("#add-news-category", "Test")
+    page.fill("#add-news-date", "14 Ara 2026")
+    page.fill("#add-news-content", "Görsel yükleme testi")
+    page.click("#newsForm button[type=submit]")
+    page.wait_for_function("document.querySelector('#admin-news-list li')?.innerText.includes('E2E görselli haber')")
+    assert page.locator("#add-news-preview").is_hidden()
+
+    news = find_news("E2E görselli haber")
+    try:
+        assert news["image"] == path
+
+        # 3) Sitede: en yeni haber manşette görselli, detayda da görsel var
+        site = make_page()
+        open_site(site)
+        lead = site.locator(".lead-card")
+        assert "has-image" in lead.get_attribute("class")
+        assert path in (lead.get_attribute("style") or "")
+        site.goto(f"{WEB_URL}/index.html#/haber/{news['id']}")
+        site.wait_for_selector(".modal-image")
+        assert site.get_attribute(".modal-image", "src").endswith(path)
+
+        # 4) Panelden görseli kaldırıp kaydet: kayıt temizlenir, dosya sunucudan silinir
+        page.locator("#admin-news-list li").first.locator(".btn-edit").click()
+        page.wait_for_selector("#edit-news-preview:not([hidden])")
+        page.click('[data-clear-target="edit"]')
+        assert page.locator("#edit-news-preview").is_hidden()
+        page.click("#edit-news-section .btn-primary")
+        deadline = time.time() + 10
+        while find_news("E2E görselli haber")["image"] is not None and time.time() < deadline:
+            time.sleep(0.2)
+        assert find_news("E2E görselli haber")["image"] is None
+
+        image_url = API_URL[: -len("/api")] + path
+        try:
+            urlrequest.urlopen(image_url, timeout=10)
+            raise AssertionError("Görsel dosyası silinmemiş")
+        except HTTPError as e:
+            assert e.code == 404
+    finally:
+        api("DELETE", f"/data/news/{news['id']}", token=admin_token)

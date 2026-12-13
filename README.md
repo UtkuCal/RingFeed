@@ -28,6 +28,7 @@
 - **Blog** yazıları ve **güç sıralamaları** (erkek / kadın, önceki haftaya göre yükseliş/düşüş göstergesi)
 - **Geri sayım:** henüz başlamamış en yakın büyük şov ana sayfada gösterilir
 - **Yönetim paneli:** giriş yapan yönetici haber, blog, sıralama ve etkinlik ekleyip düzenleyip silebilir; şirket bilgilerini, şampiyonlukları ve kadroyu da panelden yönetir (toplu kadro ekleme, güreşçiyi başka şirkete transfer)
+- **Haber görseli yükleme:** panelden JPEG/PNG/WebP yükleme ve önizleme; görsel yüklenmeden önce tarayıcıda en fazla 1600 piksele küçültülür ve konum gibi EXIF bilgileri silinir
 - **Paylaşılabilir adresler:** her sayfanın ve içeriğin kendi linki var (`#/haberler`, `#/haber/42`, `#/sirket/1`). Tarayıcının geri tuşu çalışır.
 - **Mobil uyumlu:** telefonda hamburger menü, tek sütun düzen
 - **Erişilebilirlik:** klavyeyle tam kullanım, ekran okuyucu desteği, WCAG AA renk kontrastı (axe-core ile test edildi), hareket azaltma tercihine uyum
@@ -46,11 +47,12 @@
 ```
 RingFeed/
 ├── RingFeed.API/RingFeed.API/   # Backend (REST API)
-│   ├── Controllers/             # DataController (içerik), AuthController (giriş)
+│   ├── Controllers/             # DataController (içerik), AuthController (giriş), UploadController (görsel)
 │   ├── Data/                    # AppDbContext, DbSeeder, Repository
 │   ├── Models/                  # Entity'ler ve DTO'lar (doğrulama kuralları)
 │   ├── Middlewares/             # Global hata yakalama
 │   ├── Security/                # Şifre hash'leme
+│   ├── Services/                # Görsel depolama (IImageStorage, yerel disk)
 │   └── data.json                # İlk çalıştırmada yüklenen örnek veri
 ├── RingFeed.API/RingFeed.API.Tests/  # API testleri (xUnit)
 ├── ringfeed/                    # Frontend (statik dosyalar)
@@ -133,6 +135,7 @@ Okuma uçları herkese açıktır. Yazma uçları `Admin` rolü ister ve istekle
 | `POST` / `PUT` / `DELETE` | `/api/data/company[/{id}]` | Şirket ekle / güncelle / sil (bağlı haber ya da sıralama varsa `409`) | Admin |
 | `POST` / `PUT` / `DELETE` | `/api/data/champion[/{id}]` | Şampiyonluk ekle / güncelle / sil | Admin |
 | `POST` / `PUT` / `DELETE` | `/api/data/roster[/{id}]` | Kadroya toplu isim ekle / ismi düzelt veya başka şirkete taşı / çıkar | Admin |
+| `POST` | `/api/upload/image` | Haber görseli yükle (`multipart/form-data`, en fazla 5 MB); göreli yol döner (`/uploads/news/...`) | Admin |
 
 Hatalı ya da eksik alan içeren istekler `400` ve alan bazında Türkçe hata mesajlarıyla döner. Örnek istekler için `RingFeed.API.http` dosyasına bak (VS Code REST Client / Visual Studio ile çalıştırılabilir).
 
@@ -184,12 +187,15 @@ E2E_ADMIN_PASSWORD=e2e-sifre python -m pytest
 
 - Şifreler PBKDF2-SHA256 (100.000 iterasyon, rastgele salt) ile saklanır. Kaynak kodda şifre bulunmaz.
 - API'den gelen tüm metinler HTML'e basılmadan önce escape edilir (XSS koruması). Linklerde ve görsellerde yalnızca `http`/`https` adreslerine izin verilir.
+- Görsel yüklemede dosya türü uzantıya göre değil dosyanın ilk baytlarına (imza) göre belirlenir; yalnızca JPEG, PNG ve WebP kabul edilir, SVG reddedilir. Dosya adları sunucuda rastgele üretilir, dosyalar `X-Content-Type-Options: nosniff` ile sunulur. Görseli değişen ya da silinen haberin eski dosyası da diskten silinir.
 - CORS yalnızca yapılandırmada listelenen adreslere açıktır. Canlı ortam için `appsettings.json` içindeki `Cors:AllowedOrigins` listesini doldur.
 - Hata detayları yalnızca geliştirme ortamında istemciye gösterilir.
 
 ## Yol Haritası
 
 - [x] Şirket, şampiyon ve kadro bilgilerinin de panelden yönetilmesi
+- [x] Haber görseli yükleme
+- [ ] Canlı demo (yüklenen görseller için kalıcı depolama: `IImageStorage` arayüzünün bulut uygulaması)
 - [ ] Haber/blog tarihlerinin gerçek tarih alanına (`DateTime`) taşınması
 - [ ] Sayfalı API uçları (`/api/news?page=`)
 - [ ] EF Core migration'larına geçiş: `dotnet ef migrations add InitialCreate` çalıştırıp eski `ringfeed.db`'yi silmek yeterli, uygulama migration bulduğunda otomatik olarak `Migrate()` kullanır

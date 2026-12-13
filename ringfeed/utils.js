@@ -21,3 +21,23 @@ function safeUrl(value) {
         return '';
     }
 }
+
+// Haber görseli adresi: tam http(s) adresi ya da API'ye yüklenmiş göreli yol (/uploads/...).
+// Göreli yollar config.js'teki API adresine göre tamamlanır; böylece veritabanında sunucu adresi tutulmaz.
+// Ham (kaçırılmamış) adresi ya da geçersizse '' döner: img.src gibi DOM özelliklerine atamak için.
+function resolveMediaUrl(value) {
+    const raw = String(value ?? '').trim();
+    if (!raw) return '';
+    try {
+        const base = window.RINGFEED_CONFIG?.API_BASE ?? window.location.href;
+        const url = raw.startsWith('/uploads/') ? new URL(raw, base) : new URL(raw);
+        return (url.protocol === 'http:' || url.protocol === 'https:') ? url.href : '';
+    } catch {
+        return '';
+    }
+}
+
+// HTML niteliği (attribute) içinde kullanılmaya hazır hâli
+function mediaUrl(value) {
+    return escapeHtml(resolveMediaUrl(value));
+}

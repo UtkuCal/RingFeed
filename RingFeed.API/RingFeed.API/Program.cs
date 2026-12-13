@@ -3,9 +3,11 @@ using System.Text.Unicode;
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Authentication.BearerToken;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.FileProviders;
 using RingFeed.API.Data;
 using RingFeed.API.Data.Repositories;
 using RingFeed.API.Middlewares;
+using RingFeed.API.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,6 +17,10 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 // 2. REPOSITORY (Dependency Injection)
 builder.Services.AddScoped<IRingFeedRepository, RingFeedRepository>();
+
+// Haber görselleri: şimdilik yerel disk. Canlı ortamda yalnızca IImageStorage uygulaması değişir.
+builder.Services.AddSingleton<LocalImageStorage>();
+builder.Services.AddSingleton<IImageStorage>(sp => sp.GetRequiredService<LocalImageStorage>());
 
 builder.Services.AddControllers()
     // Türkçe karakterler JSON'da "\u0131" gibi kaçırılmadan yazılsın
@@ -76,6 +82,20 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// 8. YÜKLENEN GÖRSELLER: yalnızca uploads klasörü /uploads adresinden sunulur.
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(app.Services.GetRequiredService<LocalImageStorage>().RootPath),
+    RequestPath = "/uploads",
+    OnPrepareResponse = ctx =>
+    {
+        // Tarayıcı türü tahmin etmeye çalışmasın; dosya adları benzersiz olduğu için uzun süre önbelleklenebilir.
+        ctx.Context.Response.Headers.XContentTypeOptions = "nosniff";
+        ctx.Context.Response.Headers.CacheControl = "public, max-age=31536000, immutable";
+    }
+});
+
 app.UseCors();
 app.UseRateLimiter();
 app.UseAuthentication();

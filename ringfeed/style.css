@@ -206,6 +206,8 @@ h1, h2, h3 { font-family: var(--font-head); letter-spacing: var(--head-spacing);
 .lead-card.has-image::before { background: linear-gradient(to top, rgba(10,10,10,0.95) 15%, rgba(10,10,10,0.55) 55%, rgba(10,10,10,0.1)); }
 .lead-card.has-image { color: #fff; }
 .lead-card.has-image .lead-text, .lead-card.has-image .lead-date { color: #e6e6e6; }
+/* Görselin üstündeki koyu karartmada bağlantı her iki temada da açık renk kalsın (açık temanın koyu kırmızısı okunmuyordu) */
+.lead-card.has-image .text-link { color: #ff6b74; }
 .lead-tags { position: relative; display: flex; gap: 8px; flex-wrap: wrap; }
 .lead-body { position: relative; display: flex; flex-direction: column; gap: 12px; }
 .lead-date { font-size: 0.85rem; color: var(--muted); }
@@ -328,6 +330,7 @@ h1, h2, h3 { font-family: var(--font-head); letter-spacing: var(--head-spacing);
 }
 #news-list .featured-card.has-image::before { background: linear-gradient(to top, rgba(10,10,10,0.95) 20%, rgba(10,10,10,0.5) 60%, rgba(10,10,10,0.05)); }
 #news-list .featured-card.has-image, #news-list .featured-card.has-image p { color: #e6e6e6; }
+#news-list .featured-card.has-image .read-more { color: #ff6b74; }
 #news-list .featured-card > * { position: relative; }
 #news-list .featured-card h2 { font-size: 2rem; line-height: 1.1; font-weight: 900; }
 #news-list.list-layout-standard .featured-card { grid-column: span 1; grid-row: span 1; }

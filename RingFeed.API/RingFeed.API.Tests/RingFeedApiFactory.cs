@@ -19,6 +19,9 @@ public class RingFeedApiFactory : WebApplicationFactory<Program>
     public const string EditorPassword = "test-editor-sifre-123";
 
     private readonly string _dbPath = Path.Combine(Path.GetTempPath(), $"ringfeed-test-{Guid.NewGuid():N}.db");
+
+    /// <summary>Yüklenen görseller için geçici klasör: testler gerçek uploads klasörüne yazmaz.</summary>
+    public string UploadsPath { get; } = Path.Combine(Path.GetTempPath(), $"ringfeed-uploads-{Guid.NewGuid():N}");
     private string? _adminToken;
 
     public RingFeedApiFactory()
@@ -28,12 +31,14 @@ public class RingFeedApiFactory : WebApplicationFactory<Program>
         // Testler asla geliştirme veritabanına (ringfeed.db) dokunmasın: bağlantı adresi
         // hem ortam değişkeniyle hem de aşağıdaki UseSetting ile geçici dosyaya yönlendirilir.
         Environment.SetEnvironmentVariable("ConnectionStrings__DefaultConnection", $"Data Source={_dbPath}");
+        Environment.SetEnvironmentVariable("Uploads__Path", UploadsPath);
     }
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("Development");
         builder.UseSetting("ConnectionStrings:DefaultConnection", $"Data Source={_dbPath}");
+        builder.UseSetting("Uploads:Path", UploadsPath);
     }
 
     /// <summary>Admin olarak giriş yapar; token test sınıfı boyunca tekrar kullanılır
@@ -78,6 +83,8 @@ public class RingFeedApiFactory : WebApplicationFactory<Program>
         {
             try { File.Delete(file); } catch (IOException) { /* geçici dosya, önemli değil */ }
         }
+        try { if (Directory.Exists(UploadsPath)) Directory.Delete(UploadsPath, recursive: true); }
+        catch (IOException) { /* geçici klasör, önemli değil */ }
     }
 
     private sealed record LoginResponse(string AccessToken);

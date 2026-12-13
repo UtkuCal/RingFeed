@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using RingFeed.API.Data.Repositories;
 using RingFeed.API.Models;
 using RingFeed.API.Models.DTOs;
+using RingFeed.API.Services;
 
 namespace RingFeed.API.Controllers
 {
@@ -14,10 +15,12 @@ namespace RingFeed.API.Controllers
     public class DataController : ControllerBase
     {
         private readonly IRingFeedRepository _repo;
+        private readonly IImageStorage _images;
 
-        public DataController(IRingFeedRepository repo)
+        public DataController(IRingFeedRepository repo, IImageStorage images)
         {
             _repo = repo;
+            _images = images;
         }
 
         // ==========================================
@@ -101,11 +104,14 @@ namespace RingFeed.API.Controllers
             existingNews.Category = dto.Category.Trim();
             existingNews.Date = dto.Date.Trim();
             existingNews.Content = dto.Content.Trim();
+            var oldImage = existingNews.Image;
             existingNews.Image = NullIfEmpty(dto.Image);
             existingNews.CompanyId = dto.CompanyId;
             // Yazar (AuthorId) güncellemede değişmez.
 
             await _repo.SaveChangesAsync();
+            // Görsel değiştiyse ya da kaldırıldıysa eski yüklenmiş dosya diskte yetim kalmasın
+            if (oldImage != existingNews.Image) _images.Delete(oldImage);
             return Ok(new { message = "Haber güncellendi!" });
         }
 
@@ -117,6 +123,7 @@ namespace RingFeed.API.Controllers
 
             _repo.DeleteNews(newsItem);
             await _repo.SaveChangesAsync();
+            _images.Delete(newsItem.Image);   // kayıt silindikten sonra (dış adreslere dokunmaz)
             return Ok(new { message = "Haber silindi!" });
         }
 

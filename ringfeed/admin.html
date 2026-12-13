@@ -46,6 +46,16 @@
         .roster-chip .chip-name:hover, .roster-chip .chip-name:focus-visible { background: #333; }
         .roster-chip .chip-remove { color: #ff8a80; font-weight: bold; padding-left: 4px; }
         .roster-chip .chip-remove:hover, .roster-chip .chip-remove:focus-visible { background: #4a1f1f; }
+        /* Haber görseli yükleme */
+        .image-field { display: flex; flex-direction: column; gap: 8px; }
+        .image-field .field-hint { margin-top: 0; }
+        .image-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .btn-upload, .btn-clear-image { min-height: 40px; padding: 0 16px; border-radius: 8px; border: 1px solid #3a3a3a; background: #2a2a2a; color: #eee; cursor: pointer; font: inherit; font-size: 0.9rem; }
+        .btn-upload:hover, .btn-clear-image:hover { background: #333; }
+        .btn-upload:disabled { opacity: 0.6; cursor: progress; }
+        .btn-clear-image { color: #ff8a80; }
+        .upload-status { color: #bbb; font-size: 0.85rem; }
+        .image-preview { max-width: 320px; width: 100%; max-height: 180px; object-fit: cover; border-radius: 8px; border: 1px solid #333; }
         .swal-label { display: block; text-align: left; margin: 14px 2em 0; color: #bbb; font-size: 0.9rem; }
     </style>
 </head>
@@ -157,7 +167,17 @@
                 <input type="text" id="add-news-headline" class="admin-input" placeholder="Haber Başlığı" required>
                 <input type="text" id="add-news-category" class="admin-input" placeholder="Kategori (Örn: Transfer)" required>
                 <input type="text" id="add-news-date" class="admin-input" placeholder="Tarih (Örn: 27 Kas 2026)" required>
-                <input type="url" id="add-news-image" class="admin-input" placeholder="Görsel adresi (opsiyonel, https://...)">
+                <div class="image-field">
+                    <input type="text" inputmode="url" id="add-news-image" class="admin-input" placeholder="Görsel adresi (opsiyonel, https://...) ya da aşağıdan yükle" aria-label="Görsel adresi" aria-describedby="add-news-image-hint">
+                    <div class="image-tools">
+                        <button type="button" class="btn-upload" data-upload-target="add">Görsel yükle</button>
+                        <button type="button" class="btn-clear-image" data-clear-target="add" hidden>Görseli kaldır</button>
+                        <span id="add-news-upload-status" class="upload-status" role="status" aria-live="polite"></span>
+                    </div>
+                    <input type="file" id="add-news-file" accept="image/jpeg,image/png,image/webp" aria-label="Görsel dosyası seç" hidden>
+                    <img id="add-news-preview" class="image-preview" alt="Haber görseli önizlemesi" hidden>
+                    <p id="add-news-image-hint" class="field-hint">JPEG, PNG veya WebP. Yüklemeden önce en fazla 1600 piksele küçültülür; konum gibi fotoğraf bilgileri silinir.</p>
+                </div>
                 <textarea id="add-news-content" class="admin-input" placeholder="Haber İçeriği..." rows="4" required></textarea>
                 <button type="submit" class="btn-primary">Yeni Haber Ekle</button>
             </form>
@@ -176,7 +196,17 @@
                     <input type="text" id="edit-news-headline" class="admin-input" placeholder="Başlık">
                     <input type="text" id="edit-news-category" class="admin-input" placeholder="Kategori">
                     <input type="text" id="edit-news-date" class="admin-input" placeholder="Tarih">
-                    <input type="url" id="edit-news-image" class="admin-input" placeholder="Görsel adresi (opsiyonel)">
+                    <div class="image-field">
+                        <input type="text" inputmode="url" id="edit-news-image" class="admin-input" placeholder="Görsel adresi (opsiyonel)" aria-label="Görsel adresi" aria-describedby="edit-news-image-hint">
+                        <div class="image-tools">
+                            <button type="button" class="btn-upload" data-upload-target="edit">Görsel yükle</button>
+                            <button type="button" class="btn-clear-image" data-clear-target="edit" hidden>Görseli kaldır</button>
+                            <span id="edit-news-upload-status" class="upload-status" role="status" aria-live="polite"></span>
+                        </div>
+                        <input type="file" id="edit-news-file" accept="image/jpeg,image/png,image/webp" aria-label="Görsel dosyası seç" hidden>
+                        <img id="edit-news-preview" class="image-preview" alt="Haber görseli önizlemesi" hidden>
+                        <p id="edit-news-image-hint" class="field-hint">JPEG, PNG veya WebP. Yüklemeden önce en fazla 1600 piksele küçültülür; konum gibi fotoğraf bilgileri silinir.</p>
+                    </div>
                     <textarea id="edit-news-content" class="admin-input" rows="4"></textarea>
                     <div style="display: flex; gap: 10px;">
                         <button type="button" onclick="saveUpdatedNews()" class="btn-primary" style="flex: 1;">Kaydet</button>

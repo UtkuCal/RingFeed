@@ -34,9 +34,11 @@ namespace RingFeed.API.Models.DTOs
         [Display(Name = "İçerik")]
         public string Content { get; set; } = string.Empty;
 
-        // Opsiyonel. Sadece http(s) adresleri kabul edilir.
+        // Opsiyonel: http(s) adresi ya da panelden yüklenmiş bir görselin göreli yolu (/uploads/news/...).
+        // Göreli yol sayesinde site başka bir adrese taşındığında yüklenen görseller bozulmaz.
         [StringLength(500, ErrorMessage = Msg.MaxLength)]
-        [RegularExpression(@"^https?://\S+$", ErrorMessage = "Görsel adresi http:// veya https:// ile başlamalı.")]
+        [RegularExpression(@"^(https?://\S+|/uploads/news/[a-f0-9]{32}\.(jpg|png|webp))$",
+            ErrorMessage = "Görsel adresi http:// veya https:// ile başlamalı ya da panelden yüklenmiş olmalı.")]
         [Display(Name = "Görsel adresi")]
         public string? Image { get; set; }
     }

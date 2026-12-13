@@ -281,6 +281,8 @@ function openEdit(type, id) {
             'edit-news-category': item.category, 'edit-news-date': item.date, 'edit-news-image': item.image,
             'edit-news-content': item.content
         });
+        document.getElementById('edit-news-upload-status').innerText = '';
+        updateImagePreview('edit');
     } else if (type === 'ranking') {
         const item = allRankings.find(x => x.id === id);
         if (!item) return;
@@ -607,3 +609,109 @@ async function editRoster(member) {
     });
     if (value) sendUpdateRequest('roster', member.id, value, null);
 }
+
+// ==========================================
+// 9. HABER GÖRSELİ YÜKLEME
+// ==========================================
+const UPLOAD_URL = `${API_BASE}/upload/image`;
+const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+const IMAGE_MAX_SIDE = 1600;               // px: manşet kartı için yeterli, dosya boyutu düşük
+const IMAGE_MAX_BYTES = 5 * 1024 * 1024;   // sunucudaki sınırla aynı
+
+// Önizleme ve "Görseli kaldır" düğmesi, görsel alanının değerine göre güncellenir
+function updateImagePreview(prefix) {
+    const value = val(`${prefix}-news-image`).trim();
+    const url = resolveMediaUrl(value);
+    const preview = document.getElementById(`${prefix}-news-preview`);
+    preview.hidden = !url;
+    if (url) preview.src = url;
+    else preview.removeAttribute('src');
+    document.querySelector(`[data-clear-target="${prefix}"]`).hidden = !value;
+}
+
+// Tarayıcıda küçültüp yeniden kodlar: dosya boyutu düşer, EXIF (konum, cihaz) bilgileri silinir.
+// Sunucu kendi kontrollerini bundan bağımsız olarak yine yapar.
+async function prepareImage(file) {
+    let bitmap;
+    try {
+        bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    } catch {
+        throw new Error('Görsel okunamadı. Dosya bozuk olabilir.');
+    }
+    const scale = Math.min(1, IMAGE_MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close?.();
+
+    const encode = type => new Promise(resolve => canvas.toBlob(resolve, type, 0.85));
+    // PNG saydamlığı korunur; fotoğraflar (ve sınırı aşan PNG'ler) JPEG'e çevrilir
+    let type = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+    let blob = await encode(type);
+    if (blob && type === 'image/png' && blob.size > IMAGE_MAX_BYTES) {
+        type = 'image/jpeg';
+        blob = await encode(type);
+    }
+    if (!blob) throw new Error('Görsel işlenemedi.');
+    return { blob, name: type === 'image/png' ? 'gorsel.png' : 'gorsel.jpg' };
+}
+
+async function uploadNewsImage(prefix, file) {
+    const status = document.getElementById(`${prefix}-news-upload-status`);
+    const button = document.querySelector(`[data-upload-target="${prefix}"]`);
+    if (!IMAGE_TYPES.includes(file.type)) {
+        Swal.fire({ title: 'Desteklenmeyen dosya', text: 'Yalnızca JPEG, PNG veya WebP görseller yüklenebilir.', icon: 'error', ...SWAL_THEME });
+        return;
+    }
+
+    button.disabled = true;
+    status.innerText = 'Görsel hazırlanıyor...';
+    try {
+        const { blob, name } = await prepareImage(file);
+        if (blob.size > IMAGE_MAX_BYTES) throw new Error('Görsel küçültüldükten sonra da 5 MB\'tan büyük.');
+
+        status.innerText = 'Yükleniyor...';
+        const form = new FormData();
+        form.append('file', blob, name);
+        const response = await apiFetch(UPLOAD_URL, { method: 'POST', body: form });   // Content-Type'ı tarayıcı belirler
+        if (!response.ok) throw new Error(await readError(response));
+
+        const body = await response.json();
+        document.getElementById(`${prefix}-news-image`).value = body.path;
+        updateImagePreview(prefix);
+        status.innerText = 'Görsel yüklendi. Kaydetmeyi unutma.';
+    } catch (error) {
+        status.innerText = '';
+        if (error.message !== 'unauthorized') {
+            const text = error instanceof TypeError ? 'Sunucuya bağlanılamadı.' : error.message;
+            Swal.fire({ title: 'Görsel yüklenemedi', text, icon: 'error', ...SWAL_THEME });
+        }
+    } finally {
+        button.disabled = false;
+    }
+}
+
+['add', 'edit'].forEach(prefix => {
+    const fileInput = document.getElementById(`${prefix}-news-file`);
+    document.querySelector(`[data-upload-target="${prefix}"]`).addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', () => {
+        const file = fileInput.files[0];
+        fileInput.value = '';   // aynı dosya tekrar seçilebilsin
+        if (file) uploadNewsImage(prefix, file);
+    });
+    document.querySelector(`[data-clear-target="${prefix}"]`).addEventListener('click', () => {
+        document.getElementById(`${prefix}-news-image`).value = '';
+        document.getElementById(`${prefix}-news-upload-status`).innerText = '';
+        updateImagePreview(prefix);
+    });
+    document.getElementById(`${prefix}-news-image`).addEventListener('input', () => updateImagePreview(prefix));
+    // Kırık bir adres yapıştırılırsa önizleme gizlensin
+    document.getElementById(`${prefix}-news-preview`).addEventListener('error', e => { e.target.hidden = true; });
+});
+
+// Haber eklendikten sonra form sıfırlanınca önizleme de temizlensin
+document.getElementById('newsForm').addEventListener('reset', () => setTimeout(() => {
+    document.getElementById('add-news-upload-status').innerText = '';
+    updateImagePreview('add');
+}));

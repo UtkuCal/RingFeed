@@ -220,7 +220,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function renderHomeLead(item) {
-        const image = safeUrl(item.image);
+        const image = mediaUrl(item.image);
         DOM.homeLead.innerHTML = `
             <a href="#/haber/${Number(item.id)}" data-detail
                class="lead-card ${companyClass(item.companyId)} ${image ? 'has-image' : ''}"
@@ -385,7 +385,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function newsCardHTML(item, featured) {
-        const image = featured ? safeUrl(item.image) : '';
+        const image = featured ? mediaUrl(item.image) : '';
         const classes = ['card', 'card-link', 'news-card', 'clickable-card', companyClass(item.companyId)];
         if (featured) classes.push('featured-card');
         if (image) classes.push('has-image');
@@ -499,7 +499,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function openNewsModal(id) {
         const item = state.news.find(n => n.id === id);
         if (!item) return false;
-        const image = safeUrl(item.image);
+        const image = mediaUrl(item.image);
         DOM.newsModalBody.innerHTML = `
             ${image ? `<img src="${image}" alt="" class="modal-image" loading="lazy">` : ''}
             <span class="modal-date">${escapeHtml(item.date)} · ${escapeHtml(companyName(item.companyId))} · ${escapeHtml(item.category)}</span>
