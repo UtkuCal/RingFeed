@@ -1,4 +1,6 @@
 """Herkese açık site: ana sayfa, güvenlik, gezinme, arama, tema, mobil, hata durumları."""
+from playwright.sync_api import expect
+
 from conftest import WEB_URL, horizontal_overflow, open_site
 
 
@@ -51,7 +53,7 @@ def test_menu_adres_ve_geri_tusu(page):
     open_site(page)
     page.click('.main-nav .nav-link[data-target="news"]')
     assert page.url.endswith("#/haberler")
-    assert page.title() == "RingFeed | Haberler"
+    expect(page).to_have_title("RingFeed | Haberler")   # başlığı route() hashchange sonrası değiştirir: bekle
     page.click('.main-nav .nav-link[data-target="rankings"]')
     page.go_back()
     page.wait_for_function("document.getElementById('news').classList.contains('active-section')")
