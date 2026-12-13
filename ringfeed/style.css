@@ -445,7 +445,7 @@ footer { text-align: center; padding: 2.5rem 2rem; border-top: 1px solid var(--b
 .footer-github-link { display: inline-flex; align-items: center; gap: 8px; }
 .footer-github-link:hover { color: var(--text); }
 
-/* ---------- 12. AÇIK TEMA (C · Spor Gazetesi) ---------- */
+/* ---------- 12. AÇIK TEMA ---------- */
 [data-theme="light"] {
     color-scheme: light;
     --bg: #ffffff;
@@ -475,18 +475,13 @@ footer { text-align: center; padding: 2.5rem 2rem; border-top: 1px solid var(--b
     --silver: #6e6e6e;
     --bronze: #9a5b22;
 
-    --font-head: 'Newsreader', Georgia, 'Times New Roman', serif;
-    --head-weight: 700;
-    --head-spacing: -0.3px;
+    /* Yazı karakterleri iki temada aynıdır (Inter); tema yalnızca renkleri değiştirir. */
     --gradient-logo: linear-gradient(45deg, #b3122b, #b3122b);
 }
 [data-theme="light"] .co-tna { --co: #7a8c00; }
 [data-theme="light"] .co-aaa { --co: #141414; }
 [data-theme="light"] .co-roh { --co: #7a7a7a; }
-[data-theme="light"] .logo a { font-family: var(--font-head); font-weight: 800; }
 [data-theme="light"] .card { box-shadow: 0 1px 0 rgba(0,0,0,0.02); }
-[data-theme="light"] .lead-title,
-[data-theme="light"] .event-name { font-weight: 800; }
 [data-theme="light"] .segmented button[aria-pressed="true"] { background: #141414; color: #fff; }
 [data-theme="light"] .social-btn.website { background: #2f2f2f; }
 

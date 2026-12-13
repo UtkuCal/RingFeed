@@ -21,7 +21,7 @@
 ## Özellikler
 
 - **Vitrin ana sayfa:** manşet, sıradaki şova geri sayım, son dakika, şirkete göre filtrelenen son haberler, podyumlu güç sıralaması, güncel şampiyonlar ve öne çıkan blog yazısı
-- **Koyu ve açık tema:** sağ üstteki ☀/☾ düğmesiyle; açık tema gazete tarzı serif başlıklar kullanır, tercih hatırlanır
+- **Koyu ve açık tema:** sağ üstteki ☀/☾ düğmesiyle; iki temada yazı karakterleri aynı, yalnızca renkler değişir; tercih hatırlanır
 - **Şirket renkleri:** her şirketin rengi haber kartlarında, filtrelerde ve sıralamada tutarlı şekilde kullanılır
 - **Şirketler:** kuruluş bilgisi, sosyal medya linkleri, güncel şampiyonlar ve öne çıkan kadro
 - **Haberler:** şirkete göre filtreleme, anlık arama, sayfalama, öne çıkan haber kartı ve kayan "son dakika" bandı
@@ -40,7 +40,7 @@
 | Backend | ASP.NET Core Web API (.NET 10), Entity Framework Core, SQLite |
 | Kimlik doğrulama | ASP.NET Core Bearer Token, PBKDF2 (SHA-256) şifre hash'leme, rol tabanlı yetkilendirme |
 | Frontend | HTML, CSS (değişken tabanlı tasarım sistemi), Vanilla JavaScript (framework yok) |
-| Diğer | Inter, Oswald, Newsreader (Google Fonts), Font Awesome, SweetAlert2, Swagger (geliştirme ortamında) |
+| Diğer | Inter, Oswald (Google Fonts), Font Awesome, SweetAlert2, Swagger (geliştirme ortamında) |
 
 ## Proje Yapısı
 
