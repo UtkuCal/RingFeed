@@ -1,0 +1,208 @@
+{
+  "asOf": "2026-12-13",
+  "champions": {
+    "WWE": [
+      { "title": "Undisputed WWE Champion", "holder": "Sami Zayn" },
+      { "title": "World Heavyweight Champion", "holder": "Roman Reigns" },
+      { "title": "Women's World Champion", "holder": "Liv Morgan" },
+      { "title": "WWE Women's Champion", "holder": "Tiffany Stratton" },
+      { "title": "Intercontinental Champion", "holder": "Ethan Page" },
+      { "title": "United States Champion", "holder": "Trick Williams" },
+      { "title": "Women's Intercontinental Champion", "holder": "IYO SKY" },
+      { "title": "Women's United States Champion", "holder": "Jacy Jayne" },
+      { "title": "World Tag Team Champions", "holder": "Penta & Je'Von Evans" },
+      { "title": "WWE Tag Team Champions", "holder": "The MFTs (Tama Tonga & Talla Tonga)" },
+      { "title": "WWE Women's Tag Team Champions", "holder": "Alexa Bliss & Tatum Paxley" },
+      { "title": "NXT Champion", "holder": "Grayson Waller" },
+      { "title": "NXT Women's Champion", "holder": "Kelani Jordan" },
+      { "title": "NXT North American Champion", "holder": "Jackson Drake" },
+      { "title": "NXT Women's North American Champion", "holder": "Izzi Dame" },
+      { "title": "NXT Tag Team Champions", "holder": "The Vanity Project (Brad Baylor & Ricky Smokes)" },
+      { "title": "Evolve Men's Champion", "holder": "Harlem Lewis" },
+      { "title": "Evolve Women's Champion", "holder": "Nikkita Lyons" },
+      { "title": "WWE ID Champion", "holder": "Max Abrams" },
+      { "title": "WWE Women's ID Champion", "holder": "Monica Monroe" }
+    ],
+    "AEW": [
+      { "title": "AEW World Champion", "holder": "Boş — 19 Aralık'ta Worlds End'de belirlenecek" },
+      { "title": "AEW Women's World Champion", "holder": "Mercedes Moné" },
+      { "title": "TBS Champion", "holder": "Queen Aminata" },
+      { "title": "AEW International Champion", "holder": "Kazuchika Okada" },
+      { "title": "AEW Continental Champion", "holder": "Jon Moxley" },
+      { "title": "TNT Champion", "holder": "Darby Allin" },
+      { "title": "AEW National Champion", "holder": "Ilja Dragunov" },
+      { "title": "AEW World Tag Team Champions", "holder": "The Young Bucks" },
+      { "title": "AEW Women's World Tag Team Champions", "holder": "Wrathlander (Harley Cameron & Kris Statlander)" },
+      { "title": "AEW World Trios Champions", "holder": "Swerve Strickland & The New Level (Kofi & Austin Creed)" }
+    ],
+    "TNA": [
+      { "title": "TNA World Champion", "holder": "Leon Slater" },
+      { "title": "TNA Knockouts World Champion", "holder": "Indi Hartwell" },
+      { "title": "TNA X-Division Champion", "holder": "Amazing Red" },
+      { "title": "TNA International Champion", "holder": "Jason Hotch" },
+      { "title": "TNA World Tag Team Champions", "holder": "The Nemeths (Nic & Ryan Nemeth)" },
+      { "title": "TNA Knockouts World Tag Team Champions", "holder": "Apex (Zoey Serrano & Shayna Baszler)" },
+      { "title": "TNA Knockouts Television Champion", "holder": "M By Elegance" }
+    ],
+    "NJPW": [
+      { "title": "IWGP Heavyweight Champion", "holder": "Yota Tsuji" },
+      { "title": "IWGP Global Heavyweight Champion", "holder": "Gabe Kidd" },
+      { "title": "IWGP Junior Heavyweight Champion", "holder": "YOH" },
+      { "title": "IWGP Women's Champion", "holder": "Syuri" },
+      { "title": "Strong Women's Champion", "holder": "Alex Windsor" },
+      { "title": "NEVER Openweight Champion", "holder": "Aaron Wolfey" },
+      { "title": "Strong Openweight Champion", "holder": "Boltin Oleg" },
+      { "title": "NJPW World Television Champion", "holder": "Toru Yano" },
+      { "title": "NJPW TAMASHII Openweight Champion", "holder": "Don Fale" },
+      { "title": "IWGP Tag Team Champions", "holder": "Knock Out Brothers (Yuto-Ice & OSKAR)" },
+      { "title": "IWGP Junior Heavyweight Tag Team Champions", "holder": "El Desperado & Místico" },
+      { "title": "Strong Openweight Tag Team Champions", "holder": "Unbound Co. (Taiji Ishimori & Titán)" },
+      { "title": "NEVER Openweight 6-Man Tag Team Champions", "holder": "Unbound Co. (Yuto-Ice, OSKAR & Jeff Cobb)" },
+      { "title": "NJPW TAMASHII Tag Team Champions", "holder": "Ungrateful 1s (T.J. Illes & Trent Hooper)" }
+    ],
+    "ROH": [
+      { "title": "ROH World Champion", "holder": "Mark Davis" },
+      { "title": "ROH World TV Champion", "holder": "Adam Priest" },
+      { "title": "ROH Pure Champion", "holder": "Lee Moriarty" },
+      { "title": "ROH Women's World Champion", "holder": "Athena" },
+      { "title": "ROH Women's World TV Champion", "holder": "Mina Shirakawa" },
+      { "title": "ROH Women's Pure Champion", "holder": "Deonna Purrazzo" },
+      { "title": "ROH World Tag Team Champions", "holder": "El Sky Team (Místico & Máscara Dorada)" },
+      { "title": "ROH World Six-Man Tag Team Champions", "holder": "The Lethal Twist (Jay Lethal, Blake Christian & Lee Johnson)" }
+    ],
+    "CMLL": [
+      { "title": "CMLL World Heavyweight Champion", "holder": "Zack Sabre Jr." },
+      { "title": "CMLL World Light Heavyweight Champion", "holder": "Místico" },
+      { "title": "CMLL World Middleweight Champion", "holder": "Templario" },
+      { "title": "CMLL World Welterweight Champion", "holder": "Titán" },
+      { "title": "CMLL World Lightweight Champion", "holder": "Stigma" },
+      { "title": "CMLL World Women's Champion", "holder": "Persephone" },
+      { "title": "CMLL Japan Women's Champion", "holder": "India Sioux" },
+      { "title": "CMLL World Tag Team Champions", "holder": "Los Hermanos Chávez (Ángel de Oro & Niebla Roja)" },
+      { "title": "CMLL World Trios Champions", "holder": "El Sky Team (Místico, Máscara Dorada & Neón)" },
+      { "title": "CMLL World Women's Tag Team Champions", "holder": "Las Chicas Indomables (Lluvia & La Jarochita)" }
+    ],
+    "AAA": [
+      { "title": "AAA Mega Champion", "holder": "El Grande Americano" },
+      { "title": "AAA Latin American Champion", "holder": "La Parka" },
+      { "title": "AAA World Cruiserweight Champion", "holder": "Rey Fénix" },
+      { "title": "AAA Reina de Reinas Champion", "holder": "La Catalina" },
+      { "title": "AAA World Tag Team Champions", "holder": "The Wagner Brothers (El Hijo de Dr. Wagner Jr. & Galeno)" },
+      { "title": "AAA World Trios Champions", "holder": "Los Perros del Mal (Daga, Angel & Berto)" },
+      { "title": "AAA World Mixed Tag Team Champions", "holder": "Big Mami & Niño Hamburguesa" }
+    ]
+  },
+  "roster": {
+    "WWE": { "add": ["Penta", "Ethan Page", "IYO SKY", "Stephanie Vaquer", "Grayson Waller", "Royce Keys"], "remove": ["Ilja Dragunov"] },
+    "AEW": { "add": ["Ilja Dragunov", "Kofi", "Austin Creed", "Kyle Fletcher", "MJF", "Kazuchika Okada", "Queen Aminata", "Harley Cameron"], "remove": [] },
+    "TNA": { "add": ["Leon Slater", "Amazing Red", "Jason Hotch"], "remove": ["Steve Maclin"] },
+    "NJPW": { "add": ["Yota Tsuji", "YOH", "Ryohei Oiwa", "Boltin Oleg"], "remove": [] },
+    "ROH": { "add": ["Mark Davis", "Athena", "Bandido", "Adam Priest", "Steve Maclin"], "remove": [] },
+    "CMLL": { "add": ["Místico", "Máscara Dorada", "Templario", "Persephone", "Titán"], "remove": [] },
+    "AAA": { "add": ["Rey Fénix", "La Catalina", "El Hijo de Dr. Wagner Jr."], "remove": [] }
+  },
+  "powerRankings": [
+    { "rank": 1, "previousRank": 4, "name": "Roman Reigns", "company": "WWE", "category": "men" },
+    { "rank": 2, "previousRank": 0, "name": "Sami Zayn", "company": "WWE", "category": "men" },
+    { "rank": 3, "previousRank": 5, "name": "Yota Tsuji", "company": "NJPW", "category": "men" },
+    { "rank": 4, "previousRank": 0, "name": "Kyle Fletcher", "company": "AEW", "category": "men" },
+    { "rank": 5, "previousRank": 1, "name": "MJF", "company": "AEW", "category": "men" },
+    { "rank": 6, "previousRank": 0, "name": "Penta", "company": "WWE", "category": "men" },
+    { "rank": 7, "previousRank": 0, "name": "Leon Slater", "company": "TNA", "category": "men" },
+    { "rank": 8, "previousRank": 0, "name": "Zack Sabre Jr.", "company": "NJPW", "category": "men" },
+    { "rank": 9, "previousRank": 0, "name": "Ilja Dragunov", "company": "AEW", "category": "men" },
+    { "rank": 10, "previousRank": 0, "name": "Mark Davis", "company": "ROH", "category": "men" },
+    { "rank": 1, "previousRank": 3, "name": "Liv Morgan", "company": "WWE", "category": "women" },
+    { "rank": 2, "previousRank": 0, "name": "Mercedes Moné", "company": "AEW", "category": "women" },
+    { "rank": 3, "previousRank": 0, "name": "Tiffany Stratton", "company": "WWE", "category": "women" },
+    { "rank": 4, "previousRank": 2, "name": "Athena", "company": "ROH", "category": "women" },
+    { "rank": 5, "previousRank": 1, "name": "Stephanie Vaquer", "company": "WWE", "category": "women" },
+    { "rank": 6, "previousRank": 0, "name": "IYO SKY", "company": "WWE", "category": "women" },
+    { "rank": 7, "previousRank": 0, "name": "Indi Hartwell", "company": "TNA", "category": "women" },
+    { "rank": 8, "previousRank": 0, "name": "Kelani Jordan", "company": "WWE", "category": "women" },
+    { "rank": 9, "previousRank": 5, "name": "Syuri", "company": "NJPW", "category": "women" },
+    { "rank": 10, "previousRank": 0, "name": "Mina Shirakawa", "company": "ROH", "category": "women" }
+  ],
+  "events": [
+    { "name": "AEW Worlds End 2026", "startsAt": "2026-12-19T19:00:00-06:00" },
+    { "name": "NJPW Wrestle Kingdom 21", "startsAt": "2027-01-04T16:00:00+09:00" },
+    { "name": "WWE Royal Rumble 2027", "startsAt": "2027-02-06T18:00:00-05:00" }
+  ],
+  "news": [
+    {
+      "company": "TNA", "category": "Tarihi Başarı", "date": "11 Eki 2026",
+      "headline": "Leon Slater, TNA Tarihinin En Genç Dünya Şampiyonu Oldu",
+      "content": "Tampa'daki Bound for Glory'nin ana maçında Nic Nemeth'i yenen 22 yaşındaki İngiliz güreşçi Leon Slater, TNA Dünya Şampiyonluğunu kazandı ve şirket tarihinin en genç dünya şampiyonu oldu. Slater bu maça, X-Division kemerini \"Option C\" kuralıyla bırakarak hak kazanmıştı. Aynı gece Indi Hartwell, Xia Brookside'ı yenerek Knockouts Şampiyonu olurken Jason Hotch da dörtlü maçta International kemerini aldı."
+    },
+    {
+      "company": "WWE", "category": "Duyuru", "date": "02 Kas 2026",
+      "headline": "Royal Rumble 2027'nin Tarihi Belli Oldu",
+      "content": "WWE, 40. Royal Rumble'ın 6 Şubat 2027 Cumartesi günü Arizona'nın Glendale kentindeki State Farm Stadium'da yapılacağını açıkladı. Bu, Royal Rumble için bugüne kadar belirlenen en geç tarih. Bir gün önce aynı şehirdeki Desert Diamond Arena hem SmackDown'a hem de AAA'nın Road to Rey de Reyes şovuna ev sahipliği yapacak."
+    },
+    {
+      "company": "NJPW", "category": "Maç Duyurusu", "date": "04 Kas 2026",
+      "headline": "Wrestle Kingdom 21'in Ana Maçı: Yota Tsuji - Kenny Omega",
+      "content": "NJPW, 55. kuruluş yılını kutlayacağı 4 Ocak 2027 Tokyo Dome şovunun ilk maçlarını açıkladı. IWGP Ağır Siklet Şampiyonu Yota Tsuji, kemerini Kenny Omega'ya karşı savunacak. Omega, 2019'dan bu yana ilk kez Wrestle Kingdom'ın ana maçına çıkacak. Gecenin öne çıkan başlıklarından biri NJPW ile AEW arasındaki beş tekli maçlık karşılaşma serisi olacak. Junior ağır siklette ise şampiyon YOH, eski takım arkadaşı SHO'nun karşısına çıkacak."
+    },
+    {
+      "company": "WWE", "category": "Kemer Değişimi", "date": "07 Kas 2026",
+      "headline": "Tiffany Stratton Çantasını Bozdurdu, Yeniden WWE Kadınlar Şampiyonu",
+      "content": "Riyad'daki Crown Jewel'da Chelsea Green, Liv Morgan'ı yenerek Kadınlar Crown Jewel Şampiyonluğunu kazandı ama sevinci kısa sürdü. Money in the Bank sözleşmesini elinde tutan Tiffany Stratton, arkadaşı Green'e saldırıp sözleşmesini kullandı ve onu yenerek ikinci kez WWE Kadınlar Şampiyonu oldu. Green'in saltanatı 97 gün sürdü. Gecenin ana maçında Roman Reigns, Sami Zayn'i yenip Erkekler Crown Jewel Şampiyonluğunu aldı; Penta ve Je'Von Evans da The Vision'ı yenerek Dünya Takım Şampiyonu oldu."
+    },
+    {
+      "company": "AEW", "category": "Kemer Değişimi", "date": "14 Kas 2026",
+      "headline": "Ilja Dragunov AEW'deki İlk Kemerini Kazandı",
+      "content": "Phoenix'teki Full Gear'da Tommaso Ciampa'yı yenen Ilja Dragunov, AEW National Şampiyonu oldu ve Ciampa'nın yalnızca yedi gün süren saltanatına son verdi. Bu, Dragunov'un AEW'deki ilk ödemeli yayın maçıydı; şirkete katılmasının üzerinden yaklaşık bir ay geçmişti."
+    },
+    {
+      "company": "AEW", "category": "Kemer Değişimi", "date": "14 Kas 2026",
+      "headline": "Swerve Strickland ve The New Level Trios Kemerlerini Geri Aldı",
+      "content": "Full Gear'daki Texas Death maçında Swerve Strickland, Kofi ve Austin Creed'den oluşan ekip; Hangman Adam Page, Bandido ve Brody King'i yenerek AEW Dünya Trios Şampiyonluğunu yeniden kazandı. İki taraf arasındaki rekabet, Kofi ile Austin Creed'in Ağustos'ta All In'de AEW'ye ilk kez çıkmasıyla başlamıştı. Aynı gece Wrathlander (Harley Cameron ve Kris Statlander) da Kadınlar Dünya Takım Şampiyonu oldu."
+    },
+    {
+      "company": "CMLL", "category": "Kemer Değişimi", "date": "16 Kas 2026",
+      "headline": "Zack Sabre Jr. Arena México'da Dünya Şampiyonu Oldu",
+      "content": "CMLL ile NJPW'nin ortak düzenlediği Lucha Kingdom'da Zack Sabre Jr., Hechicero'yu tuşlayarak CMLL Dünya Ağır Siklet Şampiyonu oldu ve rakibinin 241 günlük saltanatını bitirdi. Bu, Sabre Jr.'ın CMLL'deki ilk kemeri. Hechicero rövanş için Tokyo Dome'u işaret ederken Sabre Jr. da kemeri Wrestle Kingdom 21'de savunmak istediğini söyledi."
+    },
+    {
+      "company": "WWE", "category": "Kemer Değişimi", "date": "27 Kas 2026",
+      "headline": "Alexa Bliss ve Tatum Paxley Kadınlar Takım Şampiyonu",
+      "content": "Wichita'daki SmackDown'da, Survivor Series'ten bir gün önce sürpriz bir kemer değişimi yaşandı: Alexa Bliss ve Tatum Paxley, WWE Kadınlar Takım Şampiyonluğunu kazandı. İkili ertesi gece Kadınlar WarGames maçında Charlotte Flair'in takımında yer aldı."
+    },
+    {
+      "company": "AAA", "category": "Kemer Değişimi", "date": "28 Kas 2026",
+      "headline": "Big Mami ve Niño Hamburguesa Yeniden Karma Takım Şampiyonu",
+      "content": "Lucha Libre AAA'nın 14 Kasım'da kaydedilip 28 Kasım'da yayınlanan bölümünde Big Mami ve Niño Hamburguesa, La Hiedra ile Laredo Kid'i yenerek AAA Dünya Karma Takım Şampiyonluğunu ikinci kez kazandı."
+    },
+    {
+      "company": "WWE", "category": "Sonuçlar", "date": "28 Kas 2026",
+      "headline": "Survivor Series'te WarGames'i Bloodline Kazandı, Son Sözü 946 Söyledi",
+      "content": "Houston'daki Daikin Park'ta yapılan 40. Survivor Series'in Erkekler WarGames maçında The Bloodline, 946'yı yendi. Ancak gecenin son görüntüsü kazananlara ait değildi: 946 maçtan sonra Roman Reigns'e saldırdı, onu kafese kelepçeledi ve Royce Keys, Reigns'e kemerle vurdu. Bu saldırı Reigns ile Keys arasında tekli bir maçın habercisi olabilir. Kadınlar WarGames'te ise Charlotte Flair'in takımı Jade Cargill'in takımını yendi; Alexa Bliss sakatlanarak maçı erken bırakmak zorunda kaldı."
+    },
+    {
+      "company": "WWE", "category": "Sonuçlar", "date": "28 Kas 2026",
+      "headline": "Penta Tek Başına Ayakta Kaldı: Takım Meksika, Takım ABD'yi Yendi",
+      "content": "Survivor Series'in geleneksel 5'e 5 eleme maçında Takım Meksika, Takım ABD'yi mağlup etti. Maçın tek hayatta kalanı Penta oldu: Baron Corbin'in Cody Rhodes'a saldırmasının ardından Rhodes'u tuşladı, ardından CM Punk ve Seth Rollins'i de eledi."
+    },
+    {
+      "company": "WWE", "category": "Kemer Savunması", "date": "28 Kas 2026",
+      "headline": "Liv Morgan, Becky Lynch Karşısında Kemerini Korudu",
+      "content": "Kadınlar Dünya Şampiyonu Liv Morgan, Survivor Series'te Becky Lynch karşısında unvanını korudu. Sonucu, Roxanne Perez ile Raquel Rodriguez'in Morgan lehine maça müdahale etmesi belirledi."
+    },
+    {
+      "company": "AEW", "category": "Kemer Boşaldı", "date": "02 Ara 2026",
+      "headline": "Will Ospreay Sakatlık Nedeniyle AEW Dünya Şampiyonluğunu Bıraktı",
+      "content": "Will Ospreay, Dynamite'ın açılışında ringe gelerek sakatlığı nedeniyle AEW Dünya Şampiyonluğunu bıraktığını açıkladı. Tony Khan, sakatlığın Full Gear'da MJF'in Ospreay'in başının arkasına \"Triple B\" kemeriyle vurmasından kaynaklandığını doğruladı. All In'de kazandığı kemerle Ospreay'in ilk saltanatı 94 gün sürdü ve dört başarılı savunma içerdi."
+    },
+    {
+      "company": "AEW", "category": "Maç Duyurusu", "date": "02 Ara 2026",
+      "headline": "Worlds End'de Boş Kemer İçin Merdiven Maçı: MJF - Kyle Fletcher",
+      "content": "Aynı Dynamite'ta yapılan üçlü eleme maçında Kyle Fletcher, Mark Davis ve Místico'yu yenerek hak kazandı. Fletcher, 19 Aralık'ta Minneapolis'teki Worlds End'de boş AEW Dünya Şampiyonluğu için MJF ile merdiven maçında karşılaşacak. MJF kazanırsa dördüncü kez AEW Dünya Şampiyonu olacak."
+    },
+    {
+      "company": "ROH", "category": "Kemer Değişimi", "date": "04 Ara 2026",
+      "headline": "Mark Davis Yeni ROH Dünya Şampiyonu",
+      "content": "San Antonio'daki Final Battle'da yapılan altı kişilik Survival of the Fittest maçını Mark Davis kazandı ve Bandido'nun saltanatına son verdi. Son ikiye kalan Davis, Bandido'nun 21 Plex denemesini engelleyip piledriver ve lariat ile maçı bitirdi. Gecenin diğer gelişmelerinde Adam Priest ROH Dünya TV Şampiyonu oldu; Mina Shirakawa da Red Velvet'in hamileliği nedeniyle boşalan Kadınlar Dünya TV kemerini kazandı. Athena ise Hyan karşısında Kadınlar Dünya Şampiyonluğunu korudu."
+    }
+  ]
+}

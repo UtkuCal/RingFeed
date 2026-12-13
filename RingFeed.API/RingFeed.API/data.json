@@ -16,87 +16,83 @@
       "champions": [
         {
           "title": "Undisputed WWE Champion",
-          "holder": "Drew McIntyre"
+          "holder": "Sami Zayn"
         },
         {
           "title": "World Heavyweight Champion",
-          "holder": "CM Punk"
-        },
-        {
-          "title": "NXT Champion",
-          "holder": "Joe Hendry"
+          "holder": "Roman Reigns"
         },
         {
           "title": "Women's World Champion",
-          "holder": "Stephanie Vaquer"
+          "holder": "Liv Morgan"
         },
         {
           "title": "WWE Women's Champion",
-          "holder": "Jade Cargill"
-        },
-        {
-          "title": "NXT Women's Champion",
-          "holder": "Jacy Jayne"
+          "holder": "Tiffany Stratton"
         },
         {
           "title": "Intercontinental Champion",
-          "holder": "Dominik Mysterio"
-        },
-        {
-          "title": "United States Champion",
-          "holder": "Carmelo Hayes"
-        },
-        {
-          "title": "NXT North American Champion",
           "holder": "Ethan Page"
         },
         {
+          "title": "United States Champion",
+          "holder": "Trick Williams"
+        },
+        {
           "title": "Women's Intercontinental Champion",
-          "holder": "Becky Lynch"
+          "holder": "IYO SKY"
         },
         {
           "title": "Women's United States Champion",
-          "holder": "Giulia"
+          "holder": "Jacy Jayne"
+        },
+        {
+          "title": "World Tag Team Champions",
+          "holder": "Penta & Je'Von Evans"
+        },
+        {
+          "title": "WWE Tag Team Champions",
+          "holder": "The MFTs (Tama Tonga & Talla Tonga)"
+        },
+        {
+          "title": "WWE Women's Tag Team Champions",
+          "holder": "Alexa Bliss & Tatum Paxley"
+        },
+        {
+          "title": "NXT Champion",
+          "holder": "Grayson Waller"
+        },
+        {
+          "title": "NXT Women's Champion",
+          "holder": "Kelani Jordan"
+        },
+        {
+          "title": "NXT North American Champion",
+          "holder": "Jackson Drake"
         },
         {
           "title": "NXT Women's North American Champion",
           "holder": "Izzi Dame"
         },
         {
-          "title": "World Tag Team Champions",
-          "holder": "The Usos"
-        },
-        {
-          "title": "WWE Tag Team Champions",
-          "holder": "The MFTs"
-        },
-        {
-          "title": "WWE Women's Tag Team Champions",
-          "holder": "Rhea Ripley & Iyo Sky"
-        },
-        {
           "title": "NXT Tag Team Champions",
-          "holder": "DarkState"
-        },
-        {
-          "title": "WWE Speed Champion",
-          "holder": "Jasper Troy"
-        },
-        {
-          "title": "WWE Women's Speed Champion",
-          "holder": "Fallon Henley"
+          "holder": "The Vanity Project (Brad Baylor & Ricky Smokes)"
         },
         {
           "title": "Evolve Men's Champion",
-          "holder": "Jackson Drake"
+          "holder": "Harlem Lewis"
         },
         {
           "title": "Evolve Women's Champion",
-          "holder": "Kendal Grey"
+          "holder": "Nikkita Lyons"
         },
         {
-          "title": "NXT Heritage Cup",
-          "holder": "Channing \"Stacks\" Lorenzo"
+          "title": "WWE ID Champion",
+          "holder": "Max Abrams"
+        },
+        {
+          "title": "WWE Women's ID Champion",
+          "holder": "Monica Monroe"
         }
       ],
       "roster": [
@@ -115,7 +111,6 @@
         "LA Knight",
         "Jacob Fatu",
         "Solo Sikoa",
-        "Ilja Dragunov",
         "Damian Priest",
         "Trick Williams",
         "Oba Femi",
@@ -144,7 +139,13 @@
         "Blake Monroe",
         "Tatum Paxley",
         "Kelani Jordan",
-        "Lola Vice"
+        "Lola Vice",
+        "Penta",
+        "Ethan Page",
+        "IYO SKY",
+        "Stephanie Vaquer",
+        "Grayson Waller",
+        "Royce Keys"
       ]
     },
     {
@@ -163,18 +164,18 @@
       "champions": [
         {
           "title": "AEW World Champion",
-          "holder": "MJF"
+          "holder": "Boş — 19 Aralık'ta Worlds End'de belirlenecek"
         },
         {
           "title": "AEW Women's World Champion",
-          "holder": "Thekla"
+          "holder": "Mercedes Moné"
         },
         {
           "title": "TBS Champion",
-          "holder": "Willow Nightingale"
+          "holder": "Queen Aminata"
         },
         {
-          "title": "AEW Unified Champion",
+          "title": "AEW International Champion",
           "holder": "Kazuchika Okada"
         },
         {
@@ -182,28 +183,24 @@
           "holder": "Jon Moxley"
         },
         {
-          "title": "AEW International Champion",
-          "holder": "Kazuchika Okada"
-        },
-        {
           "title": "TNT Champion",
-          "holder": "Kyle Fletcher"
+          "holder": "Darby Allin"
         },
         {
           "title": "AEW National Champion",
-          "holder": "Ricochet"
+          "holder": "Ilja Dragunov"
         },
         {
           "title": "AEW World Tag Team Champions",
-          "holder": "FTR"
+          "holder": "The Young Bucks"
         },
         {
           "title": "AEW Women's World Tag Team Champions",
-          "holder": "The Babes of Wrath"
+          "holder": "Wrathlander (Harley Cameron & Kris Statlander)"
         },
         {
           "title": "AEW World Trios Champions",
-          "holder": "Adam Page & JetSpeed"
+          "holder": "Swerve Strickland & The New Level (Kofi & Austin Creed)"
         }
       ],
       "roster": [
@@ -230,7 +227,15 @@
         "Mina Shirakawa",
         "Skye Blue",
         "Julia Hart",
-        "Anna Jay"
+        "Anna Jay",
+        "Ilja Dragunov",
+        "Kofi",
+        "Austin Creed",
+        "Kyle Fletcher",
+        "MJF",
+        "Kazuchika Okada",
+        "Queen Aminata",
+        "Harley Cameron"
       ]
     },
     {
@@ -249,27 +254,31 @@
       "champions": [
         {
           "title": "TNA World Champion",
-          "holder": "Mike Santana"
-        },
-        {
-          "title": "TNA Knockouts World Champion",
-          "holder": "Arianna Grace"
-        },
-        {
-          "title": "TNA X-Division Champion",
           "holder": "Leon Slater"
         },
         {
+          "title": "TNA Knockouts World Champion",
+          "holder": "Indi Hartwell"
+        },
+        {
+          "title": "TNA X-Division Champion",
+          "holder": "Amazing Red"
+        },
+        {
           "title": "TNA International Champion",
-          "holder": "Trey Miguel"
+          "holder": "Jason Hotch"
         },
         {
           "title": "TNA World Tag Team Champions",
-          "holder": "The Hardys"
+          "holder": "The Nemeths (Nic & Ryan Nemeth)"
         },
         {
           "title": "TNA Knockouts World Tag Team Champions",
-          "holder": "The Elegance Brand"
+          "holder": "Apex (Zoey Serrano & Shayna Baszler)"
+        },
+        {
+          "title": "TNA Knockouts Television Champion",
+          "holder": "M By Elegance"
         }
       ],
       "roster": [
@@ -281,13 +290,15 @@
         "Elijah",
         "Cedric Alexander",
         "BDE",
-        "Steve Maclin",
         "Indi Hartwell",
         "Elayna Black",
         "Tessa Blanchard",
         "Rosemary",
         "Xia Brookside",
-        "Mara Sade"
+        "Mara Sade",
+        "Leon Slater",
+        "Amazing Red",
+        "Jason Hotch"
       ]
     },
     {
@@ -305,16 +316,16 @@
       },
       "champions": [
         {
-          "title": "IWGP World Heavyweight Champion",
+          "title": "IWGP Heavyweight Champion",
           "holder": "Yota Tsuji"
         },
         {
           "title": "IWGP Global Heavyweight Champion",
-          "holder": "Yota Tsuji"
+          "holder": "Gabe Kidd"
         },
         {
           "title": "IWGP Junior Heavyweight Champion",
-          "holder": "DOUKI"
+          "holder": "YOH"
         },
         {
           "title": "IWGP Women's Champion",
@@ -322,39 +333,43 @@
         },
         {
           "title": "Strong Women's Champion",
-          "holder": "Syuri"
-        },
-        {
-          "title": "Strong Openweight Champion",
-          "holder": "Tomohiro Ishii"
+          "holder": "Alex Windsor"
         },
         {
           "title": "NEVER Openweight Champion",
-          "holder": "Ren Narita"
+          "holder": "Aaron Wolfey"
         },
         {
-          "title": "IWGP Tag Team Champions",
-          "holder": "OSKAR & Yuta-Ice"
-        },
-        {
-          "title": "Strong Openweight Tag Team Champions",
-          "holder": "Ángel de Oro & Niebla Roja"
-        },
-        {
-          "title": "IWGP Junior Heavyweight Tag Team Champions",
-          "holder": "Ichiban Sweet Boys (Robbie Eagles & Kosei Fujita)"
-        },
-        {
-          "title": "NEVER Openweight 6-Man Tag Team Champions",
-          "holder": "Hirooki Goto & YOSHI-HASHI & Oleg Boltin"
-        },
-        {
-          "title": "NJPW TAMASHII Tag Team Champions",
-          "holder": "Magic Mark & Pretty Richie"
+          "title": "Strong Openweight Champion",
+          "holder": "Boltin Oleg"
         },
         {
           "title": "NJPW World Television Champion",
-          "holder": "El Phantasmo"
+          "holder": "Toru Yano"
+        },
+        {
+          "title": "NJPW TAMASHII Openweight Champion",
+          "holder": "Don Fale"
+        },
+        {
+          "title": "IWGP Tag Team Champions",
+          "holder": "Knock Out Brothers (Yuto-Ice & OSKAR)"
+        },
+        {
+          "title": "IWGP Junior Heavyweight Tag Team Champions",
+          "holder": "El Desperado & Místico"
+        },
+        {
+          "title": "Strong Openweight Tag Team Champions",
+          "holder": "Unbound Co. (Taiji Ishimori & Titán)"
+        },
+        {
+          "title": "NEVER Openweight 6-Man Tag Team Champions",
+          "holder": "Unbound Co. (Yuto-Ice, OSKAR & Jeff Cobb)"
+        },
+        {
+          "title": "NJPW TAMASHII Tag Team Champions",
+          "holder": "Ungrateful 1s (T.J. Illes & Trent Hooper)"
         }
       ],
       "roster": [
@@ -364,7 +379,11 @@
         "SANADA",
         "KUSHIDA",
         "Taiji Ishimori",
-        "El Desperado"
+        "El Desperado",
+        "Yota Tsuji",
+        "YOH",
+        "Ryohei Oiwa",
+        "Boltin Oleg"
       ]
     },
     {
@@ -383,41 +402,46 @@
       "champions": [
         {
           "title": "ROH World Champion",
-          "holder": "Bandido"
+          "holder": "Mark Davis"
+        },
+        {
+          "title": "ROH World TV Champion",
+          "holder": "Adam Priest"
         },
         {
           "title": "ROH Pure Champion",
           "holder": "Lee Moriarty"
         },
         {
-          "title": "ROH World TV Champion",
-          "holder": "Nick Wayne"
-        },
-        {
           "title": "ROH Women's World Champion",
           "holder": "Athena"
         },
         {
-          "title": "ROH Women's Pure Champion",
-          "holder": "Deonna Purazzo"
+          "title": "ROH Women's World TV Champion",
+          "holder": "Mina Shirakawa"
         },
         {
-          "title": "ROH Women's World TV Champion",
-          "holder": "Red Velvet"
+          "title": "ROH Women's Pure Champion",
+          "holder": "Deonna Purrazzo"
         },
         {
           "title": "ROH World Tag Team Champions",
-          "holder": "Sammy Guevara & The Beast Mortos"
+          "holder": "El Sky Team (Místico & Máscara Dorada)"
         },
         {
           "title": "ROH World Six-Man Tag Team Champions",
-          "holder": "Shane Taylor Promotions"
+          "holder": "The Lethal Twist (Jay Lethal, Blake Christian & Lee Johnson)"
         }
       ],
       "roster": [
         "Brian Cage",
         "Komander",
-        "Billie Starkz"
+        "Billie Starkz",
+        "Mark Davis",
+        "Athena",
+        "Bandido",
+        "Adam Priest",
+        "Steve Maclin"
       ]
     },
     {
@@ -436,11 +460,11 @@
       "champions": [
         {
           "title": "CMLL World Heavyweight Champion",
-          "holder": "Claudio Castagnoli"
+          "holder": "Zack Sabre Jr."
         },
         {
           "title": "CMLL World Light Heavyweight Champion",
-          "holder": "Mistico"
+          "holder": "Místico"
         },
         {
           "title": "CMLL World Middleweight Champion",
@@ -456,27 +480,32 @@
         },
         {
           "title": "CMLL World Women's Champion",
-          "holder": "Mercedes Moné"
+          "holder": "Persephone"
         },
         {
-          "title": "CMLL Japanese Women's Champion",
-          "holder": "Hazuki"
+          "title": "CMLL Japan Women's Champion",
+          "holder": "India Sioux"
         },
         {
           "title": "CMLL World Tag Team Champions",
-          "holder": "Ángel de Oro & Niebla Roja"
+          "holder": "Los Hermanos Chávez (Ángel de Oro & Niebla Roja)"
         },
         {
           "title": "CMLL World Trios Champions",
-          "holder": "Místico & Máscara Dorada & Neón"
+          "holder": "El Sky Team (Místico, Máscara Dorada & Neón)"
         },
         {
           "title": "CMLL World Women's Tag Team Champions",
-          "holder": "Lluvia & La Jarochita"
+          "holder": "Las Chicas Indomables (Lluvia & La Jarochita)"
         }
       ],
       "roster": [
-        "Hechicero"
+        "Hechicero",
+        "Místico",
+        "Máscara Dorada",
+        "Templario",
+        "Persephone",
+        "Titán"
       ]
     },
     {
@@ -495,31 +524,31 @@
       "champions": [
         {
           "title": "AAA Mega Champion",
-          "holder": "Dominik Mysterio"
+          "holder": "El Grande Americano"
         },
         {
           "title": "AAA Latin American Champion",
-          "holder": "El Hijo de Dr. Wagner Jr."
+          "holder": "La Parka"
         },
         {
           "title": "AAA World Cruiserweight Champion",
-          "holder": "Laredo Kid"
+          "holder": "Rey Fénix"
         },
         {
           "title": "AAA Reina de Reinas Champion",
-          "holder": "Flammer"
+          "holder": "La Catalina"
         },
         {
           "title": "AAA World Tag Team Champions",
-          "holder": "Pagano and Psycho Clown"
+          "holder": "The Wagner Brothers (El Hijo de Dr. Wagner Jr. & Galeno)"
         },
         {
           "title": "AAA World Trios Champions",
-          "holder": "Murder Clown, Panic Clown & Dave the Clown"
+          "holder": "Los Perros del Mal (Daga, Angel & Berto)"
         },
         {
           "title": "AAA World Mixed Tag Team Champions",
-          "holder": "Lola Vice & Mr. Iguana"
+          "holder": "Big Mami & Niño Hamburguesa"
         }
       ],
       "roster": [
@@ -530,11 +559,134 @@
         "Lince Dorado",
         "La Parka",
         "Faby Apache",
-        "Chik Tormenta"
+        "Chik Tormenta",
+        "Rey Fénix",
+        "La Catalina",
+        "El Hijo de Dr. Wagner Jr."
       ]
     }
   ],
   "news": [
+    {
+      "id": 125,
+      "companyId": 5,
+      "category": "Kemer Değişimi",
+      "date": "04 Ara 2026",
+      "headline": "Mark Davis Yeni ROH Dünya Şampiyonu",
+      "content": "San Antonio'daki Final Battle'da yapılan altı kişilik Survival of the Fittest maçını Mark Davis kazandı ve Bandido'nun saltanatına son verdi. Son ikiye kalan Davis, Bandido'nun 21 Plex denemesini engelleyip piledriver ve lariat ile maçı bitirdi. Gecenin diğer gelişmelerinde Adam Priest ROH Dünya TV Şampiyonu oldu; Mina Shirakawa da Red Velvet'in hamileliği nedeniyle boşalan Kadınlar Dünya TV kemerini kazandı. Athena ise Hyan karşısında Kadınlar Dünya Şampiyonluğunu korudu."
+    },
+    {
+      "id": 124,
+      "companyId": 2,
+      "category": "Maç Duyurusu",
+      "date": "02 Ara 2026",
+      "headline": "Worlds End'de Boş Kemer İçin Merdiven Maçı: MJF - Kyle Fletcher",
+      "content": "Aynı Dynamite'ta yapılan üçlü eleme maçında Kyle Fletcher, Mark Davis ve Místico'yu yenerek hak kazandı. Fletcher, 19 Aralık'ta Minneapolis'teki Worlds End'de boş AEW Dünya Şampiyonluğu için MJF ile merdiven maçında karşılaşacak. MJF kazanırsa dördüncü kez AEW Dünya Şampiyonu olacak."
+    },
+    {
+      "id": 123,
+      "companyId": 2,
+      "category": "Kemer Boşaldı",
+      "date": "02 Ara 2026",
+      "headline": "Will Ospreay Sakatlık Nedeniyle AEW Dünya Şampiyonluğunu Bıraktı",
+      "content": "Will Ospreay, Dynamite'ın açılışında ringe gelerek sakatlığı nedeniyle AEW Dünya Şampiyonluğunu bıraktığını açıkladı. Tony Khan, sakatlığın Full Gear'da MJF'in Ospreay'in başının arkasına \"Triple B\" kemeriyle vurmasından kaynaklandığını doğruladı. All In'de kazandığı kemerle Ospreay'in ilk saltanatı 94 gün sürdü ve dört başarılı savunma içerdi."
+    },
+    {
+      "id": 122,
+      "companyId": 1,
+      "category": "Kemer Savunması",
+      "date": "28 Kas 2026",
+      "headline": "Liv Morgan, Becky Lynch Karşısında Kemerini Korudu",
+      "content": "Kadınlar Dünya Şampiyonu Liv Morgan, Survivor Series'te Becky Lynch karşısında unvanını korudu. Sonucu, Roxanne Perez ile Raquel Rodriguez'in Morgan lehine maça müdahale etmesi belirledi."
+    },
+    {
+      "id": 121,
+      "companyId": 1,
+      "category": "Sonuçlar",
+      "date": "28 Kas 2026",
+      "headline": "Penta Tek Başına Ayakta Kaldı: Takım Meksika, Takım ABD'yi Yendi",
+      "content": "Survivor Series'in geleneksel 5'e 5 eleme maçında Takım Meksika, Takım ABD'yi mağlup etti. Maçın tek hayatta kalanı Penta oldu: Baron Corbin'in Cody Rhodes'a saldırmasının ardından Rhodes'u tuşladı, ardından CM Punk ve Seth Rollins'i de eledi."
+    },
+    {
+      "id": 120,
+      "companyId": 1,
+      "category": "Sonuçlar",
+      "date": "28 Kas 2026",
+      "headline": "Survivor Series'te WarGames'i Bloodline Kazandı, Son Sözü 946 Söyledi",
+      "content": "Houston'daki Daikin Park'ta yapılan 40. Survivor Series'in Erkekler WarGames maçında The Bloodline, 946'yı yendi. Ancak gecenin son görüntüsü kazananlara ait değildi: 946 maçtan sonra Roman Reigns'e saldırdı, onu kafese kelepçeledi ve Royce Keys, Reigns'e kemerle vurdu. Bu saldırı Reigns ile Keys arasında tekli bir maçın habercisi olabilir. Kadınlar WarGames'te ise Charlotte Flair'in takımı Jade Cargill'in takımını yendi; Alexa Bliss sakatlanarak maçı erken bırakmak zorunda kaldı."
+    },
+    {
+      "id": 119,
+      "companyId": 7,
+      "category": "Kemer Değişimi",
+      "date": "28 Kas 2026",
+      "headline": "Big Mami ve Niño Hamburguesa Yeniden Karma Takım Şampiyonu",
+      "content": "Lucha Libre AAA'nın 14 Kasım'da kaydedilip 28 Kasım'da yayınlanan bölümünde Big Mami ve Niño Hamburguesa, La Hiedra ile Laredo Kid'i yenerek AAA Dünya Karma Takım Şampiyonluğunu ikinci kez kazandı."
+    },
+    {
+      "id": 118,
+      "companyId": 1,
+      "category": "Kemer Değişimi",
+      "date": "27 Kas 2026",
+      "headline": "Alexa Bliss ve Tatum Paxley Kadınlar Takım Şampiyonu",
+      "content": "Wichita'daki SmackDown'da, Survivor Series'ten bir gün önce sürpriz bir kemer değişimi yaşandı: Alexa Bliss ve Tatum Paxley, WWE Kadınlar Takım Şampiyonluğunu kazandı. İkili ertesi gece Kadınlar WarGames maçında Charlotte Flair'in takımında yer aldı."
+    },
+    {
+      "id": 117,
+      "companyId": 6,
+      "category": "Kemer Değişimi",
+      "date": "16 Kas 2026",
+      "headline": "Zack Sabre Jr. Arena México'da Dünya Şampiyonu Oldu",
+      "content": "CMLL ile NJPW'nin ortak düzenlediği Lucha Kingdom'da Zack Sabre Jr., Hechicero'yu tuşlayarak CMLL Dünya Ağır Siklet Şampiyonu oldu ve rakibinin 241 günlük saltanatını bitirdi. Bu, Sabre Jr.'ın CMLL'deki ilk kemeri. Hechicero rövanş için Tokyo Dome'u işaret ederken Sabre Jr. da kemeri Wrestle Kingdom 21'de savunmak istediğini söyledi."
+    },
+    {
+      "id": 116,
+      "companyId": 2,
+      "category": "Kemer Değişimi",
+      "date": "14 Kas 2026",
+      "headline": "Swerve Strickland ve The New Level Trios Kemerlerini Geri Aldı",
+      "content": "Full Gear'daki Texas Death maçında Swerve Strickland, Kofi ve Austin Creed'den oluşan ekip; Hangman Adam Page, Bandido ve Brody King'i yenerek AEW Dünya Trios Şampiyonluğunu yeniden kazandı. İki taraf arasındaki rekabet, Kofi ile Austin Creed'in Ağustos'ta All In'de AEW'ye ilk kez çıkmasıyla başlamıştı. Aynı gece Wrathlander (Harley Cameron ve Kris Statlander) da Kadınlar Dünya Takım Şampiyonu oldu."
+    },
+    {
+      "id": 115,
+      "companyId": 2,
+      "category": "Kemer Değişimi",
+      "date": "14 Kas 2026",
+      "headline": "Ilja Dragunov AEW'deki İlk Kemerini Kazandı",
+      "content": "Phoenix'teki Full Gear'da Tommaso Ciampa'yı yenen Ilja Dragunov, AEW National Şampiyonu oldu ve Ciampa'nın yalnızca yedi gün süren saltanatına son verdi. Bu, Dragunov'un AEW'deki ilk ödemeli yayın maçıydı; şirkete katılmasının üzerinden yaklaşık bir ay geçmişti."
+    },
+    {
+      "id": 114,
+      "companyId": 1,
+      "category": "Kemer Değişimi",
+      "date": "07 Kas 2026",
+      "headline": "Tiffany Stratton Çantasını Bozdurdu, Yeniden WWE Kadınlar Şampiyonu",
+      "content": "Riyad'daki Crown Jewel'da Chelsea Green, Liv Morgan'ı yenerek Kadınlar Crown Jewel Şampiyonluğunu kazandı ama sevinci kısa sürdü. Money in the Bank sözleşmesini elinde tutan Tiffany Stratton, arkadaşı Green'e saldırıp sözleşmesini kullandı ve onu yenerek ikinci kez WWE Kadınlar Şampiyonu oldu. Green'in saltanatı 97 gün sürdü. Gecenin ana maçında Roman Reigns, Sami Zayn'i yenip Erkekler Crown Jewel Şampiyonluğunu aldı; Penta ve Je'Von Evans da The Vision'ı yenerek Dünya Takım Şampiyonu oldu."
+    },
+    {
+      "id": 113,
+      "companyId": 4,
+      "category": "Maç Duyurusu",
+      "date": "04 Kas 2026",
+      "headline": "Wrestle Kingdom 21'in Ana Maçı: Yota Tsuji - Kenny Omega",
+      "content": "NJPW, 55. kuruluş yılını kutlayacağı 4 Ocak 2027 Tokyo Dome şovunun ilk maçlarını açıkladı. IWGP Ağır Siklet Şampiyonu Yota Tsuji, kemerini Kenny Omega'ya karşı savunacak. Omega, 2019'dan bu yana ilk kez Wrestle Kingdom'ın ana maçına çıkacak. Gecenin öne çıkan başlıklarından biri NJPW ile AEW arasındaki beş tekli maçlık karşılaşma serisi olacak. Junior ağır siklette ise şampiyon YOH, eski takım arkadaşı SHO'nun karşısına çıkacak."
+    },
+    {
+      "id": 112,
+      "companyId": 1,
+      "category": "Duyuru",
+      "date": "02 Kas 2026",
+      "headline": "Royal Rumble 2027'nin Tarihi Belli Oldu",
+      "content": "WWE, 40. Royal Rumble'ın 6 Şubat 2027 Cumartesi günü Arizona'nın Glendale kentindeki State Farm Stadium'da yapılacağını açıkladı. Bu, Royal Rumble için bugüne kadar belirlenen en geç tarih. Bir gün önce aynı şehirdeki Desert Diamond Arena hem SmackDown'a hem de AAA'nın Road to Rey de Reyes şovuna ev sahipliği yapacak."
+    },
+    {
+      "id": 111,
+      "companyId": 3,
+      "category": "Tarihi Başarı",
+      "date": "11 Eki 2026",
+      "headline": "Leon Slater, TNA Tarihinin En Genç Dünya Şampiyonu Oldu",
+      "content": "Tampa'daki Bound for Glory'nin ana maçında Nic Nemeth'i yenen 22 yaşındaki İngiliz güreşçi Leon Slater, TNA Dünya Şampiyonluğunu kazandı ve şirket tarihinin en genç dünya şampiyonu oldu. Slater bu maça, X-Division kemerini \"Option C\" kuralıyla bırakarak hak kazanmıştı. Aynı gece Indi Hartwell, Xia Brookside'ı yenerek Knockouts Şampiyonu olurken Jason Hotch da dörtlü maçta International kemerini aldı."
+    },
     {
       "id": 110,
       "companyId": 1,
@@ -1420,142 +1572,142 @@
   "powerRankings": [
     {
       "rank": 1,
+      "previousRank": 4,
+      "name": "Roman Reigns",
+      "companyId": 1,
+      "category": "men"
+    },
+    {
+      "rank": 2,
+      "previousRank": 0,
+      "name": "Sami Zayn",
+      "companyId": 1,
+      "category": "men"
+    },
+    {
+      "rank": 3,
+      "previousRank": 5,
+      "name": "Yota Tsuji",
+      "companyId": 4,
+      "category": "men"
+    },
+    {
+      "rank": 4,
+      "previousRank": 0,
+      "name": "Kyle Fletcher",
+      "companyId": 2,
+      "category": "men"
+    },
+    {
+      "rank": 5,
       "previousRank": 1,
       "name": "MJF",
       "companyId": 2,
       "category": "men"
     },
     {
-      "rank": 2,
-      "previousRank": 3,
-      "name": "CM Punk",
-      "companyId": 1,
-      "category": "men"
-    },
-    {
-      "rank": 3,
-      "previousRank": 2,
-      "name": "Drew McIntyre",
-      "companyId": 1,
-      "category": "men"
-    },
-    {
-      "rank": 4,
-      "previousRank": 0,
-      "name": "Roman Reigns",
-      "companyId": 1,
-      "category": "men"
-    },
-    {
-      "rank": 5,
-      "previousRank": 4,
-      "name": "Yota Tsuji",
-      "companyId": 4,
-      "category": "men"
-    },
-    {
       "rank": 6,
-      "previousRank": 5,
-      "name": "Gunther",
+      "previousRank": 0,
+      "name": "Penta",
       "companyId": 1,
       "category": "men"
     },
     {
       "rank": 7,
-      "previousRank": 6,
-      "name": "Bandido",
-      "companyId": 5,
-      "category": "men"
-    },
-    {
-      "rank": 8,
-      "previousRank": 8,
-      "name": "Mike Santana",
+      "previousRank": 0,
+      "name": "Leon Slater",
       "companyId": 3,
       "category": "men"
     },
     {
+      "rank": 8,
+      "previousRank": 0,
+      "name": "Zack Sabre Jr.",
+      "companyId": 4,
+      "category": "men"
+    },
+    {
       "rank": 9,
-      "previousRank": 7,
-      "name": "Joe Hendry",
-      "companyId": 1,
+      "previousRank": 0,
+      "name": "Ilja Dragunov",
+      "companyId": 2,
       "category": "men"
     },
     {
       "rank": 10,
       "previousRank": 0,
-      "name": "Dominik Mysterio",
-      "companyId": 1,
+      "name": "Mark Davis",
+      "companyId": 5,
       "category": "men"
     },
     {
       "rank": 1,
+      "previousRank": 3,
+      "name": "Liv Morgan",
+      "companyId": 1,
+      "category": "women"
+    },
+    {
+      "rank": 2,
+      "previousRank": 0,
+      "name": "Mercedes Moné",
+      "companyId": 2,
+      "category": "women"
+    },
+    {
+      "rank": 3,
+      "previousRank": 0,
+      "name": "Tiffany Stratton",
+      "companyId": 1,
+      "category": "women"
+    },
+    {
+      "rank": 4,
+      "previousRank": 2,
+      "name": "Athena",
+      "companyId": 5,
+      "category": "women"
+    },
+    {
+      "rank": 5,
       "previousRank": 1,
       "name": "Stephanie Vaquer",
       "companyId": 1,
       "category": "women"
     },
     {
-      "rank": 2,
-      "previousRank": 3,
-      "name": "Athena",
-      "companyId": 5,
-      "category": "women"
-    },
-    {
-      "rank": 3,
-      "previousRank": 2,
-      "name": "Liv Morgan",
+      "rank": 6,
+      "previousRank": 0,
+      "name": "IYO SKY",
       "companyId": 1,
       "category": "women"
     },
     {
-      "rank": 4,
-      "previousRank": 4,
-      "name": "Thekla",
-      "companyId": 2,
+      "rank": 7,
+      "previousRank": 0,
+      "name": "Indi Hartwell",
+      "companyId": 3,
       "category": "women"
     },
     {
-      "rank": 5,
+      "rank": 8,
+      "previousRank": 0,
+      "name": "Kelani Jordan",
+      "companyId": 1,
+      "category": "women"
+    },
+    {
+      "rank": 9,
       "previousRank": 5,
       "name": "Syuri",
       "companyId": 4,
       "category": "women"
     },
     {
-      "rank": 6,
-      "previousRank": 7,
-      "name": "Jade Cargill",
-      "companyId": 1,
-      "category": "women"
-    },
-    {
-      "rank": 7,
-      "previousRank": 6,
-      "name": "Jacy Jayne",
-      "companyId": 1,
-      "category": "women"
-    },
-    {
-      "rank": 8,
-      "previousRank": 0,
-      "name": "Arianna Grace",
-      "companyId": 3,
-      "category": "women"
-    },
-    {
-      "rank": 9,
-      "previousRank": 0,
-      "name": "Becky Lynch",
-      "companyId": 1,
-      "category": "women"
-    },
-    {
       "rank": 10,
       "previousRank": 0,
-      "name": "Giulia",
-      "companyId": 1,
+      "name": "Mina Shirakawa",
+      "companyId": 5,
       "category": "women"
     }
   ],
@@ -1581,8 +1733,16 @@
   ],
   "events": [
     {
-      "name": "WWE Elimination Chamber",
-      "date": "2026-02-28T19:00:00-06:00"
+      "name": "AEW Worlds End 2026",
+      "date": "2026-12-19T19:00:00-06:00"
+    },
+    {
+      "name": "NJPW Wrestle Kingdom 21",
+      "date": "2027-01-04T16:00:00+09:00"
+    },
+    {
+      "name": "WWE Royal Rumble 2027",
+      "date": "2027-02-06T18:00:00-05:00"
     }
   ]
 }

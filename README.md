@@ -59,6 +59,7 @@ RingFeed/
 │   ├── config.js                # API adresi (tek yerden ayarlanır)
 │   └── utils.js                 # XSS'e karşı escape yardımcıları
 ├── tests/e2e/                   # Tarayıcı testleri (Playwright + pytest)
+├── scripts/                     # İçerik güncelleme betiği ve aylık içerik dosyaları
 └── docs/                        # README görselleri
 ```
 
@@ -134,6 +135,20 @@ Okuma uçları herkese açıktır. Yazma uçları `Admin` rolü ister ve istekle
 | `POST` / `PUT` / `DELETE` | `/api/data/roster[/{id}]` | Kadroya toplu isim ekle / ismi düzelt veya başka şirkete taşı / çıkar | Admin |
 
 Hatalı ya da eksik alan içeren istekler `400` ve alan bazında Türkçe hata mesajlarıyla döner. Örnek istekler için `RingFeed.API.http` dosyasına bak (VS Code REST Client / Visual Studio ile çalıştırılabilir).
+
+## İçerik Güncelleme
+
+Panelden tek tek girmek yerine toplu içerik (şampiyonlar, kadro, güç sıralaması, etkinlikler, haberler) `scripts/content/` altındaki JSON dosyasından çalışan API'ye işlenebilir. API çalışırken:
+
+```powershell
+# Önce ne yapılacağını gör (hiçbir şey değişmez)
+powershell -ExecutionPolicy Bypass -File .\scripts\update-content.ps1 -DryRun
+
+# Uygula (admin şifresi sorulur)
+powershell -ExecutionPolicy Bypass -File .\scripts\update-content.ps1
+```
+
+Betik tekrar çalıştırılabilir: aynı başlıklı haber ve aynı adlı etkinlik ikinci kez eklenmez, şampiyonlar ve sıralama zaten güncelse dokunulmaz. Aynı içerik `data.json`'a da işlendiği için sıfırdan kurulan veritabanları da güncel veriyle başlar.
 
 ## Testler
 
