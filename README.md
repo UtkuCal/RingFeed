@@ -27,7 +27,7 @@
 - **Haberler:** şirkete göre filtreleme, anlık arama, sayfalama, öne çıkan haber kartı ve kayan "son dakika" bandı
 - **Blog** yazıları ve **güç sıralamaları** (erkek / kadın, önceki haftaya göre yükseliş/düşüş göstergesi)
 - **Geri sayım:** henüz başlamamış en yakın büyük şov ana sayfada gösterilir
-- **Yönetim paneli:** giriş yapan yönetici haber, blog, sıralama ve etkinlik ekleyip düzenleyip silebilir; şirket bilgilerini, şampiyonlukları ve kadroyu da panelden yönetir (toplu kadro ekleme, güreşçiyi başka şirkete transfer)
+- **Yönetim paneli:** solda menü, her bölüm ayrı adreste (`admin.html#haberler`), iki tema, listelerde Türkçe duyarlı arama ve sayfalama. Giriş yapan yönetici haber, blog, sıralama ve etkinlik ekleyip düzenleyip silebilir; şirket bilgilerini, şampiyonlukları ve kadroyu da panelden yönetir (toplu kadro ekleme, güreşçiyi başka şirkete transfer)
 - **Haber görseli yükleme:** panelden JPEG/PNG/WebP yükleme ve önizleme; görsel yüklenmeden önce tarayıcıda en fazla 1600 piksele küçültülür ve konum gibi EXIF bilgileri silinir
 - **Paylaşılabilir adresler:** her sayfanın ve içeriğin kendi linki var (`#/haberler`, `#/haber/42`, `#/sirket/1`). Tarayıcının geri tuşu çalışır.
 - **Mobil uyumlu:** telefonda hamburger menü, tek sütun düzen
@@ -58,6 +58,7 @@ RingFeed/
 ├── ringfeed/                    # Frontend (statik dosyalar)
 │   ├── index.html / app.js      # Herkese açık site
 │   ├── admin.html / admin.js    # Yönetim paneli
+│   ├── admin.css                # Panel düzeni (sitenin tema değişkenlerini kullanır)
 │   ├── config.js                # API adresi (tek yerden ayarlanır)
 │   └── utils.js                 # XSS'e karşı escape yardımcıları
 ├── tests/e2e/                   # Tarayıcı testleri (Playwright + pytest)

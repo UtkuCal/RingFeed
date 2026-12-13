@@ -69,11 +69,17 @@ def test_dogrulama_hatasi_turkce_gosterilir(make_page, admin_token):
 
 # ---------------- Şirket / şampiyonluk / kadro ----------------
 
-def open_company_manager(page):
+def open_section(page, slug):
+    """Paneli açar ve soldaki menüden bölüme geçer (her bölüm ayrı görünür)."""
     open_admin(page)
     page.wait_for_selector("#admin-view:visible")
+    page.click(f'.admin-nav a[href="#{slug}"]')
+    page.wait_for_selector(f'.admin-section[data-slug="{slug}"]:visible')
+
+
+def open_company_manager(page):
+    open_section(page, "sirketler")
     page.wait_for_selector("#admin-champion-list li")
-    page.locator("#company-section").scroll_into_view_if_needed()
 
 
 def test_sampiyon_sahibi_degisir_ve_sitede_gorunur(make_page, admin_token):
@@ -193,3 +199,82 @@ def test_haber_gorseli_yukle_sitede_goster_sonra_kaldir(make_page, admin_token, 
             assert e.code == 404
     finally:
         api("DELETE", f"/data/news/{news['id']}", token=admin_token)
+
+
+# ---------------- Yeni panel düzeni: gezinme, tema, arama, sayfalama ----------------
+
+def test_menu_ile_bolum_gecisi_ve_adres(make_page, admin_token):
+    page = make_page(admin_token=admin_token)
+    open_admin(page)
+    page.wait_for_selector("#admin-view:visible")
+    # Varsayılan bölüm: haberler; diğerleri gizli
+    assert page.locator("#news-section").is_visible()
+    assert page.locator("#company-section").is_hidden()
+
+    page.click('.admin-nav a[href="#sirketler"]')
+    page.wait_for_selector("#company-section:visible")
+    assert page.url.endswith("#sirketler")
+    assert page.locator("#news-section").is_hidden()
+    assert page.get_attribute('.admin-nav a[href="#sirketler"]', "aria-current") == "page"
+
+    page.reload()   # yenileyince aynı bölümde kalınır
+    page.wait_for_selector("#company-section:visible")
+
+    page.go_back()  # geri tuşu önceki bölüme döner
+    page.wait_for_selector("#news-section:visible")
+
+    # Menüdeki sayı rozetleri dolu
+    count = int(page.inner_text("#count-news"))
+    assert count == len(api("GET", "/data")["news"])
+
+
+def test_tema_dugmesi_panelde_calisir_ve_hatirlanir(make_page, admin_token):
+    page = make_page(admin_token=admin_token)
+    open_admin(page)
+    page.wait_for_selector("#admin-view:visible")
+    assert page.evaluate("document.documentElement.dataset.theme") is None
+    page.click("#admin-theme-toggle")
+    assert page.evaluate("document.documentElement.dataset.theme") == "light"
+    assert page.evaluate("localStorage.getItem('ringfeed-theme')") == "light"
+    assert page.get_attribute("#admin-theme-toggle", "aria-label") == "Koyu temaya geç"
+    page.reload()
+    page.wait_for_selector("#admin-view:visible")
+    assert page.evaluate("document.documentElement.dataset.theme") == "light"
+
+
+def test_haber_listesinde_arama(make_page, admin_token):
+    page = make_page(admin_token=admin_token)
+    open_admin(page)
+    page.wait_for_selector("#admin-news-list li")
+
+    page.fill("#search-news", "ospreay")
+    page.wait_for_function("document.querySelectorAll('#admin-news-list .data-item').length === 1")
+    assert "Ospreay" in page.inner_text("#admin-news-list")
+
+    # ı/i farkı aramayı engellemez: "ilja" yazınca "Ilja Dragunov" bulunur
+    page.fill("#search-news", "ilja")
+    page.wait_for_function("document.getElementById('admin-news-list').innerText.includes('Ilja Dragunov')")
+
+    page.fill("#search-news", "kesinlikle-olmayan-bir-sey")
+    page.wait_for_function("document.getElementById('admin-news-list').innerText.includes('eşleşen kayıt yok')")
+
+    page.fill("#search-news", "")
+    page.wait_for_function("document.querySelectorAll('#admin-news-list .data-item').length === 10")
+
+
+def test_haber_listesinde_sayfalama(make_page, admin_token):
+    total = len(api("GET", "/data")["news"])
+    assert total > 10
+    page = make_page(admin_token=admin_token)
+    open_admin(page)
+    page.wait_for_selector("#admin-news-list li")
+
+    assert page.locator("#admin-news-list .data-item").count() == 10
+    assert page.inner_text("#pager-news .pager-info") == f"1–10 / {total}"
+    assert page.locator('#pager-news [data-step="-1"]').is_disabled()
+    first_on_page1 = page.inner_text("#admin-news-list .data-item >> nth=0")
+
+    page.click('#pager-news [data-step="1"]')
+    assert page.inner_text("#pager-news .pager-info") == f"11–20 / {total}"
+    assert page.inner_text("#admin-news-list .data-item >> nth=0") != first_on_page1
+    assert page.locator('#pager-news [data-step="-1"]').is_enabled()

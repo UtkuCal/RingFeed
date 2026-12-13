@@ -16,7 +16,16 @@ let companyMode = 'edit';          // 'edit' | 'new'
 let selectedCompanyId = null;
 let filledCompanyKey = null;
 
-const SWAL_THEME = { background: '#1e1e1e', color: '#fff' };
+// SweetAlert pencereleri o anki temaya uysun (getter'lar her açılışta okunur)
+const isLightTheme = () => document.documentElement.dataset.theme === 'light';
+const SWAL_THEME = {
+    get background() { return isLightTheme() ? '#ffffff' : '#1e1e1e'; },
+    get color() { return isLightTheme() ? '#141414' : '#ffffff'; }
+};
+
+// Listelerde arama ve sayfalama
+const PAGE_SIZE = 10;
+const listState = { news: { q: '', page: 1 }, blog: { q: '', page: 1 }, ranking: { q: '', page: 1 } };
 
 // ==========================================
 // 1. OTURUM (LOGIN / LOGOUT)
@@ -28,17 +37,18 @@ function getToken() {
 
 function showLogin(message = '') {
     sessionStorage.removeItem(TOKEN_KEY);
-    document.getElementById('admin-view').style.display = 'none';
-    document.getElementById('login-view').style.display = 'block';
+    document.getElementById('admin-view').hidden = true;
+    document.getElementById('login-view').hidden = false;
     const status = document.getElementById('login-status');
     status.innerText = message;
-    status.style.color = '#e74c3c';
+    status.style.color = 'var(--accent-text)';
     document.getElementById('login-password').value = '';
 }
 
 async function showPanel() {
-    document.getElementById('login-view').style.display = 'none';
-    document.getElementById('admin-view').style.display = 'block';
+    document.getElementById('login-view').hidden = true;
+    document.getElementById('admin-view').hidden = false;
+    showSection();
     await fetchAllData();
 }
 
@@ -72,7 +82,7 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const status = document.getElementById('login-status');
     status.innerText = 'Giriş yapılıyor...';
-    status.style.color = '#f1c40f';
+    status.style.color = 'var(--muted)';
 
     try {
         const response = await fetch(`${API_BASE}/auth/login`, {
@@ -86,7 +96,7 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
 
         if (!response.ok) {
             status.innerText = await readError(response);
-            status.style.color = '#e74c3c';
+            status.style.color = 'var(--accent-text)';
             return;
         }
 
@@ -97,7 +107,7 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
         await checkSession();
     } catch (error) {
         status.innerText = 'Sunucuya bağlanılamadı. Backend çalışıyor mu?';
-        status.style.color = '#e74c3c';
+        status.style.color = 'var(--accent-text)';
     }
 });
 
@@ -135,6 +145,7 @@ async function fetchAllData() {
         allEvents = data.events || [];
         allCompanies = data.companies || [];
 
+        updateCounts();
         fillCompanySelects();
         renderCompanyManager();
         renderEventList();
@@ -167,7 +178,7 @@ function listItem(type, id, labelHtml, extraClass = '') {
     return `
         <li class="data-item ${extraClass}">
             <span title="${labelHtml.replace(/<[^>]+>/g, '')}">${labelHtml}</span>
-            <div style="display:flex; gap:5px;">
+            <div class="item-actions">
                 <button type="button" onclick="openEdit('${type}', ${Number(id)})" class="action-btn btn-edit">Düzenle</button>
                 <button type="button" onclick="deleteData('${type}', ${Number(id)})" class="action-btn btn-delete">Sil</button>
             </div>
@@ -183,27 +194,92 @@ function renderEventList() {
             const label = `<strong>${escapeHtml(ev.name)}</strong> | ${escapeHtml(date.toLocaleString('tr-TR'))}${past ? ' <em>(geçti)</em>' : ''}`;
             return listItem('event', ev.id, label, past ? 'past-event' : '');
         }).join('')
-        : '<li class="data-item">Henüz etkinlik yok.</li>';
+        : '<li class="list-empty">Henüz etkinlik yok.</li>';
+}
+
+// Türkçe duyarlı, hoşgörülü arama: "İ"→"i" doğru küçülür; ı/i ayrımı yok sayılır ki
+// yabancı isimler de bulunsun ("ilja" yazınca "Ilja Dragunov" eşleşsin).
+const norm = value => String(value ?? '').toLocaleLowerCase('tr').replace(/ı/g, 'i');
+
+function filterList(key, items, fields) {
+    const q = norm(listState[key].q).trim();
+    return q ? items.filter(item => fields(item).some(f => norm(f).includes(q))) : items;
+}
+
+// Sayfa numarasını geçerli aralıkta tutar, sayfalama çubuğunu çizer ve o sayfanın kayıtlarını döner
+function paginate(key, items) {
+    const state = listState[key];
+    const pages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
+    state.page = Math.min(Math.max(1, state.page), pages);
+    const start = (state.page - 1) * PAGE_SIZE;
+    const pager = document.getElementById(`pager-${key}`);
+    if (items.length <= PAGE_SIZE) {
+        pager.innerHTML = items.length ? `<span class="pager-info">${items.length} kayıt</span>` : '';
+    } else {
+        pager.innerHTML = `
+            <span class="pager-info">${start + 1}–${Math.min(start + PAGE_SIZE, items.length)} / ${items.length}</span>
+            <div class="pager-buttons">
+                <button type="button" class="pager-btn" data-pager="${key}" data-step="-1" ${state.page === 1 ? 'disabled' : ''} aria-label="Önceki sayfa">‹ Önceki</button>
+                <span class="pager-page">${state.page} / ${pages}</span>
+                <button type="button" class="pager-btn" data-pager="${key}" data-step="1" ${state.page === pages ? 'disabled' : ''} aria-label="Sonraki sayfa">Sonraki ›</button>
+            </div>`;
+    }
+    return items.slice(start, start + PAGE_SIZE);
+}
+
+function renderList(key, listId, items, toHtml, emptyText) {
+    const page = paginate(key, items);
+    document.getElementById(listId).innerHTML = page.length
+        ? page.map(toHtml).join('')
+        : `<li class="list-empty">${listState[key].q ? 'Aramayla eşleşen kayıt yok.' : emptyText}</li>`;
 }
 
 function renderBlogList() {
-    document.getElementById('admin-blog-list').innerHTML = allBlogs
-        .map(item => listItem('blog', item.id, `<strong>ID: ${Number(item.id)}</strong> | ${escapeHtml(item.title)} - <em>${escapeHtml(item.author)}</em>`))
-        .join('');
+    const items = filterList('blog', allBlogs, b => [b.title, b.author, b.category]);
+    renderList('blog', 'admin-blog-list', items,
+        item => listItem('blog', item.id, `<strong>ID: ${Number(item.id)}</strong> | ${escapeHtml(item.title)} - <em>${escapeHtml(item.author)}</em>`),
+        'Henüz blog yazısı yok.');
 }
 
 function renderNewsList() {
-    document.getElementById('admin-news-list').innerHTML = allNews
-        .map(item => listItem('news', item.id, `<strong>ID: ${Number(item.id)}</strong> | [${escapeHtml(companyName(item.companyId))}] ${escapeHtml(item.headline)}`))
-        .join('');
+    const items = filterList('news', allNews, n => [n.headline, n.category, companyName(n.companyId)]);
+    renderList('news', 'admin-news-list', items,
+        item => listItem('news', item.id, `<strong>ID: ${Number(item.id)}</strong> | [${escapeHtml(companyName(item.companyId))}] ${escapeHtml(item.headline)}`),
+        'Henüz haber yok.');
 }
 
 function renderRankingList() {
     const label = { men: 'Erkek', women: 'Kadın' };
-    document.getElementById('admin-ranking-list').innerHTML = allRankings
-        .map(item => listItem('ranking', item.id,
-            `<strong>${escapeHtml(label[item.category] ?? item.category)} #${Number(item.rank)}</strong> | ${escapeHtml(item.name)} (${escapeHtml(companyName(item.companyId))})`))
-        .join('');
+    const items = filterList('ranking', allRankings, r => [r.name, companyName(r.companyId), label[r.category]]);
+    renderList('ranking', 'admin-ranking-list', items,
+        item => listItem('ranking', item.id,
+            `<strong>${escapeHtml(label[item.category] ?? item.category)} #${Number(item.rank)}</strong> | ${escapeHtml(item.name)} (${escapeHtml(companyName(item.companyId))})`),
+        'Henüz sıralama yok.');
+}
+
+const LIST_RENDERERS = { news: () => renderNewsList(), blog: () => renderBlogList(), ranking: () => renderRankingList() };
+
+document.querySelectorAll('[data-search]').forEach(input => {
+    input.addEventListener('input', () => {
+        const key = input.dataset.search;
+        listState[key].q = input.value;
+        listState[key].page = 1;
+        LIST_RENDERERS[key]();
+    });
+});
+
+document.addEventListener('click', (e) => {
+    const button = e.target.closest('[data-pager]');
+    if (!button) return;
+    const key = button.dataset.pager;
+    listState[key].page += Number(button.dataset.step);
+    LIST_RENDERERS[key]();
+});
+
+// Menüdeki kayıt sayısı rozetleri
+function updateCounts() {
+    const counts = { news: allNews.length, company: allCompanies.length, ranking: allRankings.length, event: allEvents.length, blog: allBlogs.length };
+    Object.entries(counts).forEach(([key, n]) => { document.getElementById(`count-${key}`).innerText = n; });
 }
 
 // ==========================================
@@ -215,8 +291,8 @@ async function deleteData(type, id, text = 'Bu kaydı kalıcı olarak sileceksin
         text,
         icon: 'warning',
         showCancelButton: true,
-        confirmButtonColor: '#e74c3c',
-        cancelButtonColor: '#7f8c8d',
+        confirmButtonColor: '#c0392b',
+        cancelButtonColor: '#5f6b6d',
         confirmButtonText: 'Evet, Sil!',
         cancelButtonText: 'İptal',
         ...SWAL_THEME
@@ -384,7 +460,7 @@ document.getElementById('rankingForm').addEventListener('submit', (e) => {
 async function sendAddRequest(type, data, formId, statusId) {
     const statusMsg = document.getElementById(statusId);
     statusMsg.innerText = 'Gönderiliyor...';
-    statusMsg.style.color = '#f1c40f';
+    statusMsg.style.color = 'var(--muted)';
 
     try {
         const response = await apiFetch(`${DATA_URL}/${type}`, {
@@ -429,8 +505,8 @@ function renderCompanyManager(forceForm = false) {
         filledCompanyKey = key;
     }
 
-    document.getElementById('company-details').style.display = company ? 'block' : 'none';
-    document.getElementById('company-delete-btn').style.display = company ? 'inline-flex' : 'none';
+    document.getElementById('company-details').hidden = !company;
+    document.getElementById('company-delete-btn').hidden = !company;
     if (company) {
         renderChampionList(company);
         renderRosterList(company);
@@ -715,3 +791,41 @@ document.getElementById('newsForm').addEventListener('reset', () => setTimeout((
     document.getElementById('add-news-upload-status').innerText = '';
     updateImagePreview('add');
 }));
+
+// ==========================================
+// 10. GEZİNME (bölümler) VE TEMA
+// ==========================================
+// Her bölümün kendi adresi var (admin.html#haberler): yenileyince aynı bölümde kalınır, geri tuşu çalışır.
+const SECTION_SLUGS = ['haberler', 'sirketler', 'siralama', 'etkinlikler', 'blog'];
+
+function showSection() {
+    const hash = location.hash.slice(1);
+    const slug = SECTION_SLUGS.includes(hash) ? hash : 'haberler';
+    document.querySelectorAll('.admin-section').forEach(section => { section.hidden = section.dataset.slug !== slug; });
+    document.querySelectorAll('.nav-item').forEach(link => {
+        const active = link.getAttribute('href') === `#${slug}`;
+        link.classList.toggle('active', active);
+        if (active) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+    });
+}
+
+window.addEventListener('hashchange', () => {
+    showSection();
+    window.scrollTo(0, 0);
+    // Klavye ve ekran okuyucu kullanıcıları yeni bölümün başından devam etsin
+    document.getElementById('admin-main').focus({ preventScroll: true });
+});
+
+// Sitedeki tema tercihiyle aynı anahtar: sitede açık tema seçildiyse panel de açık açılır
+const adminThemeToggle = document.getElementById('admin-theme-toggle');
+function applyAdminTheme(theme, save) {
+    const light = theme === 'light';
+    if (light) document.documentElement.dataset.theme = 'light';
+    else delete document.documentElement.dataset.theme;
+    adminThemeToggle.setAttribute('aria-label', light ? 'Koyu temaya geç' : 'Açık temaya geç');
+    adminThemeToggle.innerHTML = `<span aria-hidden="true">${light ? '☾' : '☀'}</span>`;
+    if (save) { try { localStorage.setItem('ringfeed-theme', theme); } catch { /* depolama kapalı */ } }
+}
+applyAdminTheme(isLightTheme() ? 'light' : 'dark', false);
+adminThemeToggle.addEventListener('click', () => applyAdminTheme(isLightTheme() ? 'dark' : 'light', true));

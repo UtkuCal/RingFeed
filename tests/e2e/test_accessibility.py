@@ -21,11 +21,17 @@ def test_admin_giris_axe_ihlal_yok(make_page):
     assert run_axe(page) == []
 
 
-def test_admin_panel_axe_ihlal_yok(make_page, admin_token):
-    page = make_page(admin_token=admin_token)
-    page.goto(f"{WEB_URL}/admin.html")
+ADMIN_SECTIONS = ["haberler", "sirketler", "siralama", "etkinlikler", "blog"]
+
+
+@pytest.mark.parametrize("light", [False, True], ids=["koyu", "acik"])
+@pytest.mark.parametrize("slug", ADMIN_SECTIONS)
+def test_admin_panel_axe_ihlal_yok(make_page, admin_token, slug, light):
+    page = make_page(admin_token=admin_token, light=light)
+    page.goto(f"{WEB_URL}/admin.html#{slug}")
     page.wait_for_selector("#admin-view:visible")
-    page.wait_for_selector("#admin-news-list li")
+    page.wait_for_function("document.getElementById('count-news').innerText !== ''")
+    assert page.locator(f'.admin-section[data-slug="{slug}"]').is_visible()
     assert run_axe(page) == []
 
 

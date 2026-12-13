@@ -6,66 +6,27 @@
     <meta name="robots" content="noindex, nofollow">
     <title>RingFeed | Yönetim Paneli</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0f0f'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-weight='900' font-size='38' text-anchor='middle' fill='%23e63946'%3ERF%3C/text%3E%3C/svg%3E">
+
+    <!-- Tema, sayfa çizilmeden önce uygulanır (sitedeki tercihle aynı anahtar) -->
+    <script>
+        try {
+            if (localStorage.getItem('ringfeed-theme') === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) { /* tarayıcı depolamaya izin vermiyorsa varsayılan koyu tema */ }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap">
     <link rel="stylesheet" href="style.css">
-    <style>
-        body { padding-bottom: 50px; background-color: var(--bg-body); }
-        .admin-container { max-width: 700px; margin: 40px auto; padding: 20px; }
-        .admin-section { background: var(--bg-card); padding: 30px; border-radius: var(--radius); border: 1px solid rgba(255,255,255,0.1); margin-bottom: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-        .section-title { text-align: center; margin-bottom: 20px; font-weight: 800; letter-spacing: 1px; }
-        .admin-form { display: flex; flex-direction: column; gap: 15px; }
-        .admin-input { padding: 12px; border-radius: 8px; border: 1px solid #333; background: #121212; color: white; font-size: 1rem; font-family: inherit; }
-        .admin-input:focus { outline: none; border-color: var(--accent); }
-        .field-hint { color: #888; font-size: 0.85rem; margin-top: -8px; }
-        .status-msg { margin-top: 15px; text-align: center; font-weight: bold; min-height: 24px; }
-        .data-list { list-style: none; padding: 0; margin: 0; max-height: 400px; overflow-y: auto; }
-        .data-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; border-bottom: 1px solid #333; color: #ddd; gap: 15px; }
-        .data-item span { flex-grow: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .edit-box { display: none; margin-top: 20px; background: #2c3e50; padding: 20px; border-radius: 8px; border: 1px solid #3498db; }
-        .action-btn { border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; color: white; }
-        .btn-edit { background: #2471a3; } .btn-edit:hover { background: #1b5e8c; }
-        .btn-delete { background: #c0392b; } .btn-delete:hover { background: #a93226; }
-        .admin-topbar { display: flex; justify-content: space-between; align-items: center; color: #aaa; margin-bottom: 30px; }
-        .login-box { max-width: 420px; margin: 80px auto; }
-        .past-event span, .past-event strong { color: #a8a8a8; }
-        /* Açık renkli düğmelerde koyu yazı (beyaz yazı yeterli kontrast vermiyor) */
-        .btn-on-light { color: #111 !important; }
-        /* Şirket yönetimi */
-        .sub-box { margin-top: 20px; background: #121212; padding: 15px; border-radius: 8px; }
-        .sub-title { color: #bbb; margin: 0 0 10px; font-size: 1rem; }
-        .form-row { display: flex; gap: 10px; flex-wrap: wrap; }
-        .form-row > * { flex: 1 1 180px; }
-        .btn-company { background: #2471a3; }
-        .field { display: flex; flex-direction: column; gap: 6px; }
-        .field-label { color: #bbb; font-size: 0.85rem; font-weight: 600; }
-        .roster-admin { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-        .roster-chip { display: inline-flex; align-items: center; background: #2a2a2a; border: 1px solid #3a3a3a; border-radius: 999px; overflow: hidden; }
-        .roster-chip button { background: none; border: none; color: #ddd; cursor: pointer; padding: 6px 10px; font: inherit; font-size: 0.9rem; }
-        .roster-chip .chip-name:hover, .roster-chip .chip-name:focus-visible { background: #333; }
-        .roster-chip .chip-remove { color: #ff8a80; font-weight: bold; padding-left: 4px; }
-        .roster-chip .chip-remove:hover, .roster-chip .chip-remove:focus-visible { background: #4a1f1f; }
-        /* Haber görseli yükleme */
-        .image-field { display: flex; flex-direction: column; gap: 8px; }
-        .image-field .field-hint { margin-top: 0; }
-        .image-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-        .btn-upload, .btn-clear-image { min-height: 40px; padding: 0 16px; border-radius: 8px; border: 1px solid #3a3a3a; background: #2a2a2a; color: #eee; cursor: pointer; font: inherit; font-size: 0.9rem; }
-        .btn-upload:hover, .btn-clear-image:hover { background: #333; }
-        .btn-upload:disabled { opacity: 0.6; cursor: progress; }
-        .btn-clear-image { color: #ff8a80; }
-        .upload-status { color: #bbb; font-size: 0.85rem; }
-        .image-preview { max-width: 320px; width: 100%; max-height: 180px; object-fit: cover; border-radius: 8px; border: 1px solid #333; }
-        .swal-label { display: block; text-align: left; margin: 14px 2em 0; color: #bbb; font-size: 0.9rem; }
-    </style>
+    <link rel="stylesheet" href="admin.css">
 </head>
-<body>
-<main>
+<body class="admin-body">
 
     <!-- ================= GİRİŞ EKRANI ================= -->
-    <div id="login-view" class="admin-container login-box" style="display:none;">
-        <div class="admin-section">
-            <h1 class="section-title" style="color: var(--accent-text); font-size: 1.5rem;">YÖNETİCİ GİRİŞİ</h1>
+    <div id="login-view" class="login-wrap" hidden>
+        <main class="login-card panel">
+            <div class="admin-brand">Ring<span class="brand-red">Feed</span><span class="brand-tag">Panel</span></div>
+            <h1 class="login-title">Yönetici girişi</h1>
             <form id="loginForm" class="admin-form">
                 <label for="login-username" class="sr-only">Kullanıcı adı</label>
                 <input type="text" id="login-username" class="admin-input" placeholder="Kullanıcı adı" autocomplete="username" required>
@@ -74,280 +35,344 @@
                 <button type="submit" class="btn-primary">Giriş Yap</button>
             </form>
             <div id="login-status" class="status-msg" role="alert"></div>
-        </div>
+        </main>
     </div>
 
     <!-- ================= YÖNETİM PANELİ ================= -->
-    <div id="admin-view" class="admin-container" style="display:none;">
-        <h1 style="text-align: center; color: white; margin-bottom: 10px;">KONTROL MERKEZİ</h1>
-        <div class="admin-topbar">
-            <span>Giriş yapan: <strong id="current-user" style="color:white;"></strong></span>
-            <div style="display:flex; gap:10px;">
-                <a href="index.html" class="action-btn btn-edit" style="text-decoration:none;">Siteye Git</a>
-                <button id="logout-btn" class="action-btn btn-delete">Çıkış Yap</button>
+    <div id="admin-view" class="admin-shell" hidden>
+        <header class="admin-topbar">
+            <a class="admin-brand" href="#haberler">Ring<span class="brand-red">Feed</span><span class="brand-tag">Panel</span></a>
+            <div class="topbar-actions">
+                <span class="current-user">Giriş yapan: <strong id="current-user"></strong></span>
+                <a href="index.html" class="btn-ghost site-link">Siteyi görüntüle</a>
+                <button type="button" id="admin-theme-toggle" class="icon-btn" aria-label="Açık temaya geç"><span aria-hidden="true">☀</span></button>
+                <button type="button" id="logout-btn" class="btn-ghost danger">Çıkış Yap</button>
             </div>
-        </div>
+        </header>
 
-        <!-- ================= 1. ETKİNLİK (GERİ SAYIM) YÖNETİMİ ================= -->
-        <div class="admin-section" style="border-left: 5px solid #9b59b6;">
-            <h2 class="section-title" style="color: #9b59b6;">ETKİNLİK / GERİ SAYIM</h2>
-            <p class="field-hint" style="text-align:center; margin: -10px 0 20px;">Ana sayfadaki sayaç, henüz başlamamış en yakın etkinliği gösterir.</p>
+        <nav class="admin-nav" aria-label="Panel bölümleri">
+            <a class="nav-item" href="#haberler">Haberler <span class="nav-count" id="count-news"></span></a>
+            <a class="nav-item" href="#sirketler">Şirketler <span class="nav-count" id="count-company"></span></a>
+            <a class="nav-item" href="#siralama">Sıralama <span class="nav-count" id="count-ranking"></span></a>
+            <a class="nav-item" href="#etkinlikler">Etkinlikler <span class="nav-count" id="count-event"></span></a>
+            <a class="nav-item" href="#blog">Blog <span class="nav-count" id="count-blog"></span></a>
+        </nav>
 
-            <form id="eventForm" class="admin-form">
-                <input type="text" id="add-event-name" class="admin-input" placeholder="Etkinlik adı (Örn: WrestleMania 43)" required>
-                <input type="datetime-local" id="add-event-date" class="admin-input" aria-label="Etkinlik tarihi ve saati" required>
-                <div class="field-hint">Saat, bu bilgisayarın saat dilimine göre girilir.</div>
-                <button type="submit" class="btn-primary" style="background: #9b59b6;">Etkinlik Ekle</button>
-            </form>
-            <div id="event-status" class="status-msg"></div>
+        <main id="admin-main" class="admin-main" tabindex="-1">
+            <h1 class="sr-only">RingFeed Yönetim Paneli</h1>
 
-            <div style="margin-top: 20px; background: #121212; padding: 15px; border-radius: 8px;">
-                <h3 style="color: #bbb; margin-bottom: 10px; font-size: 1rem;">Etkinlikler</h3>
-                <ul id="admin-event-list" class="data-list"></ul>
-            </div>
-
-            <div id="edit-event-section" class="edit-box" style="border-color: #9b59b6;">
-                <h3 style="color: white; margin-top: 0; text-align: center;">Etkinliği Düzenle</h3>
-                <input type="hidden" id="edit-event-id">
-                <div class="admin-form">
-                    <input type="text" id="edit-event-name" class="admin-input" placeholder="Etkinlik adı">
-                    <input type="datetime-local" id="edit-event-date" class="admin-input" aria-label="Etkinlik tarihi ve saati">
-                    <div style="display: flex; gap: 10px;">
-                        <button type="button" onclick="saveUpdatedEvent()" class="btn-primary" style="flex: 1; background: #9b59b6;">Kaydet</button>
-                        <button type="button" onclick="closeEditSection('edit-event-section')" class="btn-secondary" style="flex: 1; border-radius: 50px;">İptal</button>
+            <!-- ================= HABERLER ================= -->
+            <section id="news-section" class="admin-section" data-slug="haberler" aria-labelledby="news-heading">
+                <header class="section-head">
+                    <h2 id="news-heading">Haberler</h2>
+                    <p class="section-desc">Haber ekle, düzenle ya da sil. En yeni haber sitede manşette görünür.</p>
+                </header>
+                <div class="section-grid two">
+                    <div class="panel">
+                        <h3 class="card-title">Yeni haber</h3>
+                        <form id="newsForm" class="admin-form">
+                            <select id="add-news-company-id" class="admin-input company-select" aria-label="Şirket" required></select>
+                            <input type="text" id="add-news-headline" class="admin-input" placeholder="Haber Başlığı" aria-label="Haber başlığı" required>
+                            <div class="form-row">
+                                <input type="text" id="add-news-category" class="admin-input" placeholder="Kategori (Örn: Transfer)" aria-label="Kategori" required>
+                                <input type="text" id="add-news-date" class="admin-input" placeholder="Tarih (Örn: 27 Kas 2026)" aria-label="Tarih" required>
+                            </div>
+                            <div class="image-field">
+                                <input type="text" inputmode="url" id="add-news-image" class="admin-input" placeholder="Görsel adresi (opsiyonel, https://...) ya da aşağıdan yükle" aria-label="Görsel adresi" aria-describedby="add-news-image-hint">
+                                <div class="image-tools">
+                                    <button type="button" class="btn-upload" data-upload-target="add">Görsel yükle</button>
+                                    <button type="button" class="btn-clear-image" data-clear-target="add" hidden>Görseli kaldır</button>
+                                    <span id="add-news-upload-status" class="upload-status" role="status" aria-live="polite"></span>
+                                </div>
+                                <input type="file" id="add-news-file" accept="image/jpeg,image/png,image/webp" aria-label="Görsel dosyası seç" hidden>
+                                <img id="add-news-preview" class="image-preview" alt="Haber görseli önizlemesi" hidden>
+                                <p id="add-news-image-hint" class="field-hint">JPEG, PNG veya WebP. Yüklemeden önce en fazla 1600 piksele küçültülür; konum gibi fotoğraf bilgileri silinir.</p>
+                            </div>
+                            <textarea id="add-news-content" class="admin-input" placeholder="Haber İçeriği..." aria-label="Haber içeriği" rows="5" required></textarea>
+                            <button type="submit" class="btn-primary">Yeni Haber Ekle</button>
+                        </form>
+                        <div id="news-status" class="status-msg"></div>
                     </div>
-                </div>
-            </div>
-        </div>
 
-        <!-- ================= 2. BLOG YÖNETİMİ ================= -->
-        <div class="admin-section" style="border-left: 5px solid #f39c12;">
-            <h2 class="section-title" style="color: #f39c12;">BLOG YÖNETİMİ</h2>
-
-            <form id="blogForm" class="admin-form">
-                <input type="text" id="add-blog-author" class="admin-input" placeholder="Yazar Adı" required>
-                <input type="text" id="add-blog-category" class="admin-input" placeholder="Kategori (Örn: İnceleme)" required>
-                <input type="text" id="add-blog-date" class="admin-input" placeholder="Tarih (Örn: 27 Mar 2026)" required>
-                <input type="text" id="add-blog-title" class="admin-input" placeholder="Blog Başlığı" required>
-                <input type="text" id="add-blog-excerpt" class="admin-input" placeholder="Kısa Özet" required>
-                <textarea id="add-blog-content" class="admin-input" placeholder="Blog İçeriği... (paragraflar arasında boş satır bırakabilirsin)" rows="6" required></textarea>
-                <button type="submit" class="btn-primary btn-on-light" style="background: #f39c12;">Yeni Blog Ekle</button>
-            </form>
-            <div id="blog-status" class="status-msg"></div>
-
-            <div style="margin-top: 20px; background: #121212; padding: 15px; border-radius: 8px;">
-                <h3 style="color: #bbb; margin-bottom: 10px; font-size: 1rem;">Eklenen Bloglar</h3>
-                <ul id="admin-blog-list" class="data-list"></ul>
-            </div>
-
-            <div id="edit-blog-section" class="edit-box" style="border-color: #f39c12;">
-                <h3 style="color: white; margin-top: 0; text-align: center;">Blog Düzenle</h3>
-                <input type="hidden" id="edit-blog-id">
-                <div class="admin-form">
-                    <input type="text" id="edit-blog-author" class="admin-input" placeholder="Yazar">
-                    <input type="text" id="edit-blog-category" class="admin-input" placeholder="Kategori">
-                    <input type="text" id="edit-blog-date" class="admin-input" placeholder="Tarih">
-                    <input type="text" id="edit-blog-title" class="admin-input" placeholder="Başlık">
-                    <input type="text" id="edit-blog-excerpt" class="admin-input" placeholder="Özet">
-                    <textarea id="edit-blog-content" class="admin-input" rows="6"></textarea>
-                    <div style="display: flex; gap: 10px;">
-                        <button type="button" onclick="saveUpdatedBlog()" class="btn-primary btn-on-light" style="flex: 1; background: #f39c12;">Kaydet</button>
-                        <button type="button" onclick="closeEditSection('edit-blog-section')" class="btn-secondary" style="flex: 1; border-radius: 50px;">İptal</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ================= 3. HABER YÖNETİMİ ================= -->
-        <div class="admin-section" style="border-left: 5px solid var(--accent);">
-            <h2 class="section-title" style="color: var(--accent-text);">HABER YÖNETİMİ</h2>
-
-            <form id="newsForm" class="admin-form">
-                <select id="add-news-company-id" class="admin-input company-select" aria-label="Şirket" required></select>
-                <input type="text" id="add-news-headline" class="admin-input" placeholder="Haber Başlığı" required>
-                <input type="text" id="add-news-category" class="admin-input" placeholder="Kategori (Örn: Transfer)" required>
-                <input type="text" id="add-news-date" class="admin-input" placeholder="Tarih (Örn: 27 Kas 2026)" required>
-                <div class="image-field">
-                    <input type="text" inputmode="url" id="add-news-image" class="admin-input" placeholder="Görsel adresi (opsiyonel, https://...) ya da aşağıdan yükle" aria-label="Görsel adresi" aria-describedby="add-news-image-hint">
-                    <div class="image-tools">
-                        <button type="button" class="btn-upload" data-upload-target="add">Görsel yükle</button>
-                        <button type="button" class="btn-clear-image" data-clear-target="add" hidden>Görseli kaldır</button>
-                        <span id="add-news-upload-status" class="upload-status" role="status" aria-live="polite"></span>
-                    </div>
-                    <input type="file" id="add-news-file" accept="image/jpeg,image/png,image/webp" aria-label="Görsel dosyası seç" hidden>
-                    <img id="add-news-preview" class="image-preview" alt="Haber görseli önizlemesi" hidden>
-                    <p id="add-news-image-hint" class="field-hint">JPEG, PNG veya WebP. Yüklemeden önce en fazla 1600 piksele küçültülür; konum gibi fotoğraf bilgileri silinir.</p>
-                </div>
-                <textarea id="add-news-content" class="admin-input" placeholder="Haber İçeriği..." rows="4" required></textarea>
-                <button type="submit" class="btn-primary">Yeni Haber Ekle</button>
-            </form>
-            <div id="news-status" class="status-msg"></div>
-
-            <div style="margin-top: 20px; background: #121212; padding: 15px; border-radius: 8px;">
-                <h3 style="color: #bbb; margin-bottom: 10px; font-size: 1rem;">Eklenen Haberler (en yeni en üstte)</h3>
-                <ul id="admin-news-list" class="data-list"></ul>
-            </div>
-
-            <div id="edit-news-section" class="edit-box" style="border-color: var(--accent);">
-                <h3 style="color: white; margin-top: 0; text-align: center;">Haberi Düzenle</h3>
-                <input type="hidden" id="edit-news-id">
-                <div class="admin-form">
-                    <select id="edit-news-company-id" class="admin-input company-select" aria-label="Şirket"></select>
-                    <input type="text" id="edit-news-headline" class="admin-input" placeholder="Başlık">
-                    <input type="text" id="edit-news-category" class="admin-input" placeholder="Kategori">
-                    <input type="text" id="edit-news-date" class="admin-input" placeholder="Tarih">
-                    <div class="image-field">
-                        <input type="text" inputmode="url" id="edit-news-image" class="admin-input" placeholder="Görsel adresi (opsiyonel)" aria-label="Görsel adresi" aria-describedby="edit-news-image-hint">
-                        <div class="image-tools">
-                            <button type="button" class="btn-upload" data-upload-target="edit">Görsel yükle</button>
-                            <button type="button" class="btn-clear-image" data-clear-target="edit" hidden>Görseli kaldır</button>
-                            <span id="edit-news-upload-status" class="upload-status" role="status" aria-live="polite"></span>
+                    <div class="panel">
+                        <div class="list-head">
+                            <h3 class="card-title">Eklenen haberler <span class="field-hint">(en yeni en üstte)</span></h3>
+                            <input type="search" id="search-news" class="admin-input list-search" data-search="news" placeholder="Başlık, şirket veya kategori ara" aria-label="Haberlerde ara">
                         </div>
-                        <input type="file" id="edit-news-file" accept="image/jpeg,image/png,image/webp" aria-label="Görsel dosyası seç" hidden>
-                        <img id="edit-news-preview" class="image-preview" alt="Haber görseli önizlemesi" hidden>
-                        <p id="edit-news-image-hint" class="field-hint">JPEG, PNG veya WebP. Yüklemeden önce en fazla 1600 piksele küçültülür; konum gibi fotoğraf bilgileri silinir.</p>
-                    </div>
-                    <textarea id="edit-news-content" class="admin-input" rows="4"></textarea>
-                    <div style="display: flex; gap: 10px;">
-                        <button type="button" onclick="saveUpdatedNews()" class="btn-primary" style="flex: 1;">Kaydet</button>
-                        <button type="button" onclick="closeEditSection('edit-news-section')" class="btn-secondary" style="flex: 1; border-radius: 50px;">İptal</button>
-                    </div>
-                </div>
-            </div>
-        </div>
+                        <ul id="admin-news-list" class="data-list"></ul>
+                        <div id="pager-news" class="pager"></div>
 
-        <!-- ================= 4. SIRALAMA YÖNETİMİ ================= -->
-        <div class="admin-section" style="border-left: 5px solid #2ecc71;">
-            <h2 class="section-title" style="color: #2ecc71;">SIRALAMA YÖNETİMİ</h2>
-
-            <form id="rankingForm" class="admin-form">
-                <select id="add-rank-company-id" class="admin-input company-select" aria-label="Şirket" required></select>
-                <input type="number" id="add-rank-position" class="admin-input" placeholder="Sıra No (Örn: 1)" min="1" max="100" required>
-                <input type="number" id="add-rank-previous" class="admin-input" placeholder="Önceki Sıra No (yeni girdiyse 0)" min="0" max="100" required>
-                <input type="text" id="add-rank-wrestler" class="admin-input" placeholder="Güreşçi Adı" required>
-                <select id="add-rank-category" class="admin-input" aria-label="Kategori" required>
-                    <option value="" disabled selected>Kategori Seçiniz</option>
-                    <option value="men">Erkekler</option>
-                    <option value="women">Kadınlar</option>
-                </select>
-                <button type="submit" class="btn-primary btn-on-light" style="background: #2ecc71;">Sıralamaya Ekle</button>
-            </form>
-            <div id="rank-status" class="status-msg"></div>
-
-            <div style="margin-top: 20px; background: #121212; padding: 15px; border-radius: 8px;">
-                <h3 style="color: #bbb; margin-bottom: 10px; font-size: 1rem;">Eklenen Sıralamalar</h3>
-                <ul id="admin-ranking-list" class="data-list"></ul>
-            </div>
-
-            <div id="edit-ranking-section" class="edit-box" style="border-color: #2ecc71;">
-                <h3 style="color: white; margin-top: 0; text-align: center;">Sıralama Düzenle</h3>
-                <input type="hidden" id="edit-ranking-id">
-                <div class="admin-form">
-                    <select id="edit-ranking-company-id" class="admin-input company-select" aria-label="Şirket"></select>
-                    <input type="number" id="edit-ranking-position" class="admin-input" placeholder="Sıra No" min="1" max="100">
-                    <input type="number" id="edit-ranking-previous" class="admin-input" placeholder="Önceki Sıra No" min="0" max="100">
-                    <input type="text" id="edit-ranking-wrestler" class="admin-input" placeholder="Güreşçi Adı">
-                    <select id="edit-ranking-category" class="admin-input" aria-label="Kategori">
-                        <option value="men">Erkekler</option>
-                        <option value="women">Kadınlar</option>
-                    </select>
-                    <div style="display: flex; gap: 10px;">
-                        <button type="button" onclick="saveUpdatedRanking()" class="btn-primary btn-on-light" style="flex: 1; background: #2ecc71;">Kaydet</button>
-                        <button type="button" onclick="closeEditSection('edit-ranking-section')" class="btn-secondary" style="flex: 1; border-radius: 50px;">İptal</button>
+                        <div id="edit-news-section" class="edit-box">
+                            <h3>Haberi düzenle</h3>
+                            <input type="hidden" id="edit-news-id">
+                            <div class="admin-form">
+                                <select id="edit-news-company-id" class="admin-input company-select" aria-label="Şirket"></select>
+                                <input type="text" id="edit-news-headline" class="admin-input" placeholder="Başlık" aria-label="Başlık">
+                                <div class="form-row">
+                                    <input type="text" id="edit-news-category" class="admin-input" placeholder="Kategori" aria-label="Kategori">
+                                    <input type="text" id="edit-news-date" class="admin-input" placeholder="Tarih" aria-label="Tarih">
+                                </div>
+                                <div class="image-field">
+                                    <input type="text" inputmode="url" id="edit-news-image" class="admin-input" placeholder="Görsel adresi (opsiyonel)" aria-label="Görsel adresi" aria-describedby="edit-news-image-hint">
+                                    <div class="image-tools">
+                                        <button type="button" class="btn-upload" data-upload-target="edit">Görsel yükle</button>
+                                        <button type="button" class="btn-clear-image" data-clear-target="edit" hidden>Görseli kaldır</button>
+                                        <span id="edit-news-upload-status" class="upload-status" role="status" aria-live="polite"></span>
+                                    </div>
+                                    <input type="file" id="edit-news-file" accept="image/jpeg,image/png,image/webp" aria-label="Görsel dosyası seç" hidden>
+                                    <img id="edit-news-preview" class="image-preview" alt="Haber görseli önizlemesi" hidden>
+                                    <p id="edit-news-image-hint" class="field-hint">JPEG, PNG veya WebP. Yüklemeden önce en fazla 1600 piksele küçültülür; konum gibi fotoğraf bilgileri silinir.</p>
+                                </div>
+                                <textarea id="edit-news-content" class="admin-input" rows="5" aria-label="İçerik"></textarea>
+                                <div class="form-actions">
+                                    <button type="button" onclick="saveUpdatedNews()" class="btn-primary">Kaydet</button>
+                                    <button type="button" onclick="closeEditSection('edit-news-section')" class="btn-secondary">İptal</button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </div>
+            </section>
 
-        <!-- ================= 5. ŞİRKET / ŞAMPİYONLUK / KADRO YÖNETİMİ ================= -->
-        <div class="admin-section" id="company-section" style="border-left: 5px solid #5dade2;">
-            <h2 class="section-title" style="color: #5dade2;">ŞİRKET YÖNETİMİ</h2>
-            <p class="field-hint" style="text-align:center; margin: -10px 0 20px;">Şirketin bilgilerini, şampiyonlarını ve kadrosunu buradan güncelle.</p>
+            <!-- ================= ŞİRKETLER / ŞAMPİYONLUK / KADRO ================= -->
+            <section id="company-section" class="admin-section" data-slug="sirketler" aria-labelledby="company-heading" hidden>
+                <header class="section-head">
+                    <h2 id="company-heading">Şirketler</h2>
+                    <p class="section-desc">Şirketin bilgilerini, şampiyonlarını ve kadrosunu buradan güncelle.</p>
+                </header>
 
-            <div class="form-row">
-                <select id="company-picker" class="admin-input" aria-label="Düzenlenecek şirket"></select>
-                <button type="button" id="new-company-btn" class="btn-primary btn-company" style="flex: 0 0 auto;">+ Yeni Şirket</button>
-            </div>
+                <div class="panel">
+                    <div class="company-bar">
+                        <select id="company-picker" class="admin-input" aria-label="Düzenlenecek şirket"></select>
+                        <button type="button" id="new-company-btn" class="btn-primary btn-company">+ Yeni Şirket</button>
+                    </div>
 
-            <form id="companyForm" class="admin-form sub-box">
-                <h3 id="company-form-title" class="sub-title">Şirket Bilgileri</h3>
-                <div class="form-row">
-                    <div class="field">
-                        <label for="company-name" class="field-label">Kısa ad</label>
-                        <input type="text" id="company-name" class="admin-input" placeholder="Kısa ad (Örn: WWE)" maxlength="20" required>
-                    </div>
-                    <div class="field">
-                        <label for="company-founded" class="field-label">Kuruluş yılı</label>
-                        <input type="number" id="company-founded" class="admin-input" placeholder="Kuruluş yılı" min="1800" max="2100" required>
-                    </div>
-                </div>
-                <div class="field">
-                    <label for="company-fullname" class="field-label">Tam ad</label>
-                    <input type="text" id="company-fullname" class="admin-input" placeholder="Tam ad (Örn: World Wrestling Entertainment)" maxlength="100" required>
-                </div>
-                <div class="field">
-                    <label for="company-owner" class="field-label">Sahip</label>
-                    <input type="text" id="company-owner" class="admin-input" placeholder="Sahip" maxlength="100" required>
-                </div>
-                <div class="field">
-                    <label for="company-description" class="field-label">Açıklama</label>
-                    <textarea id="company-description" class="admin-input" placeholder="Açıklama" rows="4" maxlength="2000" required></textarea>
-                </div>
-                <div class="form-row">
-                    <div class="field">
-                        <label for="company-website" class="field-label">Website</label>
-                        <input type="url" id="company-website" class="admin-input" placeholder="Website (https://...)">
-                    </div>
-                    <div class="field">
-                        <label for="company-youtube" class="field-label">YouTube</label>
-                        <input type="url" id="company-youtube" class="admin-input" placeholder="YouTube (https://...)">
-                    </div>
-                </div>
-                <div class="form-row">
-                    <div class="field">
-                        <label for="company-instagram" class="field-label">Instagram</label>
-                        <input type="url" id="company-instagram" class="admin-input" placeholder="Instagram (https://...)">
-                    </div>
-                    <div class="field">
-                        <label for="company-x" class="field-label">X</label>
-                        <input type="url" id="company-x" class="admin-input" placeholder="X (https://...)">
-                    </div>
-                </div>
-                <div class="form-row">
-                    <button type="submit" id="company-save-btn" class="btn-primary btn-company">Bilgileri Kaydet</button>
-                    <button type="button" id="company-delete-btn" class="action-btn btn-delete" style="flex: 0 0 auto; min-height: 44px; padding: 0 22px;">Şirketi Sil</button>
-                </div>
-            </form>
-            <div id="company-status" class="status-msg"></div>
-
-            <div id="company-details">
-                <div class="sub-box">
-                    <h3 class="sub-title">Şampiyonluklar</h3>
-                    <ul id="admin-champion-list" class="data-list"></ul>
-                    <form id="championForm" class="admin-form" style="margin-top: 12px;">
+                    <form id="companyForm" class="admin-form sub-box">
+                        <h3 id="company-form-title" class="sub-title">Şirket Bilgileri</h3>
                         <div class="form-row">
-                            <input type="text" id="add-champion-title" class="admin-input" placeholder="Kemer adı (Örn: AEW World Championship)" aria-label="Kemer adı" maxlength="100" required>
-                            <input type="text" id="add-champion-holder" class="admin-input" placeholder="Şampiyon" aria-label="Şampiyon" maxlength="150" required>
+                            <div class="field">
+                                <label for="company-name" class="field-label">Kısa ad</label>
+                                <input type="text" id="company-name" class="admin-input" placeholder="Kısa ad (Örn: WWE)" maxlength="20" required>
+                            </div>
+                            <div class="field">
+                                <label for="company-founded" class="field-label">Kuruluş yılı</label>
+                                <input type="number" id="company-founded" class="admin-input" placeholder="Kuruluş yılı" min="1800" max="2100" required>
+                            </div>
                         </div>
-                        <button type="submit" class="btn-primary btn-company">Şampiyonluk Ekle</button>
+                        <div class="field">
+                            <label for="company-fullname" class="field-label">Tam ad</label>
+                            <input type="text" id="company-fullname" class="admin-input" placeholder="Tam ad (Örn: World Wrestling Entertainment)" maxlength="100" required>
+                        </div>
+                        <div class="field">
+                            <label for="company-owner" class="field-label">Sahip</label>
+                            <input type="text" id="company-owner" class="admin-input" placeholder="Sahip" maxlength="100" required>
+                        </div>
+                        <div class="field">
+                            <label for="company-description" class="field-label">Açıklama</label>
+                            <textarea id="company-description" class="admin-input" placeholder="Açıklama" rows="4" maxlength="2000" required></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="field">
+                                <label for="company-website" class="field-label">Website</label>
+                                <input type="url" id="company-website" class="admin-input" placeholder="Website (https://...)">
+                            </div>
+                            <div class="field">
+                                <label for="company-youtube" class="field-label">YouTube</label>
+                                <input type="url" id="company-youtube" class="admin-input" placeholder="YouTube (https://...)">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="field">
+                                <label for="company-instagram" class="field-label">Instagram</label>
+                                <input type="url" id="company-instagram" class="admin-input" placeholder="Instagram (https://...)">
+                            </div>
+                            <div class="field">
+                                <label for="company-x" class="field-label">X</label>
+                                <input type="url" id="company-x" class="admin-input" placeholder="X (https://...)">
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" id="company-save-btn" class="btn-primary">Bilgileri Kaydet</button>
+                            <button type="button" id="company-delete-btn" class="btn-secondary">Şirketi Sil</button>
+                        </div>
                     </form>
-                </div>
+                    <div id="company-status" class="status-msg"></div>
 
-                <div class="sub-box">
-                    <h3 class="sub-title">Kadro <span id="roster-count"></span></h3>
-                    <p class="field-hint" style="margin: 0 0 12px;">İsme tıklayarak düzeltebilir ya da güreşçiyi başka şirkete taşıyabilirsin.</p>
-                    <div id="admin-roster-list" class="roster-admin"></div>
-                    <form id="rosterForm" class="admin-form">
-                        <textarea id="add-roster-names" class="admin-input" rows="3" placeholder="İsimleri virgülle ya da alt alta yaz (Örn: Cody Rhodes, Jey Uso)" aria-label="Kadroya eklenecek isimler" required></textarea>
-                        <button type="submit" class="btn-primary btn-company">Kadroya Ekle</button>
-                    </form>
-                </div>
-            </div>
-        </div>
+                    <div id="company-details" class="section-grid two">
+                        <div class="sub-box">
+                            <h3 class="sub-title">Şampiyonluklar</h3>
+                            <ul id="admin-champion-list" class="data-list"></ul>
+                            <form id="championForm" class="admin-form champion-form">
+                                <input type="text" id="add-champion-title" class="admin-input" placeholder="Kemer adı (Örn: AEW World Championship)" aria-label="Kemer adı" maxlength="100" required>
+                                <input type="text" id="add-champion-holder" class="admin-input" placeholder="Şampiyon" aria-label="Şampiyon" maxlength="150" required>
+                                <button type="submit" class="btn-primary">Şampiyonluk Ekle</button>
+                            </form>
+                        </div>
 
+                        <div class="sub-box">
+                            <h3 class="sub-title">Kadro <span id="roster-count"></span></h3>
+                            <p class="field-hint roster-hint">İsme tıklayarak düzeltebilir ya da güreşçiyi başka şirkete taşıyabilirsin.</p>
+                            <div id="admin-roster-list" class="roster-admin"></div>
+                            <form id="rosterForm" class="admin-form">
+                                <textarea id="add-roster-names" class="admin-input" rows="3" placeholder="İsimleri virgülle ya da alt alta yaz (Örn: Cody Rhodes, Jey Uso)" aria-label="Kadroya eklenecek isimler" required></textarea>
+                                <button type="submit" class="btn-primary">Kadroya Ekle</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= GÜÇ SIRALAMASI ================= -->
+            <section id="ranking-section" class="admin-section" data-slug="siralama" aria-labelledby="ranking-heading" hidden>
+                <header class="section-head">
+                    <h2 id="ranking-heading">Güç sıralaması</h2>
+                    <p class="section-desc">Erkek ve kadın sıralaması. "Önceki sıra" 0 ise sitede "YENİ" etiketi görünür.</p>
+                </header>
+                <div class="section-grid two">
+                    <div class="panel">
+                        <h3 class="card-title">Sıralamaya ekle</h3>
+                        <form id="rankingForm" class="admin-form">
+                            <select id="add-rank-company-id" class="admin-input company-select" aria-label="Şirket" required></select>
+                            <div class="form-row">
+                                <input type="number" id="add-rank-position" class="admin-input" placeholder="Sıra No (Örn: 1)" aria-label="Sıra numarası" min="1" max="100" required>
+                                <input type="number" id="add-rank-previous" class="admin-input" placeholder="Önceki Sıra No (yeni girdiyse 0)" aria-label="Önceki sıra numarası" min="0" max="100" required>
+                            </div>
+                            <input type="text" id="add-rank-wrestler" class="admin-input" placeholder="Güreşçi Adı" aria-label="Güreşçi adı" required>
+                            <select id="add-rank-category" class="admin-input" aria-label="Kategori" required>
+                                <option value="" disabled selected>Kategori Seçiniz</option>
+                                <option value="men">Erkekler</option>
+                                <option value="women">Kadınlar</option>
+                            </select>
+                            <button type="submit" class="btn-primary">Sıralamaya Ekle</button>
+                        </form>
+                        <div id="rank-status" class="status-msg"></div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="list-head">
+                            <h3 class="card-title">Eklenen sıralamalar</h3>
+                            <input type="search" id="search-ranking" class="admin-input list-search" data-search="ranking" placeholder="Güreşçi veya şirket ara" aria-label="Sıralamada ara">
+                        </div>
+                        <ul id="admin-ranking-list" class="data-list"></ul>
+                        <div id="pager-ranking" class="pager"></div>
+
+                        <div id="edit-ranking-section" class="edit-box">
+                            <h3>Sıralamayı düzenle</h3>
+                            <input type="hidden" id="edit-ranking-id">
+                            <div class="admin-form">
+                                <select id="edit-ranking-company-id" class="admin-input company-select" aria-label="Şirket"></select>
+                                <div class="form-row">
+                                    <input type="number" id="edit-ranking-position" class="admin-input" placeholder="Sıra No" aria-label="Sıra numarası" min="1" max="100">
+                                    <input type="number" id="edit-ranking-previous" class="admin-input" placeholder="Önceki Sıra No" aria-label="Önceki sıra numarası" min="0" max="100">
+                                </div>
+                                <input type="text" id="edit-ranking-wrestler" class="admin-input" placeholder="Güreşçi Adı" aria-label="Güreşçi adı">
+                                <select id="edit-ranking-category" class="admin-input" aria-label="Kategori">
+                                    <option value="men">Erkekler</option>
+                                    <option value="women">Kadınlar</option>
+                                </select>
+                                <div class="form-actions">
+                                    <button type="button" onclick="saveUpdatedRanking()" class="btn-primary">Kaydet</button>
+                                    <button type="button" onclick="closeEditSection('edit-ranking-section')" class="btn-secondary">İptal</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= ETKİNLİKLER (GERİ SAYIM) ================= -->
+            <section id="event-section" class="admin-section" data-slug="etkinlikler" aria-labelledby="event-heading" hidden>
+                <header class="section-head">
+                    <h2 id="event-heading">Etkinlikler</h2>
+                    <p class="section-desc">Ana sayfadaki sayaç, henüz başlamamış en yakın etkinliği gösterir.</p>
+                </header>
+                <div class="section-grid two">
+                    <div class="panel">
+                        <h3 class="card-title">Yeni etkinlik</h3>
+                        <form id="eventForm" class="admin-form">
+                            <input type="text" id="add-event-name" class="admin-input" placeholder="Etkinlik adı (Örn: WrestleMania 43)" aria-label="Etkinlik adı" required>
+                            <input type="datetime-local" id="add-event-date" class="admin-input" aria-label="Etkinlik tarihi ve saati" required>
+                            <p class="field-hint">Saat, bu bilgisayarın saat dilimine göre girilir.</p>
+                            <button type="submit" class="btn-primary">Etkinlik Ekle</button>
+                        </form>
+                        <div id="event-status" class="status-msg"></div>
+                    </div>
+
+                    <div class="panel">
+                        <h3 class="card-title">Etkinlikler</h3>
+                        <ul id="admin-event-list" class="data-list"></ul>
+
+                        <div id="edit-event-section" class="edit-box">
+                            <h3>Etkinliği düzenle</h3>
+                            <input type="hidden" id="edit-event-id">
+                            <div class="admin-form">
+                                <input type="text" id="edit-event-name" class="admin-input" placeholder="Etkinlik adı" aria-label="Etkinlik adı">
+                                <input type="datetime-local" id="edit-event-date" class="admin-input" aria-label="Etkinlik tarihi ve saati">
+                                <div class="form-actions">
+                                    <button type="button" onclick="saveUpdatedEvent()" class="btn-primary">Kaydet</button>
+                                    <button type="button" onclick="closeEditSection('edit-event-section')" class="btn-secondary">İptal</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= BLOG ================= -->
+            <section id="blog-section" class="admin-section" data-slug="blog" aria-labelledby="blog-heading" hidden>
+                <header class="section-head">
+                    <h2 id="blog-heading">Blog</h2>
+                    <p class="section-desc">Köşe yazıları. Ana sayfada en yeni yazı öne çıkar.</p>
+                </header>
+                <div class="section-grid two">
+                    <div class="panel">
+                        <h3 class="card-title">Yeni yazı</h3>
+                        <form id="blogForm" class="admin-form">
+                            <div class="form-row">
+                                <input type="text" id="add-blog-author" class="admin-input" placeholder="Yazar Adı" aria-label="Yazar adı" required>
+                                <input type="text" id="add-blog-category" class="admin-input" placeholder="Kategori (Örn: İnceleme)" aria-label="Kategori" required>
+                            </div>
+                            <input type="text" id="add-blog-date" class="admin-input" placeholder="Tarih (Örn: 27 Mar 2026)" aria-label="Tarih" required>
+                            <input type="text" id="add-blog-title" class="admin-input" placeholder="Blog Başlığı" aria-label="Blog başlığı" required>
+                            <input type="text" id="add-blog-excerpt" class="admin-input" placeholder="Kısa Özet" aria-label="Kısa özet" required>
+                            <textarea id="add-blog-content" class="admin-input" placeholder="Blog İçeriği... (paragraflar arasında boş satır bırakabilirsin)" aria-label="Blog içeriği" rows="7" required></textarea>
+                            <button type="submit" class="btn-primary">Yeni Blog Ekle</button>
+                        </form>
+                        <div id="blog-status" class="status-msg"></div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="list-head">
+                            <h3 class="card-title">Eklenen yazılar</h3>
+                            <input type="search" id="search-blog" class="admin-input list-search" data-search="blog" placeholder="Başlık veya yazar ara" aria-label="Bloglarda ara">
+                        </div>
+                        <ul id="admin-blog-list" class="data-list"></ul>
+                        <div id="pager-blog" class="pager"></div>
+
+                        <div id="edit-blog-section" class="edit-box">
+                            <h3>Yazıyı düzenle</h3>
+                            <input type="hidden" id="edit-blog-id">
+                            <div class="admin-form">
+                                <div class="form-row">
+                                    <input type="text" id="edit-blog-author" class="admin-input" placeholder="Yazar" aria-label="Yazar">
+                                    <input type="text" id="edit-blog-category" class="admin-input" placeholder="Kategori" aria-label="Kategori">
+                                </div>
+                                <input type="text" id="edit-blog-date" class="admin-input" placeholder="Tarih" aria-label="Tarih">
+                                <input type="text" id="edit-blog-title" class="admin-input" placeholder="Başlık" aria-label="Başlık">
+                                <input type="text" id="edit-blog-excerpt" class="admin-input" placeholder="Özet" aria-label="Özet">
+                                <textarea id="edit-blog-content" class="admin-input" rows="7" aria-label="İçerik"></textarea>
+                                <div class="form-actions">
+                                    <button type="button" onclick="saveUpdatedBlog()" class="btn-primary">Kaydet</button>
+                                    <button type="button" onclick="closeEditSection('edit-blog-section')" class="btn-secondary">İptal</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
     </div>
-
-</main>
 
     <!-- SweetAlert2 Kütüphanesi -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
